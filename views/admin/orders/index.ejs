@@ -1,6 +1,7 @@
 <div class="pagetitle">
   <h1>Orders</h1>
 </div>
+
 <section class="section">
   <div class="card">
     <div class="card-body pt-3">
@@ -8,18 +9,34 @@
         <p class="mb-0">No orders yet.</p>
       <% } else { %>
         <div class="table-responsive">
-          <table class="table">
+          <table class="table datatable" id="ordersTable">
             <thead>
-              <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Placed</th></tr>
+              <tr>
+                <th data-sortable="true">Order</th>
+                <th data-sortable="true">Customer</th>
+                <th data-sortable="true" class="text-end">Total</th>
+                <th data-sortable="true">Status</th>
+                <th data-sortable="true" class="text-center">Created at</th>
+                <th class="text-center">Payment Status</th>
+              </tr>
             </thead>
             <tbody>
               <% orders.forEach(function(order) { %>
                 <tr>
                   <td><a href="/admin/orders/<%= order.id %>"><%= order.order_number %></a></td>
                   <td><%= order.full_name %><br><small><%= order.phone %></small></td>
-                  <td><%= Number(order.total_amount).toLocaleString('en-PK') %></td>
+                  <td class="text-end"><%= Number(order.total_amount).toLocaleString('en-PK') %></td>
                   <td><%= order.order_status %></td>
-                  <td><%= new Date(order.created_at).toLocaleString('en-PK') %></td>
+                  <td class="text-center"><%= new Date(order.created_at).toLocaleString('en-PK') %></td>
+                  <td class="text-center">
+                    <% if (order.payment_status === 'paid') { %>
+                      <span class="badge bg-success">Paid</span>
+                    <% } else if (order.payment_status === 'failed') { %>
+                      <span class="badge bg-danger">Failed</span>
+                    <% } else { %>
+                      <span class="badge bg-warning text-dark">Pending</span>
+                    <% } %>
+                  </td>
                 </tr>
               <% }) %>
             </tbody>

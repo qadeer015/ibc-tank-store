@@ -273,6 +273,23 @@
                     info: "Showing _START_ to _END_ of _TOTAL_ contacts",
                     infoEmpty: "No contacts available"
                 }
+            },
+            'ordersTable': {
+                pageLength: 10,
+                lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+                order: [[4, 'desc']], // Sort by Created at (newest first)
+                columnDefs: [
+                    { orderable: false, targets: [5] }, // Payment Status column not sortable
+                    { className: "dt-center", targets: [2, 3, 4, 5] } // Center align Total, Status, Created at, Payment Status
+                ],
+                language: {
+                    search: "",
+                    searchPlaceholder: "Search orders",
+                    lengthMenu: "Show _MENU_",
+                    info: "Showing _START_ to _END_ of _TOTAL_ orders",
+                    infoEmpty: "No orders available"
+                },
+                dom: '<"top d-flex justify-content-between align-items-center flex-wrap gap-2"lf>rt<"bottom d-flex justify-content-between align-items-center flex-wrap gap-2"ip>'
             }
         };
 
