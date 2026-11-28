@@ -98,6 +98,11 @@ router.get('/orders/:id', orderController.adminShow);
 router.post('/orders/:id/status', orderController.adminUpdateStatus);
 router.post('/orders/:id/payment', paymentController.recordPayment);
 
+// Invoices & Quotations generator
+router.get('/invoices', (req, res) => {
+  res.render('admin/invoices/index', { viewPage: 'invoices', title: 'Invoices & Quotations' });
+});
+
 // Analytics
 router.get("/analytics", analyticsController.getAnalyticsDashboard);
 router.get("/analytics/realtime", analyticsController.getRealtimeData);
