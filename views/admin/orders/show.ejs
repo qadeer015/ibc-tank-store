@@ -1,34 +1,650 @@
-<div class="pagetitle">
-  <h1><%= order.order_number %></h1>
-</div>
-<section class="section">
-  <div class="card">
-    <div class="card-body pt-3">
-      <p><strong><%= order.full_name %></strong> · <%= order.phone %><% if (order.email) { %> · <%= order.email %><% } %></p>
-      <p><%= order.address_line1 %><% if (order.address_line2) { %>, <%= order.address_line2 %><% } %>, <%= order.city %></p>
-      <% if (order.notes) { %><p>Notes: <%= order.notes %></p><% } %>
-      <p>Payment: <%= order.payment_method %> / <%= order.payment_status %></p>
-      <ul>
-        <% order.items.forEach(function(item) { %>
-          <li><%= item.quantity %> × <%= item.product_name %> @ <%= Number(item.price_at_purchase).toLocaleString('en-PK') %></li>
-        <% }) %>
-      </ul>
-      <p>Delivery <%= Number(order.delivery_charges).toLocaleString('en-PK') %> · Total <strong><%= Number(order.total_amount).toLocaleString('en-PK') %></strong></p>
-      <form action="/admin/orders/<%= order.id %>/status" method="POST" class="d-flex gap-2 align-items-center">
-        <label for="order_status" class="mb-0">Status</label>
-        <select id="order_status" name="order_status" class="form-select" style="max-width:220px">
-          <% ['pending','packed','shipped','delivered','cancelled'].forEach(function(status) { %>
-            <option value="<%= status %>" <%= order.order_status === status ? 'selected' : '' %>><%= status %></option>
+<section class="section order-page">
+  <style>
+    .order-page {
+      --op-radius: 14px;
+    }
+
+    .order-page .card {
+      border: 1px solid #e9ecef;
+      border-radius: var(--op-radius);
+    }
+
+    .order-page .card-header {
+      border-top-left-radius: var(--op-radius);
+      border-top-right-radius: var(--op-radius);
+    }
+
+    /* ---------- KPI cards ---------- */
+    .order-page .kpi-card {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      height: 100%;
+      padding: 1rem 1.05rem;
+      background: #fff;
+      border: 1px solid #e9ecef;
+      border-radius: var(--op-radius);
+      transition: box-shadow .18s ease, transform .18s ease;
+    }
+
+    .order-page .kpi-card:hover {
+      box-shadow: 0 8px 22px rgba(16, 24, 40, .08);
+      transform: translateY(-2px);
+    }
+
+    .order-page .kpi-icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-size: 1.2rem;
+    }
+
+    .order-page .kpi-icon.i-blue {
+      background: #e7f0ff;
+      color: #0d6efd;
+    }
+
+    .order-page .kpi-icon.i-green {
+      background: #e6f7ee;
+      color: #198754;
+    }
+
+    .order-page .kpi-icon.i-amber {
+      background: #fff5e6;
+      color: #d97706;
+    }
+
+    .order-page .kpi-icon.i-purple {
+      background: #f1ecff;
+      color: #6f42c1;
+    }
+
+    .order-page .kpi-label {
+      margin: 0;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #8a94a6;
+    }
+
+    .order-page .kpi-value {
+      margin: .18rem 0 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.25;
+    }
+
+    /* ---------- Quick action groups ---------- */
+    .order-page .quick-bar-title {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #8a94a6;
+      margin-bottom: .6rem;
+    }
+
+    .order-page .quick-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+
+    .order-page .quick-group {
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      padding: .6rem .8rem;
+      background: #f8fafc;
+      border: 1px solid #eef1f4;
+      border-radius: 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .order-page .quick-group-label {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #8a94a6;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    .order-page .quick-group-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .order-page .quick-group-actions .btn {
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .order-page .quick-group.danger {
+      background: #fef6f6;
+      border-color: #fbe3e3;
+    }
+
+    .order-page .quick-group.danger .quick-group-label {
+      color: #b02a37;
+    }
+
+    /* ---------- Timeline preview ---------- */
+    .order-page .otl {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .order-page .otl-step {
+      flex: 1 1 0;
+      position: relative;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .order-page .otl-step::before {
+      content: '';
+      position: absolute;
+      top: 17px;
+      right: 50%;
+      width: 100%;
+      height: 3px;
+      border-radius: 3px;
+      background: #e9ecef;
+      z-index: 0;
+    }
+
+    .order-page .otl-step:first-child::before {
+      display: none;
+    }
+
+    .order-page .otl-step.done::before,
+    .order-page .otl-step.active::before {
+      background: #0d6efd;
+    }
+
+    .order-page .otl-dot {
+      position: relative;
+      z-index: 1;
+      width: 36px;
+      height: 36px;
+      margin: 0 auto .5rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #f8f9fa;
+      border: 2px solid #e9ecef;
+      color: #adb5bd;
+      font-size: .95rem;
+    }
+
+    .order-page .otl-step.done .otl-dot {
+      background: #0d6efd;
+      border-color: #0d6efd;
+      color: #fff;
+    }
+
+    .order-page .otl-step.active .otl-dot {
+      background: #fff;
+      border-color: #0d6efd;
+      color: #0d6efd;
+      box-shadow: 0 0 0 4px rgba(13, 110, 253, .15);
+    }
+
+    .order-page .otl-title {
+      font-size: .82rem;
+      font-weight: 600;
+      color: #495057;
+    }
+
+    .order-page .otl-step.done .otl-title,
+    .order-page .otl-step.active .otl-title {
+      color: #0d6efd;
+    }
+
+    .order-page .otl-time {
+      font-size: .7rem;
+      color: #adb5bd;
+      margin-top: 2px;
+      min-height: 15px;
+    }
+
+    /* ---------- Print ---------- */
+    #invoice-print {
+      display: none;
+    }
+
+    @media print {
+      .order-page .screen-only {
+        display: none !important;
+      }
+
+      #invoice-print {
+        display: block !important;
+      }
+
+      body {
+        background: #fff !important;
+      }
+
+      @page {
+        margin: 14mm;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .order-page .otl-dot {
+        width: 30px;
+        height: 30px;
+        font-size: .78rem;
+      }
+
+      .order-page .otl-step::before {
+        top: 14px;
+      }
+
+      .order-page .otl-title {
+        font-size: .7rem;
+      }
+
+      .order-page .otl-time {
+        display: none;
+      }
+    }
+  </style>
+
+  <%
+    const statusFlow   = ['pending', 'packed', 'shipped', 'delivered'];
+    const isCancelled  = order.order_status === 'cancelled';
+    const currentIndex = statusFlow.indexOf(order.order_status);
+    const statusLabels = {
+      pending: 'Pending', packed: 'Packed', shipped: 'Shipped',
+      delivered: 'Delivered', cancelled: 'Cancelled'
+    };
+    const statusIcons = {
+      pending: 'bi-hourglass-split', packed: 'bi-box-seam', shipped: 'bi-truck',
+      delivered: 'bi-check2-circle', cancelled: 'bi-x-circle'
+    };
+    const orderBadge =
+      order.order_status === 'delivered' ? 'bg-success' :
+      order.order_status === 'cancelled' ? 'bg-danger'  :
+      order.order_status === 'shipped'   ? 'bg-info'    :
+      order.order_status === 'packed'    ? 'bg-primary' : 'bg-warning text-dark';
+    const payBadge =
+      order.payment_status === 'paid'   ? 'bg-success' :
+      order.payment_status === 'failed' ? 'bg-danger'  : 'bg-warning text-dark';
+
+    const phoneDigits = String(order.phone || '').replace(/[^0-9]/g, '');
+    const waPhone = phoneDigits.startsWith('0') ? '92' + phoneDigits.slice(1) : phoneDigits;
+    const waText  = encodeURIComponent(
+      'Hello ' + (order.full_name || '') + ', regarding your order #' + order.order_number + '.'
+    );
+  %>
+
+  <div class="screen-only">
+    <!-- ============ HEADER ============ -->
+    <div class="row">
+      <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <div>
+            <h2 class="card-title mb-1">Order <%= order.order_number %></h2>
+            <p class="text-muted mb-0">Order details and management</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ KPI CARDS ============ -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-3">
+        <div class="kpi-card">
+          <div class="kpi-icon i-blue"><i class="bi bi-clipboard-check"></i></div>
+          <div>
+            <p class="kpi-label">Order Status</p>
+            <p class="kpi-value">
+              <span class="badge <%= orderBadge %> text-capitalize"><%= order.order_status %></span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="kpi-card">
+          <div class="kpi-icon <%= order.payment_status === 'paid' ? 'i-green' : 'i-amber' %>">
+            <i class="bi bi-credit-card"></i>
+          </div>
+          <div>
+            <p class="kpi-label">Payment</p>
+            <p class="kpi-value">
+              <span class="badge <%= payBadge %> text-capitalize"><%= order.payment_status %></span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="kpi-card">
+          <div class="kpi-icon i-purple"><i class="bi bi-wallet2"></i></div>
+          <div>
+            <p class="kpi-label">Payment Method</p>
+            <p class="kpi-value text-capitalize"><%= order.payment_method || '—' %></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="kpi-card">
+          <div class="kpi-icon i-green"><i class="bi bi-cash-coin"></i></div>
+          <div>
+            <p class="kpi-label">Total Amount</p>
+            <p class="kpi-value">Rs.<%= Number(order.total_amount).toLocaleString('en-PK') %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ QUICK ACTIONS (grouped) ============ -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body py-3">
+        <div class="quick-bar-title">Quick Actions</div>
+        <div class="quick-groups">
+
+          <!-- Payment -->
+          <div class="quick-group">
+            <span class="quick-group-label"><i class="bi bi-credit-card-2-front"></i> Payment</span>
+            <div class="quick-group-actions">
+              <% if (order.payment_status === 'paid') { %>
+              <button class="btn btn-outline-success" type="button" disabled>
+                <i class="bi bi-check2-circle me-1"></i> Payment Recorded
+              </button>
+              <% } else if (isCancelled) { %>
+              <button class="btn btn-outline-secondary" type="button" disabled title="This order is cancelled">
+                <i class="bi bi-slash-circle me-1"></i> Unavailable
+              </button>
+              <% } else { %>
+              <form action="/admin/orders/<%= order.id %>/payment" method="POST" class="d-inline" onsubmit="return confirm('Record payment for this order? This cannot be undone and will mark a pending order as packed.');">
+                <button class="btn btn-primary" type="submit">
+                  <i class="bi bi-cash-coin me-1"></i> Record Payment
+                </button>
+              </form>
+              <% } %>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="quick-group">
+            <span class="quick-group-label"><i class="bi bi-arrow-repeat"></i> Status</span>
+            <div class="quick-group-actions">
+              <div class="dropdown">
+                <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-arrow-repeat me-1"></i> Update Status
+                </button>
+                <ul class="dropdown-menu">
+                  <% statusFlow.concat('cancelled').forEach(function (s) { %>
+                  <li>
+                    <button type="button" class="dropdown-item text-capitalize <%= order.order_status === s ? 'active' : '' %>" onclick="quickStatus('<%= s %>', '<%= statusLabels[s] %>')">
+                      <i class="bi <%= statusIcons[s] %> me-2"></i><%= statusLabels[s] %>
+                    </button>
+                  </li>
+                  <% }) %>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="quick-group">
+            <span class="quick-group-label"><i class="bi bi-telephone"></i> Contact</span>
+            <div class="quick-group-actions">
+              <a class="btn btn-outline-success" href="tel:<%= order.phone %>">
+                <i class="bi bi-telephone me-1"></i> Call Customer
+              </a>
+              <% if (waPhone.length >= 10) { %>
+              <a class="btn btn-outline-success" target="_blank" rel="noopener" href="https://wa.me/<%= waPhone %>?text=<%= waText %>">
+                <i class="bi bi-whatsapp me-1"></i> WhatsApp
+              </a>
+              <% } %>
+            </div>
+          </div>
+
+          <!-- Invoice -->
+          <div class="quick-group">
+            <span class="quick-group-label"><i class="bi bi-receipt"></i> Invoice</span>
+            <div class="quick-group-actions">
+              <button class="btn btn-outline-secondary" type="button" onclick="printInvoice()">
+                <i class="bi bi-printer me-1"></i> Print Invoice
+              </button>
+            </div>
+          </div>
+
+          <!-- Danger -->
+          <% if (!isCancelled) { %>
+          <div class="quick-group danger">
+            <span class="quick-group-label"><i class="bi bi-shield-exclamation"></i> Danger</span>
+            <div class="quick-group-actions">
+              <form action="/admin/orders/<%= order.id %>/status" method="POST" class="d-inline" onsubmit="return confirm('Cancel this order? Ordered items will be returned to stock.');">
+                <input type="hidden" name="order_status" value="cancelled">
+                <button class="btn btn-outline-danger" type="submit">
+                  <i class="bi bi-x-circle me-1"></i> Cancel Order
+                </button>
+              </form>
+            </div>
+          </div>
+          <% } %>
+        </div>
+
+        <form id="quickStatusForm" action="/admin/orders/<%= order.id %>/status" method="POST" class="d-none">
+          <input type="hidden" name="order_status" id="quickStatusInput" value="">
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ TIMELINE PREVIEW ============ -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0"><i class="bi bi-signpost-split me-2"></i>Order Progress</h5>
+        <% if (isCancelled) { %>
+        <span class="badge bg-danger">Cancelled</span>
+        <% } else { %>
+        <span class="badge bg-light text-dark border">Step <%= currentIndex + 1 %> of <%= statusFlow.length %></span>
+        <% } %>
+      </div>
+      <div class="card-body">
+        <% if (isCancelled) { %>
+        <div class="alert alert-danger d-flex align-items-center mb-3 py-2">
+          <i class="bi bi-x-circle me-2"></i>
+          <span>This order was cancelled. Items have been returned to stock.</span>
+        </div>
+        <% } %>
+
+        <ol class="otl">
+          <% statusFlow.forEach(function (s, i) {
+               const done   = !isCancelled && i < currentIndex;
+               const active = !isCancelled && i === currentIndex;
+               const cls    = active ? 'active' : (done ? 'done' : '');
+
+               let timeText = '';
+               if (i === 0) {
+                 timeText = new Date(order.created_at).toLocaleDateString('en-PK', { day: 'numeric', month: 'short' });
+               } else if (active) {
+                 timeText = new Date(order.updated_at).toLocaleDateString('en-PK', { day: 'numeric', month: 'short' });
+               } else if (!isCancelled && i > currentIndex) {
+                 timeText = 'Upcoming';
+               }
+          %>
+          <li class="otl-step <%= cls %>">
+            <div class="otl-dot"><i class="bi <%= statusIcons[s] %>"></i></div>
+            <div class="otl-title"><%= statusLabels[s] %></div>
+            <div class="otl-time"><%= timeText %></div>
+          </li>
           <% }) %>
-        </select>
-        <button class="btn btn-success" type="submit">Save</button>
-      </form>
-      <form action="/admin/orders/<%= order.id %>/payment" method="POST" class="mt-3">
-        <button class="btn btn-primary" type="submit" <%= order.order_status === 'cancelled' || order.payment_status === 'paid' ? 'disabled' : '' %>>
-          <%= order.payment_status === 'paid' ? 'Payment recorded' : 'Record payment' %>
-        </button>
-      </form>
-      <p class="text-muted mt-3 mb-0">Cancelling returns the items to stock. Reopening a cancelled order takes the stock again. Recording payment marks a pending order as packed.</p>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ============ DETAILS ============ -->
+    <div class="row">
+      <div class="col-lg-4">
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white border-bottom">
+            <h5 class="card-title mb-0"><i class="bi bi-person me-2"></i>Customer Details</h5>
+          </div>
+          <div class="card-body">
+            <p class="mb-2"><strong>Name:</strong> <%= order.full_name %></p>
+            <p class="mb-2"><strong>Phone:</strong> <%= order.phone %></p>
+            <% if (order.email) { %><p class="mb-2"><strong>Email:</strong> <%= order.email %></p><% } %>
+            <hr>
+            <p class="mb-2">
+              <strong>Address:</strong><br>
+              <%= order.address_line1 %><% if (order.address_line2) { %>, <%= order.address_line2 %><% } %>, <%= order.city %>
+            </p>
+            <% if (order.notes) { %>
+            <p class="mb-0"><strong>Notes:</strong><br><span class="text-muted"><%= order.notes %></span></p>
+            <% } %>
+            <div class="mt-3 d-flex gap-2 flex-wrap">
+              <a class="btn btn-sm btn-outline-success" href="tel:<%= order.phone %>">
+                <i class="bi bi-telephone me-1"></i> Call
+              </a>
+              <% if (waPhone.length >= 10) { %>
+              <a class="btn btn-sm btn-outline-success" target="_blank" rel="noopener" href="https://wa.me/<%= waPhone %>?text=<%= waText %>">
+                <i class="bi bi-whatsapp me-1"></i> WhatsApp
+              </a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white border-bottom">
+            <h5 class="card-title mb-0"><i class="bi bi-clock-history me-2"></i>Order Timeline</h5>
+          </div>
+          <div class="card-body">
+            <p class="mb-2">
+              <strong>Placed at:</strong><br>
+              <span class="text-muted"><%= new Date(order.created_at).toLocaleString('en-PK') %></span>
+            </p>
+            <p class="mb-0">
+              <strong>Last updated:</strong><br>
+              <span class="text-muted"><%= new Date(order.updated_at).toLocaleString('en-PK') %></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0"><i class="bi bi-box me-2"></i>Order Items</h5>
+            <span class="badge bg-light text-dark border"><%= order.items.length %> item(s)</span>
+          </div>
+          <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Product</th>
+                  <th class="text-center">Qty</th>
+                  <th class="text-end">Price</th>
+                  <th class="text-end">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% order.items.forEach(function (item) { %>
+                <tr>
+                  <td><%= item.product_name %></td>
+                  <td class="text-center"><%= item.quantity %></td>
+                  <td class="text-end">Rs.<%= Number(item.price_at_purchase).toLocaleString('en-PK') %></td>
+                  <td class="text-end">Rs.<%= Number(item.price_at_purchase * item.quantity).toLocaleString('en-PK') %></td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white border-top d-flex justify-content-between flex-wrap gap-2">
+            <div>
+              <span class="me-3"><strong>Delivery:</strong> Rs.<%= Number(order.delivery_charges).toLocaleString('en-PK') %></span>
+              <span><strong>Subtotal:</strong> Rs.<%= Number(order.subtotal).toLocaleString('en-PK') %></span>
+            </div>
+            <strong>Total: Rs.<%= Number(order.total_amount).toLocaleString('en-PK') %></strong>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- ============ PRINT-ONLY INVOICE ============ -->
+  <div id="invoice-print">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:16px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;">Invoice</h2>
+        <p style="margin:3px 0 0;font-size:12px;color:#555;">Order #<%= order.order_number %></p>
+      </div>
+      <div style="text-align:right;font-size:12px;color:#555;line-height:1.6;">
+        <div><%= new Date(order.created_at).toLocaleString('en-PK') %></div>
+        <div>Status: <%= statusLabels[order.order_status] || order.order_status %></div>
+        <div>Payment: <%= order.payment_status %> (<%= order.payment_method || '—' %>)</div>
+      </div>
+    </div>
+
+    <div style="font-size:13px;line-height:1.6;margin-bottom:16px;">
+      <strong><%= order.full_name %></strong><br>
+      <%= order.phone %><% if (order.email) { %> &middot; <%= order.email %><% } %><br>
+      <%= order.address_line1 %><% if (order.address_line2) { %>, <%= order.address_line2 %><% } %>, <%= order.city %>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;border-bottom:1px solid #111;padding:6px 4px;">Product</th>
+          <th style="text-align:center;border-bottom:1px solid #111;padding:6px 4px;">Qty</th>
+          <th style="text-align:right;border-bottom:1px solid #111;padding:6px 4px;">Price</th>
+          <th style="text-align:right;border-bottom:1px solid #111;padding:6px 4px;">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% order.items.forEach(function (item) { %>
+        <tr>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;"><%= item.product_name %></td>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:center;"><%= item.quantity %></td>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:right;">Rs.<%= Number(item.price_at_purchase).toLocaleString('en-PK') %></td>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:right;">Rs.<%= Number(item.price_at_purchase * item.quantity).toLocaleString('en-PK') %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <div style="margin-top:14px;font-size:13px;text-align:right;line-height:1.8;">
+      <div>Subtotal: Rs.<%= Number(order.subtotal).toLocaleString('en-PK') %></div>
+      <div>Delivery: Rs.<%= Number(order.delivery_charges).toLocaleString('en-PK') %></div>
+      <div style="border-top:1px solid #111;margin-top:6px;padding-top:6px;font-size:15px;">
+        <strong>Total: Rs.<%= Number(order.total_amount).toLocaleString('en-PK') %></strong>
+      </div>
+    </div>
+
+    <% if (order.notes) { %>
+    <p style="margin-top:18px;font-size:12px;color:#555;"><strong>Notes:</strong> <%= order.notes %></p>
+    <% } %>
+  </div>
+
+  <script>
+    function quickStatus(status, label) {
+      var msg = status === 'cancelled' ?
+        'Cancel this order? Ordered items will be returned to stock.' :
+        'Change order status to "' + label + '"?';
+      if (!confirm(msg)) return;
+      document.getElementById('quickStatusInput').value = status;
+      document.getElementById('quickStatusForm').submit();
+    }
+
+    function printInvoice() {
+      window.print();
+    }
+  </script>
 </section>

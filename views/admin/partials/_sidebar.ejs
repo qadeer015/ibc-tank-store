@@ -47,6 +47,15 @@
                 <span>Orders</span>
             </a>
         </li>
+        <!-- End Orders Page Nav -->
+
+        <li class="nav-item">
+            <a class="nav-link <% if (viewPage == 'invoices') { %>active<% } else { %>collapsed<% } %>" href="/admin/invoices">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>Invoices &amp; Quotations</span>
+            </a>
+        </li>
+        <!-- End Invoices & Quotations Page Nav -->
 
         <li class="nav-item">
             <a class="nav-link <% if (viewPage != 'contacts') { %>collapsed<% } %>" href="/admin/contacts">

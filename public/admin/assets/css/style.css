@@ -977,6 +977,35 @@ h6 {
     padding: 10px 0 0 0;
 }
 
+/* Datatables header/footer inline layout with space-between */
+.dataTables_wrapper .top,
+.dataTables_wrapper .bottom {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+}
+.dataTables_wrapper .top .dataTables_length,
+.dataTables_wrapper .top .dataTables_filter,
+.dataTables_wrapper .bottom .dataTables_info,
+.dataTables_wrapper .bottom .dataTables_paginate {
+    display: flex !important;
+    align-items: center !important;
+}
+.dataTables_wrapper .top .dataTables_length label,
+.dataTables_wrapper .top .dataTables_filter label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+}
+.dataTables_wrapper .top .dataTables_filter input,
+.dataTables_wrapper .top .dataTables_length select {
+    display: inline-block !important;
+    width: auto !important;
+}
+
 /* Top Selling */
 
 .dashboard .top-selling {
