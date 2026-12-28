@@ -133,10 +133,25 @@ app.use((req, res, next) => {
 
 app.get('/', async (req, res, next) => {
     try {
-        // Explicitly convert all numeric parameters
-        let featuredProducts = await Product.getTopRated(4, 5);
-        const categories = await Category.getAll({ activeOnly: true });
-        let latestProducts = await Product.getLatest(8);
+        const [featuredResult, categoriesResult, latestResult] = await Promise.allSettled([
+            Product.getTopRated(4, 5),
+            Category.getAll({ activeOnly: true }),
+            Product.getLatest(8)
+        ]);
+
+        if (featuredResult.status === 'rejected') {
+            console.error('Featured products unavailable:', featuredResult.reason);
+        }
+        if (categoriesResult.status === 'rejected') {
+            console.error('Categories unavailable:', categoriesResult.reason);
+        }
+        if (latestResult.status === 'rejected') {
+            console.error('Latest products unavailable:', latestResult.reason);
+        }
+
+        let featuredProducts = featuredResult.status === 'fulfilled' ? featuredResult.value : [];
+        let categories = categoriesResult.status === 'fulfilled' ? categoriesResult.value : [];
+        let latestProducts = latestResult.status === 'fulfilled' ? latestResult.value : [];
 
         const searchQuery = req.query.search || '';
         const selectedCategory = req.query.category || '';
