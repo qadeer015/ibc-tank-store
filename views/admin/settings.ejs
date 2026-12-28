@@ -5,13 +5,16 @@
       <form action="/admin/settings" method="POST" class="needs-validation" novalidate>
         <div class="card mb-4">
           <div class="card-header">
-            <h5 class="mb-0">Contact Number Settings</h5>
+            <h5 class="mb-0">Contact Settings</h5>
           </div>
           <div class="card-body">
             <div class="mb-3">
               <label for="contact_number" class="form-label">Contact Number</label>
-              <input type="tel" class="form-control" id="contact_number" name="contact_number"
-                value="<%= settings.contact_number || '' %>" placeholder="0300-1122334">
+              <input type="tel" class="form-control" id="contact_number" name="contact_number" value="<%= settings.contact_number || '' %>" placeholder="0300-1122334">
+            </div>
+            <div class="mb-3">
+              <label for="contact_email" class="form-label">Contact Email</label>
+              <input type="email" class="form-control" id="contact_email" name="contact_email" value="<%= settings.contact_email || '' %>" placeholder="Enter contact email">
             </div>
           </div>
         </div>
@@ -22,17 +25,16 @@
           </div>
           <div class="card-body">
             <div class="form-check form-switch my-3">
-              <input class="form-check-input" type="checkbox" id="notify_after_signin" name="notify_after_signin"
-                <%=settings.notify_after_signin ? 'checked' : '' %>>
+              <input class="form-check-input" type="checkbox" id="notify_after_signin" name="notify_after_signin" <%=settings.notify_after_signin ? 'checked' : '' %>>
               <label class="form-check-label" for="notify_after_signin">Notify after sign in</label>
             </div>
             <div class="form-check form-switch mb-3">
-              <input class="form-check-input" type="checkbox" id="notify_contact_submission"
-                name="notify_contact_submission" <%=settings.notify_contact_submission ? 'checked' : '' %>>
+              <input class="form-check-input" type="checkbox" id="notify_contact_submission" name="notify_contact_submission" <%=settings.notify_contact_submission ? 'checked' : '' %>>
               <label class="form-check-label" for="notify_contact_submission">Notify When New “Contact Us” Submission
                 Arrives</label>
             </div>
 
+            <% if(user.role=='developer'){ %>
             <div class="mb-3">
               <label for="notification_method" class="form-label">Notification Method</label>
               <select id="notification_method" name="notification_method" class="form-select mb-2">
@@ -55,12 +57,12 @@
               </div>
             </div>
             <%if(!settings.notification_endpoint){%>
-              <div class="mb-3">
-                <label for="notification_endpoint" class="form-label">Webhook</label>
-                <input type="text" class="form-control" id="notification_endpoint" name="notification_endpoint"
-                  placeholder="Discord Webhook URL or Admin Email" value="<%= settings.notification_endpoint || '' %>">
-              </div>
-              <%}%>
+            <div class="mb-3">
+              <label for="notification_endpoint" class="form-label">Webhook</label>
+              <input type="text" class="form-control" id="notification_endpoint" name="notification_endpoint" placeholder="Discord Webhook URL or Admin Email" value="<%= settings.notification_endpoint || '' %>">
+            </div>
+            <%}%>
+              <% } %>
           </div>
         </div>
 
@@ -71,21 +73,7 @@
           <div class="card-body">
             <div class="mb-3">
               <label for="price_currency" class="form-label">Currency</label>
-              <input type="text" class="form-control" id="price_currency" name="price_currency"
-                value="<%= settings.price_currency || '' %>" placeholder="PKR, USD, EUR">
-            </div>
-          </div>
-        </div>
-
-        <div class="card mb-4">
-          <div class="card-header">
-            <h5 class="mb-0">Editor Settings</h5>
-          </div>
-          <div class="card-body">
-            <div class="mb-3">
-              <label for="tinymce_api_key" class="form-label">Accss key</label>
-              <input type="text" class="form-control" id="tinymce_api_key" name="tinymce_api_key"
-                value="<%= settings.tinymce_api_key || '' %>" placeholder="Access key">
+              <input type="text" class="form-control" id="price_currency" name="price_currency" value="<%= settings.price_currency || '' %>" placeholder="PKR, USD, EUR">
             </div>
           </div>
         </div>
@@ -97,14 +85,23 @@
           </div>
           <div class="card-body">
             <div class="form-check form-switch mb-3">
-              <input class="form-check-input" type="checkbox" id="restrict_for_payment" name="restrict_for_payment"
-                <%=settings.restrict_for_payment ? 'checked' : '' %>>
+              <input class="form-check-input" type="checkbox" id="restrict_for_payment" name="restrict_for_payment" <%=settings.restrict_for_payment ? 'checked' : '' %>>
               <label class="form-check-label" for="restrict_for_payment">Restrict the whole website for due payment.</label>
             </div>
             <div class="mb-3">
               <label for="due_date_for_payment" class="form-label">Due Date</label>
-              <input type="date" class="form-control" id="due_date_for_payment" name="due_date_for_payment"
-                value="<%= settings.due_date_for_payment || '' %>" placeholder="Access key">
+              <input type="date" class="form-control" id="due_date_for_payment" name="due_date_for_payment" value="<%= settings.due_date_for_payment || '' %>" placeholder="Access key">
+            </div>
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="mb-0">Editor Settings</h5>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label for="tinymce_api_key" class="form-label">Accss key</label>
+                  <input type="text" class="form-control" id="tinymce_api_key" name="tinymce_api_key" value="<%= settings.tinymce_api_key || '' %>" placeholder="Access key">
+                </div>
+              </div>
             </div>
           </div>
         </div>
