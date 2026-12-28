@@ -57,7 +57,17 @@ app.set("layout", "layouts/public");
 // Dynamic sitemap before static files (replaces stale public/sitemap.xml)
 app.use(sitemapRoutes);
 
-app.use(express.static(path.join(__dirname, '../public')));
+app.use((req, res, next) => {
+    if (!req.path.startsWith('/admin')) {
+        res.setHeader('X-Robots-Tag', 'index, follow');
+    }
+    res.setHeader('Link', '<https://ibctankstore.com/sitemap.xml>; rel="sitemap"');
+    next();
+});
+
+app.use(express.static(path.join(__dirname, '../public'), {
+    maxAge: process.env.NODE_ENV === 'production' ? '1d' : 0
+}));
 // Serve static files from uploads directory in development
 if (process.env.NODE_ENV !== 'production') {
     app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
