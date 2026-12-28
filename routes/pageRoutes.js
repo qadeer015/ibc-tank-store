@@ -16,14 +16,6 @@ const FAQ_STRUCTURED_DATA = {
     },
     {
       '@type': 'Question',
-      name: 'What is Sumandri Jhag insulation material?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Sumandri Jhag is our premium insulating material specifically designed for temperature control of storage containers. It's durable, weather-resistant, and perfect for maintaining contents at stable temperatures in Pakistan's climate.",
-      },
-    },
-    {
-      '@type': 'Question',
       name: 'What payment methods do you accept?',
       acceptedAnswer: {
         '@type': 'Answer',
@@ -35,7 +27,7 @@ const FAQ_STRUCTURED_DATA = {
       name: 'Do you offer discounts for bulk orders?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. We offer significant discounts for bulk purchases of IBC tanks, drums, or Sumandri Jhag. Contact our sales team at 03204904565 for customized quotes.',
+        text: 'Yes. We offer discounts for bulk purchases of IBC tanks and related containers. Contact our sales team at 03204904565 for a customized quote.',
       },
     },
     {
@@ -105,7 +97,7 @@ router.get('/faqs', function (req, res) {
     path: '/faqs',
     canonicalPath: '/faqs',
     metaDescription:
-      'Frequently asked questions about IBC tanks, Sumandri Jhag, payments, delivery, and bulk orders at IBC Tank Store.',
+      'Frequently asked questions about IBC tanks, payments, delivery, and bulk orders at IBC Tank Store.',
     schemaMarkup: FAQ_STRUCTURED_DATA,
   });
 });

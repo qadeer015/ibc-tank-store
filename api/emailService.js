@@ -16,7 +16,7 @@ const  sendEmail =  async function({to, subject, text, html}) {
 
     // Send email
     const info = await transporter.sendMail({
-      from: `"IBC Tank" <ibctank.team@gmail.com>`,
+      from: `"IBC Tank Store" <${process.env.CONTACT_EMAIL || 'info@ibctankstore.com'}>`,
       to,
       subject,
       text,

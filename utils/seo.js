@@ -5,7 +5,7 @@ const DEFAULT_DESCRIPTION =
   "IBC Tank Store — Pakistan's trusted marketplace for new & used IBC tanks. Buy water tanks, chemical containers & storage solutions at the best prices.";
 
 const DEFAULT_KEYWORDS =
-  'IBC tanks Pakistan, IBC tank store, buy IBC tanks, used IBC tanks, water tanks Lahore, chemical containers, Sumandri Jhag, storage tanks';
+  'IBC tanks Pakistan, IBC tank store, buy IBC tanks, used IBC tanks, water tanks Lahore, chemical containers, storage tanks';
 
 function stripHtml(html) {
   return String(html || '')
