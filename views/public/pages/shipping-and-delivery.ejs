@@ -221,8 +221,8 @@
             <h4 class="alert-heading">Delivery Support</h4>
             <p class="mb-1">Need help with your delivery? Contact our logistics team:</p>
             <ul class="mb-0">
-              <li><i class="bi bi-telephone"></i> <a href="tel:03204904565">03204904565</a> (Press 1 for Deliveries)</li>
-              <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/923204904565?text=Delivery%20Query%20for%20Order%20">WhatsApp Logistics Support</a></li>
+              <li><i class="bi bi-telephone"></i> <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> (Press 1 for Deliveries)</li>
+              <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/<%= settings.contact_number %>?text=Delivery%20Query%20for%20Order%20">WhatsApp Logistics Support</a></li>
               <li><i class="bi bi-envelope"></i> <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a></li>
               <li><i class="bi bi-clock"></i> Logistics Hours: 8AM-6PM (Mon-Sat)</li>
             </ul>

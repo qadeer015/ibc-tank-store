@@ -4,8 +4,6 @@ const { readSettingsCookie, saveSettingsCookie } = require("../utils/settingsCoo
 
 module.exports = async function settingMiddleware(req, res, next) {
     const fallbackSettings = {
-        contact_number: '03204904565',
-        contact_email: 'info@ibctankstore.com',
         price_currency: 'PKR'
     };
 

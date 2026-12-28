@@ -27,7 +27,7 @@ const FAQ_STRUCTURED_DATA = {
       name: 'Do you offer discounts for bulk orders?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. We offer discounts for bulk purchases of IBC tanks and related containers. Contact our sales team at 03204904565 for a customized quote.',
+        text: 'Yes. We offer discounts for bulk purchases of IBC tanks and related containers. Contact our sales team for a customized quote.',
       },
     },
     {

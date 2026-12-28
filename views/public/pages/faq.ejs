@@ -59,7 +59,7 @@
                 </h3>
                 <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
                   <div class="accordion-body">
-                    Yes! We offer discounts for bulk purchases of IBC tanks and related containers. Contact our sales team at <a href="tel:03204904565">03204904565</a> for customized quotes based on your quantity requirements.
+                    Yes! We offer discounts for bulk purchases of IBC tanks and related containers. Contact our sales team at <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> for customized quotes based on your quantity requirements.
                   </div>
                 </div>
               </div>
@@ -133,8 +133,8 @@
                 <h4 class="alert-heading">Still have questions?</h4>
                 <p class="mb-1">Our team is happy to help with any other inquiries:</p>
                 <ul class="mb-0">
-                  <li><i class="bi bi-telephone"></i> <a href="tel:03204904565">03204904565</a> (9am-7pm)</li>
-                  <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/923204904565">WhatsApp Chat</a></li>
+                  <li><i class="bi bi-telephone"></i> <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> (9am-7pm)</li>
+                  <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/<%= settings.contact_number %>">WhatsApp Chat</a></li>
                   <li><i class="bi bi-envelope"></i> <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a></li>
                 </ul>
               </div>

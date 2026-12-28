@@ -35,7 +35,7 @@
           <div class="mb-5">
             <h2 class="mb-3 border-bottom pb-2">2. Return Process</h2>
             <ol>
-              <li><strong>Report Within 24 Hours:</strong> Contact us immediately at <a href="tel:03204904565">03204904565</a> or <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a> with:
+              <li><strong>Report Within 24 Hours:</strong> Contact us immediately at <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> or <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a> with:
                 <ul>
                   <li>Order number</li>
                   <li>Photos of defect/wrong item</li>
@@ -129,8 +129,8 @@
             <h4 class="alert-heading">Need Help With Returns?</h4>
             <p class="mb-1">Contact our returns department:</p>
             <ul class="mb-0">
-              <li><i class="bi bi-telephone"></i> <a href="tel:03204904565">03204904565</a> (Press 2 for Returns)</li>
-              <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/923204904565?text=Return%20Request%20for%20Order%20">WhatsApp Returns Support</a></li>
+              <li><i class="bi bi-telephone"></i> <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> (Press 2 for Returns)</li>
+              <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/<%= settings.contact_number %>?text=Return%20Request%20for%20Order%20">WhatsApp Returns Support</a></li>
               <li><i class="bi bi-envelope"></i> <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a></li>
             </ul>
           </div>

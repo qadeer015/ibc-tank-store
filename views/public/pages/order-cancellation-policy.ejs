@@ -71,7 +71,7 @@
                       <i class="bi bi-1-circle display-6 text-primary"></i>
                     </div>
                     <h5>Immediate Contact</h5>
-                    <p>Call <a href="tel:03204904565">03204904565</a> (Press 4 for Cancellations) as soon as possible</p>
+                    <p>Call <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> (Press 4 for Cancellations) as soon as possible</p>
                   </div>
                 </div>
               </div>
@@ -245,8 +245,8 @@
             <h4 class="alert-heading">Need to Cancel an Order?</h4>
             <p class="mb-1">Contact our cancellations department immediately:</p>
             <ul class="mb-0">
-              <li><i class="bi bi-telephone"></i> <a href="tel:03204904565">03204904565</a> (Press 4 for Cancellations)</li>
-              <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/923204904565?text=Cancellation%20Request%20for%20Order%20">WhatsApp Cancellations</a></li>
+              <li><i class="bi bi-telephone"></i> <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> (Press 4 for Cancellations)</li>
+              <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/<%= settings.contact_number %>?text=Cancellation%20Request%20for%20Order%20">WhatsApp Cancellations</a></li>
               <li><i class="bi bi-envelope"></i> <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a></li>
               <li><i class="bi bi-clock"></i> Cancellation Hours: 8AM-8PM (Mon-Sat)</li>
             </ul>

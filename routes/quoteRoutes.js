@@ -43,7 +43,7 @@ router.post('/submit', async (req, res) => {
             });
 
             sendEmail({
-                to: settings.contact_email || 'info@ibctankstore.com',
+                to: settings.contact_email,
                 subject: `New Quote Request from ${name}`,
                 text: `Quote from ${name} - ${phone}`,
                 html
@@ -91,7 +91,7 @@ router.post('/contact', async (req, res) => {
             });
 
             sendEmail({
-                to: settings.contact_email || 'info@ibctankstore.com',
+                to: settings.contact_email,
                 subject: `New Contact Message from ${name}`,
                 text: `Message from ${name} - ${phone || 'No phone'}`,
                 html
