@@ -118,6 +118,7 @@ app.use((req, res, next) => {
     res.locals.condition = '';
     res.locals.latestProducts = '';
     res.locals.searchQuery = '';
+    res.locals.year = new Date().getFullYear();
 
     // Set layout
     if (res.locals.user?.role !== 'developer' && res.locals.settings.restrict_for_payment) {
