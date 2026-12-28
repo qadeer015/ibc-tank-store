@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-PK">
 
 <head>
   <meta charset="UTF-8">
@@ -26,6 +26,8 @@
   <meta property="og:url" content="https://ibctankstore.com<%= typeof path !== 'undefined' ? path : '/' %>">
   <meta property="og:site_name" content="IBC Tank Store">
   <meta property="og:locale" content="en_PK">
+  <meta name="twitter:title" content="<%= typeof metaTitle !== 'undefined' ? metaTitle : 'IBC Tank Store - Pakistan\'s Leading IBC Tank Supplier' %>">
+  <meta name="twitter:description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'Pakistan\'s trusted supplier of 1000 Liter IBC Tanks. Water, chemical, fertilizer & industrial storage tanks with nationwide delivery.' %>">
 
   <!-- Canonical -->
   <link rel="canonical" href="https://ibctankstore.com<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '/' %>">
@@ -63,6 +65,9 @@
 </head>
 
 <body>
+  <noscript>
+    <p>Please enable JavaScript to use all features of IBC Tank Store.</p>
+  </noscript>
   <!-- Mobile Menu Overlay -->
   <div class="ibc-mobile-menu-overlay" id="ibcMobileOverlay" onclick="ibcCloseMobileMenu()"></div>
 
