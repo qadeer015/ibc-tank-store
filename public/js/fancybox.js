@@ -131,7 +131,7 @@ function ibcInitRatingForm() {
             count: document.getElementById('reviewNicknameCount'),
             error: document.getElementById('reviewNicknameError'),
             validate: input => {
-                if (!input.value.trim()) return 'Required: Nickname.';
+                if (!input.value.trim()) return '';
                 const remaining = input.minLength - input.value.length;
                 return remaining > 0 ? `${remaining} ${remaining === 1 ? 'character' : 'characters'} too short` : '';
             }
@@ -140,7 +140,7 @@ function ibcInitRatingForm() {
             input: document.getElementById('reviewEmail'),
             error: document.getElementById('reviewEmailError'),
             validate: input => {
-                if (!input.value.trim()) return 'Required: Email.';
+                if (!input.value.trim()) return '';
                 return input.validity.typeMismatch ? 'invalid email' : '';
             }
         }
@@ -198,8 +198,8 @@ function ibcInitRatingForm() {
         emailInput.value = savedEmail;
         const nicknameField = nicknameInput.closest('[data-review-identity-field]');
         const emailField = emailInput.closest('[data-review-identity-field]');
-        nicknameField.classList.toggle('d-none', Boolean(savedNickname && nicknameInput.checkValidity()));
-        emailField.classList.toggle('d-none', Boolean(savedEmail && emailInput.checkValidity()));
+        if (nicknameField) nicknameField.classList.toggle('d-none', Boolean(savedNickname && nicknameInput.checkValidity()));
+        if (emailField) emailField.classList.toggle('d-none', Boolean(savedEmail && emailInput.checkValidity()));
 
         if (savedDraft) {
             const draft = JSON.parse(savedDraft);

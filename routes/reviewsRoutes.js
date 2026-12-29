@@ -41,16 +41,15 @@ router.post("/:productId/create", async (req, res, next) => {
         const reviewTitle = typeof req.body.review_title === "string" ? req.body.review_title.trim() : "";
         const nickname = typeof req.body.nickname === "string" ? req.body.nickname.trim() : "";
         const review = typeof req.body.review === "string" ? req.body.review.trim() : "";
+        const reviewEmail = email || `anonymous-${Date.now()}@reviews.invalid`;
 
         if (
             !/^\d+$/.test(req.params.productId) ||
             !Number.isInteger(rating) ||
             rating < 1 ||
             rating > 5 ||
-            !validator.isEmail(email) ||
-            email.length > 255 ||
+            (email && (!validator.isEmail(email) || email.length > 255)) ||
             reviewTitle.length > 255 ||
-            !nickname ||
             nickname.length > 100 ||
             review.length > 5000
         ) {
@@ -63,7 +62,7 @@ router.post("/:productId/create", async (req, res, next) => {
 
         const result = await Review.save(req.params.productId, {
             rating,
-            email,
+            email: reviewEmail,
             reviewTitle,
             nickname,
             review

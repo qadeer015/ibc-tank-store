@@ -1,0 +1,42 @@
+<div class="modal fade" id="productQuoteModal" tabindex="-1" aria-labelledby="productQuoteModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title fs-4" id="productQuoteModalTitle">Request a Product Quote</h2>
+          <p class="mb-0 text-muted small"><%= product.name %></p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="/quote/submit" method="POST" class="modal-body">
+        <input type="hidden" name="product_type" value="<%= product.name %>">
+        <input type="hidden" name="product_id" value="<%= product.id %>">
+        <div class="ibc-quote-form-grid">
+          <div class="ibc-form-group">
+            <label for="product-quote-name">Name *</label>
+            <input type="text" id="product-quote-name" name="name" required autocomplete="name">
+          </div>
+          <div class="ibc-form-group">
+            <label for="product-quote-phone">Phone Number *</label>
+            <input type="tel" id="product-quote-phone" name="phone" required autocomplete="tel" placeholder="03XX XXXXXXX">
+          </div>
+          <div class="ibc-form-group">
+            <label for="product-quote-city">City *</label>
+            <input type="text" id="product-quote-city" name="city" required autocomplete="address-level2">
+          </div>
+          <div class="ibc-form-group">
+            <label for="product-quote-quantity">Quantity *</label>
+            <input type="number" id="product-quote-quantity" name="quantity" min="1" value="1" required>
+          </div>
+        </div>
+        <div class="ibc-form-group mt-3">
+          <label for="product-quote-usage">Intended Use (optional)</label>
+          <input type="text" id="product-quote-usage" name="intended_usage" placeholder="Example: farm water storage">
+        </div>
+        <button type="submit" class="ibc-btn ibc-btn-primary ibc-btn-lg w-100 justify-content-center">
+          <i class="bi bi-send"></i> Request Quote
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

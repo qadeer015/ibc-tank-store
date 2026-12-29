@@ -62,25 +62,19 @@
 
       <!-- Product Info -->
       <div>
-        <!-- Rating Display -->
-        <div class="ibc-rating-display">
-          <div class="ibc-rating-stars">
-            <% for(let i = 1; i <= 5; i++) { %>
-              <% if(i <= Math.floor(product.rating)) { %>
-                <button type="button" class="ibc-review-star-button" data-review-rating="<%= i %>" aria-label="Write a <%= i %> star review"><i class="bi bi-star-fill"></i></button>
-              <% } else if(i === Math.ceil(product.rating) && product.rating % 1 > 0) { %>
-                <button type="button" class="ibc-review-star-button" data-review-rating="<%= i %>" aria-label="Write a <%= i %> star review"><i class="bi bi-star-half"></i></button>
-              <% } else { %>
-                <button type="button" class="ibc-review-star-button" data-review-rating="<%= i %>" aria-label="Write a <%= i %> star review"><i class="bi bi-star"></i></button>
+        <% if (Number(product.rating_count) > 0) { %>
+          <div class="ibc-rating-display">
+            <div class="ibc-rating-stars" aria-label="<%= product.rating %> out of 5 stars">
+              <% for(let i = 1; i <= 5; i++) { %>
+                <i class="bi <%= i <= Math.round(product.rating) ? 'bi-star-fill' : 'bi-star' %>"></i>
               <% } %>
-            <% } %>
+            </div>
+            <span><%= product.rating %> (<%= product.rating_count %> review<%= Number(product.rating_count) === 1 ? '' : 's' %>)</span>
           </div>
-          <span><%= product.rating %> (<%= product.rating_count %>)</span>
-          <button type="button" class="bg-transparent outline-none border-0" data-review-open>Write a review</button>
-        </div>
-        <!-- Name -->
-        <h1 style="font-size:32px;font-weight:800;color:var(--ibc-dark);margin-bottom:12px;display:block"><%= product.name %></h1>
-
+        <% } else { %>
+          <p class="text-muted small mb-2">No customer reviews yet.</p>
+        <% } %>
+        <button type="button" class="bg-transparent outline-none border-0 text-primary p-0" data-review-open>Write a review</button>
         <!-- Price -->
         <div class="ibc-product-show-price">
           <% const pricing = product.pricing || { onSale: false, current: product.price, list: product.price, discountPercent: 0 }; %>
@@ -99,7 +93,7 @@
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin:16px 0">
           <div class="ibc-info-badge">
             <i class="bi bi-box-seam"></i>
-            <span><%= product.stock > 0 ? 'Stock Available' : 'Out of Stock' %></span>
+            <span><%= product.stock > 0 ? 'In stock: ' + product.stock : 'Out of stock' %></span>
           </div>
           <div class="ibc-info-badge">
             <i class="bi bi-shield-check"></i>
@@ -107,30 +101,26 @@
           </div>
           <div class="ibc-info-badge">
             <i class="bi bi-star-fill" style="color:var(--ibc-accent)"></i>
-            <span><%= product.rating %> / 5</span>
+            <span><%= Number(product.rating_count) > 0 ? product.rating + ' / 5' : 'No ratings yet' %></span>
           </div>
         </div>
 
         <!-- CTA Buttons -->
         <div class="ibc-product-cta-buttons">
-          <a href="https://wa.me/<%= settings.contact_number %>?text=<%= encodeURIComponent('Hello, I am interested in your IBC tanks. Please share pricing and availability for: ' + product.name) %>"
-             class="ibc-btn ibc-btn-whatsapp ibc-btn-lg" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-whatsapp"></i> WhatsApp Now
-          </a>
-          <a href="#quote-form-anchor" class="ibc-btn ibc-btn-primary ibc-btn-lg">
-            <i class="bi bi-chat-quote"></i> Get Free Quote
-          </a>
           <form action="/cart/add" method="POST" class="ibc-add-cart">
             <input type="hidden" name="productId" value="<%= product.id %>">
-            <label class="ibc-sr-only" for="cart-quantity">Quantity</label>
+            <label for="cart-quantity">Quantity</label>
             <input id="cart-quantity" type="number" name="quantity" value="1" min="1" max="<%= Math.max(product.stock || 0, 1) %>" <%= product.stock > 0 ? '' : 'disabled' %>>
-            <button type="submit" class="ibc-btn ibc-btn-dark ibc-btn-lg" <%= product.stock > 0 ? '' : 'disabled' %>>
+            <button type="submit" class="ibc-btn ibc-btn-primary ibc-btn-lg" <%= product.stock > 0 ? '' : 'disabled' %>>
               <i class="bi bi-cart-plus"></i> Add to cart
             </button>
-            <button type="submit" class="ibc-btn ibc-btn-primary ibc-btn-lg" formaction="/buy-now" <%= product.stock > 0 ? '' : 'disabled' %>>
+            <button type="submit" class="ibc-btn ibc-btn-dark ibc-btn-lg" formaction="/buy-now" <%= product.stock > 0 ? '' : 'disabled' %>>
               <i class="bi bi-lightning-charge"></i> Buy now
             </button>
           </form>
+          <button type="button" class="ibc-btn ibc-btn-outline ibc-btn-lg" data-product-quote-open>
+            <i class="bi bi-chat-quote"></i> Request bulk quote
+          </button>
         </div>
 
         <!-- Specifications -->
@@ -152,45 +142,63 @@
         <div class="ibc-trust-signals">
           <div class="ibc-trust-signal">
             <i class="bi bi-truck"></i>
-            <span>Nationwide Delivery</span>
+            <span>Delivery Confirmed by Quote</span>
           </div>
           <div class="ibc-trust-signal">
             <i class="bi bi-box-seam"></i>
-            <span>Bulk Orders Available</span>
+            <span>Bulk Enquiries Welcome</span>
           </div>
           <div class="ibc-trust-signal">
             <i class="bi bi-lightning-charge"></i>
-            <span>Fast Response</span>
+            <span>Support by Phone or WhatsApp</span>
           </div>
           <div class="ibc-trust-signal">
-            <i class="bi bi-shield-check"></i>
-            <span>Quality Guaranteed</span>
+            <i class="bi bi-info-circle"></i>
+            <span>Specifications Confirmed Before Order</span>
           </div>
         </div>
       </div>
     </div>
 
+    <section aria-labelledby="bulk-pricing-heading" style="margin-top:32px">
+      <h2 id="bulk-pricing-heading" class="h4 mb-2">Bulk Order Options</h2>
+      <p class="text-muted mb-3">Suggested quantity bands; these do not imply an automatic discount. Final pricing depends on stock and delivery.</p>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>Quantity</th><th>Pricing</th></tr></thead>
+          <tbody>
+            <tr><td>1 tank</td><td>Standard listed price</td></tr>
+            <tr><td>2–5 tanks</td><td>Request bulk pricing</td></tr>
+            <tr><td>6–10 tanks</td><td>Request bulk pricing</td></tr>
+            <tr><td>10+ tanks</td><td>Custom quotation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Tabs -->
     <div class="ibc-product-tabs" style="margin-top:40px">
       <div class="ibc-tab-nav">
-        <button class="ibc-tab-btn active" data-tab="description"><i class="bi bi-file-text"></i> Description</button>
-        <button class="ibc-tab-btn" data-tab="additional-info"><i class="bi bi-info-circle"></i> Additional Info</button>
+        <button class="ibc-tab-btn active" data-tab="overview"><i class="bi bi-file-text"></i> Overview</button>
+        <button class="ibc-tab-btn" data-tab="specifications"><i class="bi bi-list-check"></i> Specifications</button>
+        <button class="ibc-tab-btn" data-tab="applications"><i class="bi bi-grid"></i> Applications</button>
+        <button class="ibc-tab-btn" data-tab="faqs"><i class="bi bi-question-circle"></i> FAQs</button>
         <button class="ibc-tab-btn" data-tab="reviews"><i class="bi bi-chat-dots"></i> Reviews</button>
       </div>
 
-      <div class="ibc-tab-content" id="description" style="display:block">
+      <div class="ibc-tab-content" id="overview" style="display:block">
         <div class="ibc-tab-panel">
-          <h3>Description</h3>
-          <%- product.description || '<p style="color:var(--ibc-gray-500)">No description available.</p>' %>
+          <h2>Overview</h2>
+          <p><%= product.name %><%= product.category_name ? ' is listed in the ' + product.category_name + ' category.' : '.' %></p>
         </div>
       </div>
 
-      <div class="ibc-tab-content" id="additional-info" style="display:none">
+      <div class="ibc-tab-content" id="specifications" style="display:none">
         <div class="ibc-tab-panel">
-          <h3>Additional Information</h3>
-          <% if (product.additional_info && Object.keys(product.additional_info).length > 0) { %>
+          <h2>Specifications</h2>
+          <% if (product.specs && Object.keys(product.specs).length > 0) { %>
             <table class="ibc-spec-table">
-              <% Object.entries(product.additional_info).forEach(([key, value]) => { %>
+              <% Object.entries(product.specs).forEach(([key, value]) => { %>
                 <tr>
                   <td><%= key %></td>
                   <td><%= value != null && typeof value === 'object' ? JSON.stringify(value) : value %></td>
@@ -198,8 +206,39 @@
               <% }) %>
             </table>
           <% } else { %>
-            <p style="color:var(--ibc-gray-500)">No additional information available.</p>
+            <p style="color:var(--ibc-gray-500)">Specifications have not been provided. Confirm dimensions and construction before ordering.</p>
           <% } %>
+        </div>
+      </div>
+
+      <div class="ibc-tab-content" id="applications" style="display:none">
+        <div class="ibc-tab-panel">
+          <h2>Applications</h2>
+          <p>Potential uses should be confirmed against the tank's actual construction and compatibility. Discuss agricultural, industrial, or commercial use with our team before purchase.</p>
+        </div>
+      </div>
+
+      <div class="ibc-tab-content" id="faqs" style="display:none">
+        <div class="ibc-tab-panel">
+          <h2>Frequently Asked Questions</h2>
+          <div class="ibc-faq-list">
+            <div class="ibc-faq-item ibc-open">
+              <button class="ibc-faq-question" type="button">What condition is this tank?<i class="bi bi-chevron-down"></i></button>
+              <div class="ibc-faq-answer"><p><%= product.product_condition || 'The condition has not been specified. Confirm it before purchase.' %></p></div>
+            </div>
+            <div class="ibc-faq-item">
+              <button class="ibc-faq-question" type="button">Can this tank hold diesel or petrol?<i class="bi bi-chevron-down"></i></button>
+              <div class="ibc-faq-answer"><p>Suitability depends on the tank's construction and prior use. Confirm compatibility before ordering.</p></div>
+            </div>
+            <div class="ibc-faq-item">
+              <button class="ibc-faq-question" type="button">Can I order multiple tanks?<i class="bi bi-chevron-down"></i></button>
+              <div class="ibc-faq-answer"><p>Yes. Use the bulk quotation option to provide quantity and delivery city for an exact quote.</p></div>
+            </div>
+            <div class="ibc-faq-item">
+              <button class="ibc-faq-question" type="button">What are the delivery cost and warranty terms?<i class="bi bi-chevron-down"></i></button>
+              <div class="ibc-faq-answer"><p>Delivery cost varies by location and quantity. Warranty or return coverage, if applicable, should be confirmed before purchase.</p></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -280,6 +319,13 @@
       </div>
     </div>
 
+    <% if (product.description && product.description.trim()) { %>
+      <section style="margin-top:32px" aria-labelledby="long-description-heading">
+        <h2 id="long-description-heading" class="h4">Product Description</h2>
+        <%- product.description %>
+      </section>
+    <% } %>
+
     <% if (typeof relatedProducts !== 'undefined' && relatedProducts.length > 0) { %>
       <section style="margin-top:48px" aria-labelledby="related-products-heading">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px">
@@ -344,6 +390,34 @@
 </div>
 
 <%- include('../partials/modals/_review-modal.ejs') %>
+<%- include('../partials/modals/_quote-modal.ejs') %>
+
+<div class="ibc-mobile-purchase-bar" aria-label="Purchase actions">
+  <button type="button" class="ibc-btn ibc-btn-dark" data-scroll-cart>
+    <i class="bi bi-cart-plus"></i> Add to cart
+  </button>
+  <button type="button" class="ibc-btn ibc-btn-primary" data-product-quote-open>
+    <i class="bi bi-chat-quote"></i> Bulk quote
+  </button>
+</div>
+
+<script>
+  document.body.classList.add('ibc-product-page');
+
+  document.querySelectorAll('[data-product-quote-open]').forEach(function(button) {
+    button.addEventListener('click', function() {
+      if (typeof bootstrap !== 'undefined') {
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('productQuoteModal')).show();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-scroll-cart]').forEach(function(button) {
+    button.addEventListener('click', function() {
+      document.querySelector('.ibc-product-cta-buttons')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+</script>
 
 <!-- Quote Form -->
 <%- include('../partials/_quote_form.ejs') %>
