@@ -54,6 +54,28 @@
   <%- include('../shared/_styles') %>
 
   <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "IBC Tank Store",
+      "url": "https://ibctankstore.com/",
+      "logo": "https://ibctankstore.com/img/brand/logo.png"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "IBC Tank Store",
+      "url": "https://ibctankstore.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://ibctankstore.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
   <% if (typeof schemaMarkup !== 'undefined' && schemaMarkup) {
        const schemaEntries = Array.isArray(schemaMarkup) ? schemaMarkup : [schemaMarkup];
        schemaEntries.forEach(function(schema) { %>

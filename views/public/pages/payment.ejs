@@ -91,12 +91,12 @@
                     <div class="col-6 mb-3 text-center">
                       <img src="/images/jazzcash-logo.png" alt="JazzCash" class="img-fluid mb-2" style="height: 30px;">
                       <p class="mb-1">Send to:</p>
-                      <strong>03204904565</strong>
+                      <strong><%= settings.contact_number %></strong>
                     </div>
                     <div class="col-6 mb-3 text-center">
                       <img src="/images/easypaisa-logo.png" alt="EasyPaisa" class="img-fluid mb-2" style="height: 30px;">
                       <p class="mb-1">Send to:</p>
-                      <strong>03204904565</strong>
+                      <strong><%= settings.contact_number %></strong>
                     </div>
                   </div>
                   <div class="mt-2">
@@ -164,7 +164,7 @@
                   <div class="accordion-body">
                     For security, we recommend:
                     <ol>
-                      <li>Call our verified number <strong>03204904565</strong> to confirm details</li>
+                      <li>Call our verified number <strong><%= settings.contact_number %></strong> to confirm details</li>
                       <li>Visit our Lahore office to collect bank letter</li>
                       <li>Make a small test transfer first (PKR 100-500)</li>
                     </ol>
@@ -232,9 +232,9 @@
             <h4 class="alert-heading">Payment Assistance</h4>
             <p class="mb-1">Having trouble with payment? Contact our support team:</p>
             <ul class="mb-0">
-              <li><i class="bi bi-telephone"></i> <a href="tel:03204904565">03204904565</a> (Press 3 for Payments)</li>
-              <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/923204904565?text=Payment%20Help%20for%20Order%20">WhatsApp Payments Support</a></li>
-              <li><i class="bi bi-envelope"></i> <a href="mailto:ibctank.team@gmail.com">ibctank.team@gmail.com</a></li>
+              <li><i class="bi bi-telephone"></i> <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> (Press 3 for Payments)</li>
+              <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/<%= settings.contact_number %>?text=Payment%20Help%20for%20Order%20">WhatsApp Payments Support</a></li>
+              <li><i class="bi bi-envelope"></i> <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a></li>
               <li><i class="bi bi-clock"></i> Payment Support Hours: 9AM-6PM (Mon-Sat)</li>
             </ul>
           </div>

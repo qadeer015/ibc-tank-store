@@ -57,7 +57,17 @@ app.set("layout", "layouts/public");
 // Dynamic sitemap before static files (replaces stale public/sitemap.xml)
 app.use(sitemapRoutes);
 
-app.use(express.static(path.join(__dirname, '../public')));
+app.use((req, res, next) => {
+    if (!req.path.startsWith('/admin')) {
+        res.setHeader('X-Robots-Tag', 'index, follow');
+    }
+    res.setHeader('Link', '<https://ibctankstore.com/sitemap.xml>; rel="sitemap"');
+    next();
+});
+
+app.use(express.static(path.join(__dirname, '../public'), {
+    maxAge: process.env.NODE_ENV === 'production' ? '1d' : 0
+}));
 // Serve static files from uploads directory in development
 if (process.env.NODE_ENV !== 'production') {
     app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
@@ -133,10 +143,25 @@ app.use((req, res, next) => {
 
 app.get('/', async (req, res, next) => {
     try {
-        // Explicitly convert all numeric parameters
-        let featuredProducts = await Product.getTopRated(4, 5);
-        const categories = await Category.getAll({ activeOnly: true });
-        let latestProducts = await Product.getLatest(8);
+        const [featuredResult, categoriesResult, latestResult] = await Promise.allSettled([
+            Product.getTopRated(4, 5),
+            Category.getAll({ activeOnly: true }),
+            Product.getLatest(8)
+        ]);
+
+        if (featuredResult.status === 'rejected') {
+            console.error('Featured products unavailable:', featuredResult.reason);
+        }
+        if (categoriesResult.status === 'rejected') {
+            console.error('Categories unavailable:', categoriesResult.reason);
+        }
+        if (latestResult.status === 'rejected') {
+            console.error('Latest products unavailable:', latestResult.reason);
+        }
+
+        let featuredProducts = featuredResult.status === 'fulfilled' ? featuredResult.value : [];
+        let categories = categoriesResult.status === 'fulfilled' ? categoriesResult.value : [];
+        let latestProducts = latestResult.status === 'fulfilled' ? latestResult.value : [];
 
         const searchQuery = req.query.search || '';
         const selectedCategory = req.query.category || '';
@@ -180,7 +205,7 @@ app.get('/', async (req, res, next) => {
             condition,
             productImages: [],
             user: req.user,
-            metaTitle: "IBC Tank Store - Pakistan's #1 Supplier of IBC Tanks & Storage Solutions",
+            metaTitle: "IBC Tank Store - IBC Tanks & Storage Solutions in Pakistan",
             metaDescription: "Pakistan's trusted supplier of 1000 Liter IBC Tanks. Water, chemical, fertilizer & industrial storage tanks with nationwide delivery. Get a free quote today!",
             metaKeywords: "IBC Tank Pakistan, IBC Tank Lahore, 1000 Liter Water Tank, IBC Tank Price Pakistan, Chemical Storage Tank, Food Grade IBC Tank, Fertilizer IBC Tank",
             canonicalPath: '/',

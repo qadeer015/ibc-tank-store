@@ -3,6 +3,10 @@ const Setting = require("../models/Setting");
 const { readSettingsCookie, saveSettingsCookie } = require("../utils/settingsCookie");
 
 module.exports = async function settingMiddleware(req, res, next) {
+    const fallbackSettings = {
+        price_currency: 'PKR'
+    };
+
     try {
         let settings = readSettingsCookie(req);
 
@@ -23,11 +27,11 @@ module.exports = async function settingMiddleware(req, res, next) {
         }
 
         // Make settings accessible to views
-        res.locals.settings = settings;
+        res.locals.settings = { ...fallbackSettings, ...(settings || {}) };
         next();
     } catch (err) {
         console.error("Error in setting middleware:", err);
-        res.locals.settings = {};
+        res.locals.settings = fallbackSettings;
         next();
     }
 };
