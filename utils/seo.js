@@ -64,7 +64,7 @@ function buildProductSchema(product, { siteUrl, currency = 'PKR', images = [] } 
       '@type': 'Offer',
       url: `${siteUrl}/products/${product.id}`,
       priceCurrency: currency || 'PKR',
-      price: String(product.price),
+      price: String(product.pricing ? product.pricing.current : product.price),
       availability:
         product.stock > 0
           ? 'https://schema.org/InStock'
