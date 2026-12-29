@@ -116,6 +116,7 @@ class Product {
             SELECT 
                 p.*,
                 c.name AS category_name,
+                c.slug AS category_slug,
                 COALESCE(r.rating, 0) AS rating,
                 COALESCE(r.rating_count, 0) AS rating_count
             FROM products p

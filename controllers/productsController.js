@@ -192,6 +192,9 @@ const productController = {
                 rating: product.rating ? parseFloat(product.rating).toFixed(1) : 0,
                 price: parseInt(product.price, 10),
                 pricing: pricingFrom(product),
+                description: typeof product.description === 'string'
+                    ? product.description.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi, '')
+                    : product.description,
             };
 
             const view = (req.user && (req.user.role === 'admin' || req.user.role === 'developer') && req.baseUrl === '/admin')
