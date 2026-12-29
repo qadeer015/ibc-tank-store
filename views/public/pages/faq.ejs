@@ -6,13 +6,13 @@
         <div class="card-body p-lg-5">
           <h1 class="text-center mb-4">Frequently Asked Questions</h1>
           <p class="text-center text-muted mb-5">Find answers to common questions about our products and services</p>
-          
+
           <div class="accordion" id="faqAccordion">
-            
+
             <!-- Product Questions -->
             <div class="mb-4">
               <h2 class="mb-3 border-bottom pb-2">Product Questions</h2>
-              
+
               <div class="accordion-item">
                 <h3 class="accordion-header" id="headingOne">
                   <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
@@ -25,25 +25,13 @@
                   </div>
                 </div>
               </div>
-              
-              <div class="accordion-item">
-                <h3 class="accordion-header" id="headingTwo">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
-                    What is Sumandri Jhag insulation material?
-                  </button>
-                </h3>
-                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Sumandri Jhag is our premium insulating material specifically designed for temperature control of storage containers. It's durable, weather-resistant, and perfect for maintaining contents at stable temperatures in Pakistan's climate.
-                  </div>
-                </div>
-              </div>
+
             </div>
-            
+
             <!-- Ordering & Payment -->
             <div class="mb-4">
               <h2 class="mb-3 border-bottom pb-2">Ordering & Payment</h2>
-              
+
               <div class="accordion-item">
                 <h3 class="accordion-header" id="headingThree">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
@@ -62,7 +50,7 @@
                   </div>
                 </div>
               </div>
-              
+
               <div class="accordion-item">
                 <h3 class="accordion-header" id="headingFour">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
@@ -71,16 +59,16 @@
                 </h3>
                 <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
                   <div class="accordion-body">
-                    Yes! We offer significant discounts for bulk purchases of IBC tanks, drums, or Sumandri Jhag. Contact our sales team at <a href="tel:03204904565">03204904565</a> for customized quotes based on your quantity requirements.
+                    Yes! We offer discounts for bulk purchases of IBC tanks and related containers. Contact our sales team at <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> for customized quotes based on your quantity requirements.
                   </div>
                 </div>
               </div>
             </div>
-            
+
             <!-- Delivery -->
             <div class="mb-4">
               <h2 class="mb-3 border-bottom pb-2">Delivery & Logistics</h2>
-              
+
               <div class="accordion-item">
                 <h3 class="accordion-header" id="headingFive">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
@@ -98,7 +86,7 @@
                   </div>
                 </div>
               </div>
-              
+
               <div class="accordion-item">
                 <h3 class="accordion-header" id="headingSix">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix">
@@ -112,11 +100,11 @@
                 </div>
               </div>
             </div>
-            
+
             <!-- Product Care -->
             <div class="mb-4">
               <h2 class="mb-3 border-bottom pb-2">Product Care & Maintenance</h2>
-              
+
               <div class="accordion-item">
                 <h3 class="accordion-header" id="headingSeven">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven">
@@ -136,40 +124,22 @@
                   </div>
                 </div>
               </div>
-              
-              <div class="accordion-item">
-                <h3 class="accordion-header" id="headingEight">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight">
-                    How long does Sumandri Jhag insulation last?
-                  </button>
-                </h3>
-                <div id="collapseEight" class="accordion-collapse collapse" aria-labelledby="headingEight" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    With proper care, our Sumandri Jhag typically lasts 3-5 years in Pakistan's climate. For maximum lifespan:
-                    <ul>
-                      <li>Keep dry when not in use</li>
-                      <li>Store in shaded areas</li>
-                      <li>Clean gently with mild detergent</li>
-                      <li>Inspect annually for wear</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+
             </div>
-            
+
             <!-- Contact -->
             <div class="mt-5">
               <div class="alert alert-info">
                 <h4 class="alert-heading">Still have questions?</h4>
                 <p class="mb-1">Our team is happy to help with any other inquiries:</p>
                 <ul class="mb-0">
-                  <li><i class="bi bi-telephone"></i> <a href="tel:03204904565">03204904565</a> (9am-7pm)</li>
-                  <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/923204904565">WhatsApp Chat</a></li>
-                  <li><i class="bi bi-envelope"></i> <a href="mailto:ibctank.team@gmail.com">ibctank.team@gmail.com</a></li>
+                  <li><i class="bi bi-telephone"></i> <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> (9am-7pm)</li>
+                  <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/<%= settings.contact_number %>">WhatsApp Chat</a></li>
+                  <li><i class="bi bi-envelope"></i> <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a></li>
                 </ul>
               </div>
             </div>
-            
+
           </div>
         </div>
       </div>

@@ -49,7 +49,7 @@
                     <b>NOTE:</b> Notification settings are currently set to
                     <code><%= settings.notification_method %></code>.
                     <ul>
-                      <li>Email: <code><%= settings.notification_email || 'ibctank.team@gmail.com' %></code></li>
+                      <li>Email: <code><%= settings.notification_email || settings.contact_email || '' %></code></li>
                       <li>Discord: <code><%= settings.notification_endpoint || 'Not Set' %></code></li>
                     </ul>
                   </small>

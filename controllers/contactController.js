@@ -45,7 +45,7 @@ const contactController = {
                 });
 
                 sendEmail({
-                    to: "ibctank.team@gmail.com",
+                    to: settings.contact_email,
                     subject: "New Contact Form Message",
                     text: `Message from ${name}`,
                     html
