@@ -1,6 +1,7 @@
 // controllers/categoryController.js
 const Category = require('../models/Category');
 const Product = require('../models/Product');
+const { SITE_URL } = require('../utils/seo');
 
 // Normalise a nested row payload (array or object map) coming from the client
 const normalizeRows = (input) => {
@@ -174,11 +175,35 @@ const categoryController = {
             }
 
             const products = await Category.getCategoryProducts(category.id);
+            const breadcrumbSchema = {
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                    { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+                    { '@type': 'ListItem', position: 3, name: category.name, item: `${SITE_URL}/categories/${category.slug}` },
+                ],
+            };
+            const itemListSchema = products.length ? {
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                name: category.name,
+                numberOfItems: products.length,
+                itemListElement: products.slice(0, 12).map((product, index) => ({
+                    '@type': 'ListItem',
+                    position: index + 1,
+                    url: `${SITE_URL}/products/${product.id}`,
+                    name: product.name,
+                })),
+            } : null;
             return res.render('public/categories/show', {
                 title: category.meta_title || category.name,
                 metaDescription: category.meta_description,
                 category,
-                products
+                products,
+                canonicalPath: `/categories/${category.slug}`,
+                path: `/categories/${category.slug}`,
+                schemaMarkup: itemListSchema ? [breadcrumbSchema, itemListSchema] : breadcrumbSchema,
             });
         } catch (error) {
             console.error('Show category error:', error);

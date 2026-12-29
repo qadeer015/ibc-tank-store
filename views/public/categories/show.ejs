@@ -16,6 +16,36 @@
     </div>
 </section>
 
+<!-- Inventory summary -->
+<%
+  const availableConditions = [...new Set(products.map(p => p.product_condition).filter(Boolean))];
+  const availableCapacityValues = [...new Set(products.map(p => p.specs && p.specs.capacity).filter(Boolean))];
+  const prices = products.map(p => Number(p.sale_price && Number(p.sale_price) < Number(p.price) ? p.sale_price : p.price)).filter(n => Number.isFinite(n) && n > 0);
+  const lowestPrice = prices.length ? Math.min(...prices) : null;
+  const highestPrice = prices.length ? Math.max(...prices) : null;
+%>
+<section class="ibc-section ibc-bg-white">
+  <div class="ibc-container">
+    <h2 class="ibc-section-title ibc-animate">Available Options</h2>
+    <div class="ibc-accent-line"></div>
+    <div class="ibc-specs-section ibc-animate" style="max-width:900px;margin:24px auto 0">
+      <table class="ibc-spec-table">
+        <tr><td>Listed products</td><td><%= products.length %></td></tr>
+        <tr><td>In-stock products</td><td><%= products.filter(p => Number(p.stock) > 0).length %></td></tr>
+        <% if (availableConditions.length) { %>
+          <tr><td>Conditions</td><td><%= availableConditions.join(', ') %></td></tr>
+        <% } %>
+        <% if (availableCapacityValues.length) { %>
+          <tr><td>Available capacities</td><td><%= availableCapacityValues.join(', ') %></td></tr>
+        <% } %>
+        <% if (lowestPrice !== null) { %>
+          <tr><td>Current price range</td><td><%= settings.price_currency || 'PKR' %> <%= lowestPrice.toLocaleString('en-PK') %><% if (highestPrice !== lowestPrice) { %> - <%= settings.price_currency || 'PKR' %> <%= highestPrice.toLocaleString('en-PK') %><% } %></td></tr>
+        <% } %>
+      </table>
+    </div>
+  </div>
+</section>
+
 <!-- Features -->
 <section class="ibc-section ibc-bg-white">
   <div class="ibc-container">
@@ -88,7 +118,15 @@
                     <h3><%= product.name %></h3>
                     <div class="ibc-product-capacity" title="Capacity: <%= product.specs && product.specs.capacity ? product.specs.capacity : '' %>"><i class="bi bi-box"></i><%= product.specs && product.specs.capacity ? product.specs.capacity : '' %></div>
                   </div>
-                  <!-- <p class="ibc-product-usage"><%- product.description %></p> -->
+                  <% if (product.product_condition) { %>
+                    <p class="ibc-product-usage">Condition: <%= product.product_condition %></p>
+                  <% } %>
+                  <div class="ibc-catalog-meta">
+                    <span class="price-text"><%= settings.price_currency || 'PKR' %> <%= Number(product.sale_price && Number(product.sale_price) < Number(product.price) ? product.sale_price : product.price || 0).toLocaleString('en-PK') %></span>
+                    <span class="<%= Number(product.stock) > 0 ? 'is-available' : 'is-unavailable' %>">
+                      <%= Number(product.stock) > 0 ? 'In stock (' + product.stock + ')' : 'Out of stock' %>
+                    </span>
+                  </div>
                 </div>
                 <div class="ibc-product-hover-arrow"><i class="bi bi-arrow-right"></i></div>
               </a>
@@ -98,6 +136,18 @@
             <p style="text-align:center;color:var(--ibc-gray-700)">No products available in this category yet.</p>
         <% } %>
     </div>
+</section>
+
+<!-- Delivery -->
+<section class="ibc-section ibc-bg-white">
+  <div class="ibc-container">
+    <h2 class="ibc-section-title ibc-animate">Availability and Delivery</h2>
+    <div class="ibc-accent-line"></div>
+    <p class="ibc-section-subtitle ibc-animate">
+      Availability and delivery arrangements are confirmed from the listed product stock and the customer's delivery location.
+      Contact our team for current stock, an exact quote, and estimated delivery.
+    </p>
+  </div>
 </section>
 
 <!-- FAQs -->
