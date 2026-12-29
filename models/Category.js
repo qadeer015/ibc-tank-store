@@ -1,5 +1,6 @@
 // models/Category.js
 const db = require("../config/db");
+const { parseJsonField } = require("../utils/jsonField");
 
 const slugify = (text) =>
     String(text || '')
@@ -84,12 +85,16 @@ class Category {
     static async getCategoryProducts(categoryId, { limit = 12 } = {}) {
         const [rows] = await db.execute(
             `SELECT p.* FROM products p
-             WHERE p.category_id = ? AND p.stock > 0
+             WHERE p.category_id = ?
              ORDER BY p.created_at DESC
              LIMIT ${parseInt(limit, 10) || 12}`,
             [categoryId]
         );
-        return rows;
+        return rows.map((product) => ({
+            ...product,
+            specs: parseJsonField(product.specs),
+            additional_info: parseJsonField(product.additional_info),
+        }));
     }
 
     // ---------------------------------------------------------
