@@ -104,22 +104,6 @@
           </div>
         </div>
 
-        <!-- Inventory summary -->
-        <div class="ibc-specs-section">
-          <h3><i class="bi bi-info-circle"></i> Product Details</h3>
-          <table class="ibc-spec-table">
-            <tr><td>Product ID</td><td><%= product.id %></td></tr>
-            <% if (product.category_name) { %>
-              <tr><td>Category</td><td><%= product.category_name %></td></tr>
-            <% } %>
-            <tr><td>Condition</td><td><%= product.product_condition || 'Not specified' %></td></tr>
-            <tr><td>Availability</td><td><%= product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' %></td></tr>
-            <% if (product.specs && product.specs.capacity) { %>
-              <tr><td>Capacity</td><td><%= product.specs.capacity %></td></tr>
-            <% } %>
-          </table>
-        </div>
-
         <!-- CTA Buttons -->
         <div class="ibc-product-cta-buttons">
           <div class="ibc-product-primary-actions">
