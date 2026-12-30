@@ -1,12 +1,14 @@
-<!-- views/public/pages/shipping-and-delivery.ejs -->
-<div class="container my-5">
-  <div class="row">
-    <div class="col-lg-12">
-      <div class="card shadow">
-        <div class="card-body p-lg-5">
-          <h1 class="text-center mb-4">Shipping & Delivery</h1>
-          <p class="text-center text-muted mb-5">Reliable delivery of IBC tanks and containers across Pakistan</p>
+<section class="ibc-page-hero">
+  <div class="ibc-container">
+    <div class="ibc-breadcrumb"><a href="/">Home</a> <i class="bi bi-chevron-right" style="font-size:10px"></i> <span>Shipping & Delivery</span></div>
+    <h1>Shipping & Delivery</h1>
+    <p>Reliable delivery of IBC tanks and containers across Pakistan.</p>
+  </div>
+</section>
 
+<section class="ibc-section ibc-info-page">
+  <div class="ibc-container">
+    <div class="ibc-info-content">
           <div class="alert alert-primary">
             <h4 class="alert-heading"><i class="bi bi-truck me-2"></i>Industrial Product Delivery Specialists</h4>
             <p class="mb-0">We handle heavy/large items with proper equipment and safety measures - unlike standard couriers.</p>
@@ -79,7 +81,7 @@
             <div class="accordion" id="deliveryAccordion">
               <div class="accordion-item">
                 <h3 class="accordion-header" id="deliveryHeadingOne">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#deliveryCollapseOne">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#deliveryCollapseOne" aria-expanded="true" aria-controls="deliveryCollapseOne">
                     Can I pick up my order from your warehouse?
                   </button>
                 </h3>
@@ -91,7 +93,7 @@
               </div>
               <div class="accordion-item">
                 <h3 class="accordion-header" id="deliveryHeadingTwo">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#deliveryCollapseTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#deliveryCollapseTwo" aria-expanded="false" aria-controls="deliveryCollapseTwo">
                     How are oversized IBC tanks shipped?
                   </button>
                 </h3>
@@ -110,7 +112,7 @@
               </div>
               <div class="accordion-item">
                 <h3 class="accordion-header" id="deliveryHeadingThree">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#deliveryCollapseThree">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#deliveryCollapseThree" aria-expanded="false" aria-controls="deliveryCollapseThree">
                     What if I'm not available when delivery arrives?
                   </button>
                 </h3>
@@ -148,7 +150,7 @@
                       <li>Estimated delivery window updates</li>
                       <li>Driver contact information</li>
                     </ul>
-                    <a href="/order-tracking" class="btn btn-primary">Track Your Order</a>
+                    <a href="/order-tracking" class="ibc-btn ibc-btn-dark">Track Your Order</a>
                   </div>
                 </div>
               </div>
@@ -168,8 +170,6 @@
               <li><i class="bi bi-envelope"></i> <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a></li>
             </ul>
           </div>
-        </div>
-      </div>
     </div>
   </div>
-</div>
+</section>

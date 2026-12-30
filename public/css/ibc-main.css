@@ -230,6 +230,29 @@ img{max-width:100%;height:auto}
 .ibc-breadcrumb a:hover{color:var(--ibc-accent)}
 .ibc-breadcrumb span{color:var(--ibc-accent)}
 
+/* Information pages */
+.ibc-info-page{background:var(--ibc-gray-100)}
+.ibc-info-content{max-width:980px;margin:0 auto;padding:24px;background:var(--ibc-white);border:1px solid var(--ibc-gray-300);border-radius:var(--ibc-radius-lg);box-shadow:var(--ibc-shadow-sm);overflow-wrap:anywhere}
+@media(min-width:768px){.ibc-info-content{padding:48px}}
+.ibc-info-page h2{color:var(--ibc-dark);font-size:clamp(20px,2.4vw,25px)}
+.ibc-info-page p,.ibc-info-page li,.ibc-info-page .accordion-body{color:var(--ibc-gray-700);line-height:1.75}
+.ibc-info-page li+li{margin-top:5px}
+.ibc-info-page a:not(.ibc-btn){color:var(--ibc-primary);font-weight:600}
+.ibc-info-page a:not(.ibc-btn):hover{color:var(--ibc-primary-light);text-decoration:underline!important}
+.ibc-info-page .accordion .accordion-item{border:1px solid var(--ibc-gray-300);border-radius:var(--ibc-radius-sm);margin-bottom:10px;overflow:hidden}
+.ibc-info-page .accordion-button{padding:18px 20px;color:var(--ibc-dark);font-weight:600;line-height:1.5;box-shadow:none}
+.ibc-info-page .accordion-button:not(.collapsed){color:var(--ibc-primary);background:#eff6f1;box-shadow:none}
+.ibc-info-page .accordion-button:focus-visible{outline:2px solid var(--ibc-primary);outline-offset:-3px}
+.ibc-info-page .accordion-body{padding:18px 20px}
+.ibc-info-page .accordion-body ul,.ibc-info-page .accordion-body ol{margin-top:8px}
+.ibc-info-page .card{border:1px solid var(--ibc-gray-300);border-radius:var(--ibc-radius-md);overflow:hidden}
+.ibc-info-page .card-body{padding:24px}
+.ibc-info-page .alert{border:1px solid #cfe2d5;border-radius:var(--ibc-radius-md);background:#eff6f1;color:var(--ibc-primary-dark);padding:24px}
+.ibc-info-page .alert-heading{color:var(--ibc-primary-dark)}
+.ibc-info-page .alert ul{padding-left:20px}
+.ibc-info-page .text-primary{color:var(--ibc-primary)!important}
+.ibc-info-page .bg-primary{background-color:var(--ibc-primary)!important}
+
 /* Spec Table */
 .ibc-spec-table{width:100%;border-collapse:collapse}
 .ibc-spec-table tr{border-bottom:1px solid var(--ibc-gray-300)}
