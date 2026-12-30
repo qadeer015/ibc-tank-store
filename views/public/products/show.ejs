@@ -19,6 +19,9 @@
     <div class="ibc-breadcrumb">
       <a href="/">Home</a> <i class="bi bi-chevron-right" style="font-size:10px"></i>
       <a href="/products">Products</a> <i class="bi bi-chevron-right" style="font-size:10px"></i>
+      <% if (product.category_name) { %>
+        <a href="/categories/<%= product.category_slug %>"><%= product.category_name %></a> <i class="bi bi-chevron-right" style="font-size:10px"></i>
+      <% } %>
       <span><%= product.name %></span>
     </div>
     <h1><%= product.name %></h1>
@@ -101,6 +104,22 @@
           </div>
         </div>
 
+        <!-- Inventory summary -->
+        <div class="ibc-specs-section">
+          <h3><i class="bi bi-info-circle"></i> Product Details</h3>
+          <table class="ibc-spec-table">
+            <tr><td>Product ID</td><td><%= product.id %></td></tr>
+            <% if (product.category_name) { %>
+              <tr><td>Category</td><td><%= product.category_name %></td></tr>
+            <% } %>
+            <tr><td>Condition</td><td><%= product.product_condition || 'Not specified' %></td></tr>
+            <tr><td>Availability</td><td><%= product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' %></td></tr>
+            <% if (product.specs && product.specs.capacity) { %>
+              <tr><td>Capacity</td><td><%= product.specs.capacity %></td></tr>
+            <% } %>
+          </table>
+        </div>
+
         <!-- CTA Buttons -->
         <div class="ibc-product-cta-buttons">
           <div class="ibc-product-primary-actions">
@@ -129,15 +148,15 @@
         <div class="ibc-trust-signals">
           <div class="ibc-trust-signal">
             <i class="bi bi-truck"></i>
-            <span>Nationwide Delivery</span>
+            <span>Delivery Confirmed by Quote</span>
           </div>
           <div class="ibc-trust-signal">
             <i class="bi bi-box-seam"></i>
-            <span>Bulk Orders Available</span>
+            <span>Bulk Enquiries Welcome</span>
           </div>
           <div class="ibc-trust-signal">
             <i class="bi bi-lightning-charge"></i>
-            <span>Fast Response</span>
+            <span>Support by Phone or WhatsApp</span>
           </div>
           <div class="ibc-trust-signal">
             <i class="bi bi-patch-check"></i>
@@ -310,6 +329,42 @@
         </div>
       </div>
     </div>
+
+    <section class="ibc-section ibc-bg-white" style="margin-top:40px" aria-labelledby="product-purchase-faq">
+      <div class="ibc-container">
+        <h2 id="product-purchase-faq" class="ibc-section-title ibc-animate">Before Ordering</h2>
+        <div class="ibc-accent-line"></div>
+        <div class="ibc-faq-list ibc-animate">
+          <div class="ibc-faq-item ibc-open">
+            <button class="ibc-faq-question" type="button">
+              Is this tank currently in stock?
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="ibc-faq-answer">
+              <p><%= product.stock > 0 ? 'The inventory record currently lists ' + product.stock + ' unit(s) in stock. Availability should be confirmed before payment.' : 'The current inventory record lists this product as out of stock. Contact us for restock information.' %></p>
+            </div>
+          </div>
+          <div class="ibc-faq-item">
+            <button class="ibc-faq-question" type="button">
+              What condition is this product listed in?
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="ibc-faq-answer">
+              <p><%= product.product_condition || 'The product condition is not specified in the inventory record. Confirm the condition before purchase.' %></p>
+            </div>
+          </div>
+          <div class="ibc-faq-item">
+            <button class="ibc-faq-question" type="button">
+              Can I confirm specifications or compatibility before buying?
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="ibc-faq-answer">
+              <p>Yes. Send the product name and intended use to our team by phone or WhatsApp so the listed specifications and suitability can be confirmed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <% if (typeof relatedProducts !== 'undefined' && relatedProducts.length > 0) { %>
     <section style="margin-top:48px" aria-labelledby="related-products-heading">
