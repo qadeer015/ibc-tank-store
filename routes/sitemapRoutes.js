@@ -6,46 +6,26 @@ const Category = require('../models/Category');
 const {
   SITE_URL,
   STATIC_PAGES,
-  formatSitemapDate,
   escapeXml,
 } = require('../utils/seo');
 
 router.get('/sitemap.xml', async (req, res) => {
   try {
-    const today = formatSitemapDate(new Date());
     const [products, categories] = await Promise.all([
       Product.getSitemapEntries(),
       Category.getAll({ activeOnly: true }),
     ]);
 
     const urls = [
-      ...STATIC_PAGES.map((page) => ({
-        loc: `${SITE_URL}${page.path === '/' ? '/' : page.path}`,
-        lastmod: today,
-        changefreq: page.changefreq,
-        priority: page.priority,
-      })),
-      ...categories.map((category) => ({
-        loc: `${SITE_URL}/categories/${category.slug}`,
-        lastmod: formatSitemapDate(category.updated_at || category.created_at),
-        changefreq: 'weekly',
-        priority: '0.8',
-      })),
-      ...products.map((product) => ({
-        loc: `${SITE_URL}/products/${product.slug}`,
-        lastmod: formatSitemapDate(product.updated_at || product.created_at),
-        changefreq: 'weekly',
-        priority: '0.8',
-      })),
+      ...STATIC_PAGES.map((page) => `${SITE_URL}${page.path}`),
+      ...categories.map((category) => `${SITE_URL}/categories/${category.slug}`),
+      ...products.map((product) => `${SITE_URL}/products/${product.slug}`),
     ];
 
     const body = urls
       .map(
         (url) => `  <url>
-    <loc>${escapeXml(url.loc)}</loc>
-    <lastmod>${escapeXml(url.lastmod)}</lastmod>
-    <changefreq>${escapeXml(url.changefreq)}</changefreq>
-    <priority>${escapeXml(url.priority)}</priority>
+    <loc>${escapeXml(url)}</loc>
   </url>`
       )
       .join('\n');

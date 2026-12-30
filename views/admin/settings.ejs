@@ -34,35 +34,7 @@
                 Arrives</label>
             </div>
 
-            <% if(user.role=='developer'){ %>
-            <div class="mb-3">
-              <label for="notification_method" class="form-label">Notification Method</label>
-              <select id="notification_method" name="notification_method" class="form-select mb-2">
-                <option value="email" <%=settings.notification_method==='email' ? 'selected' : '' %>>Email</option>
-                <option value="discord" <%=settings.notification_method==='discord' ? 'selected' : '' %>>Discord
-                </option>
-              </select>
-              <div class="alert alert-danger">
-                <p>
-                  <small>
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <b>NOTE:</b> Notification settings are currently set to
-                    <code><%= settings.notification_method %></code>.
-                    <ul>
-                      <li>Email: <code><%= settings.notification_email || settings.contact_email || '' %></code></li>
-                      <li>Discord: <code><%= settings.notification_endpoint || 'Not Set' %></code></li>
-                    </ul>
-                  </small>
-                </p>
-              </div>
-            </div>
-            <%if(!settings.notification_endpoint){%>
-            <div class="mb-3">
-              <label for="notification_endpoint" class="form-label">Webhook</label>
-              <input type="text" class="form-control" id="notification_endpoint" name="notification_endpoint" placeholder="Discord Webhook URL or Admin Email" value="<%= settings.notification_endpoint || '' %>">
-            </div>
-            <%}%>
-              <% } %>
+            <p class="mb-0">Contact submission notifications are sent to the contact email address.</p>
           </div>
         </div>
 
@@ -91,17 +63,6 @@
             <div class="mb-3">
               <label for="due_date_for_payment" class="form-label">Due Date</label>
               <input type="date" class="form-control" id="due_date_for_payment" name="due_date_for_payment" value="<%= settings.due_date_for_payment || '' %>" placeholder="Access key">
-            </div>
-            <div class="card mb-4">
-              <div class="card-header">
-                <h5 class="mb-0">Editor Settings</h5>
-              </div>
-              <div class="card-body">
-                <div class="mb-3">
-                  <label for="tinymce_api_key" class="form-label">Accss key</label>
-                  <input type="text" class="form-control" id="tinymce_api_key" name="tinymce_api_key" value="<%= settings.tinymce_api_key || '' %>" placeholder="Access key">
-                </div>
-              </div>
             </div>
           </div>
         </div>

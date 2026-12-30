@@ -1,6 +1,10 @@
 // controllers/settingsController.js
 const Setting = require("../models/Setting");
-const { saveSettingsCookie, clearSettingsCookie } = require("../utils/settingsCookie");
+const editableSettings = new Set([
+  'notify_after_signin', 'notify_contact_submission',
+  'contact_number', 'contact_email', 'price_currency', 'restrict_for_payment',
+  'due_date_for_payment'
+]);
 
 exports.getSettingsPage = async (req, res) => {
   try {
@@ -8,6 +12,7 @@ exports.getSettingsPage = async (req, res) => {
     const settings = {};
 
     settingsArray.forEach((s) => {
+      if (!editableSettings.has(s.key)) return;
       try {
         settings[s.key] = JSON.parse(s.value);
       } catch {
@@ -15,7 +20,11 @@ exports.getSettingsPage = async (req, res) => {
       }
     });
 
-    res.render("admin/settings", { settings, title: "Settings", viewPage: 'settings' });
+    res.render("admin/settings", {
+      settings,
+      title: "Settings",
+      viewPage: 'settings'
+    });
   } catch (err) {
     console.error("Error loading settings:", err);
     res.status(500).send("Internal Server Error");
@@ -28,6 +37,7 @@ exports.saveSettings = async (req, res) => {
     const oldSettingsArray = await Setting.all();
     const oldSettings = {};
     oldSettingsArray.forEach((s) => {
+      if (!editableSettings.has(s.key)) return;
       try {
         oldSettings[s.key] = JSON.parse(s.value);
       } catch {
@@ -38,12 +48,9 @@ exports.saveSettings = async (req, res) => {
     const {
       notify_after_signin,
       notify_contact_submission,
-      notification_method,
-      notification_endpoint,
       contact_number,
       contact_email,
       price_currency,
-      tinymce_api_key,
       restrict_for_payment,  
       due_date_for_payment
     } = req.body;
@@ -51,12 +58,9 @@ exports.saveSettings = async (req, res) => {
     const allSettings = {
       notify_after_signin: !!notify_after_signin,
       notify_contact_submission: !!notify_contact_submission,
-      notification_method,
-      notification_endpoint: notification_endpoint|| oldSettings.notification_endpoint,
       contact_number,
       contact_email,
       price_currency: price_currency || oldSettings.price_currency,
-      tinymce_api_key: tinymce_api_key || oldSettings.tinymce_api_key,
       restrict_for_payment: !!restrict_for_payment,
       due_date_for_payment: restrict_for_payment ? due_date_for_payment : ''
     };
@@ -64,9 +68,6 @@ exports.saveSettings = async (req, res) => {
     for (const [key, value] of Object.entries(allSettings)) {
       await Setting.upsert(key, value);
     }
-
-    clearSettingsCookie(res);
-    saveSettingsCookie(res, allSettings);
 
     res.redirect("/admin/settings");
   } catch (err) {

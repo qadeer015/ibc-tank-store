@@ -105,7 +105,7 @@ class Product {
 
     static async getSitemapEntries() {
         const [rows] = await db.execute(
-            'SELECT slug, created_at FROM products ORDER BY created_at DESC'
+            'SELECT slug FROM products ORDER BY created_at DESC'
         );
         return rows;
     }

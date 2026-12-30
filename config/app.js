@@ -40,6 +40,8 @@ require('dotenv').config({
 
 require('./passport');
 
+app.disable('x-powered-by');
+
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev', {
     skip: function (req, res) {
         return res.statusCode < 400;
@@ -54,6 +56,7 @@ app.use(expressLayouts);
 
 app.set("layout", "layouts/public");
 app.locals.assetVersion = require('../utils/assetVersion')(path.join(__dirname, '../public'));
+app.locals.tinyMceApiKey = process.env.TINYMCE_API_KEY;
 
 // Dynamic sitemap before static files (replaces stale public/sitemap.xml)
 app.use(sitemapRoutes);
@@ -188,11 +191,6 @@ app.get('/', async (req, res, next) => {
             price: parseFloat(product.price).toFixed(2)
         }));
 
-
-        // NOTE: the settings cookie is already saved by middlewares/settings.js
-        // (which runs before this handler). An earlier copy of this block passed
-        // the raw Setting.all() array to jwt.sign() and logged an error on every
-        // uncached home page hit — removed.
 
         res.render('public/home', {
             title: 'Home',
