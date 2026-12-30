@@ -27,13 +27,6 @@ function absoluteUrl(path = '/') {
   return SITE_URL + (path.startsWith('/') ? path : `/${path}`);
 }
 
-function formatSitemapDate(date) {
-  if (!date) return new Date().toISOString().slice(0, 10);
-  const d = date instanceof Date ? date : new Date(date);
-  if (Number.isNaN(d.getTime())) return new Date().toISOString().slice(0, 10);
-  return d.toISOString().slice(0, 10);
-}
-
 function escapeXml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -91,20 +84,20 @@ function buildProductSchema(product, { siteUrl, currency = 'PKR', images = [] } 
 }
 
 const STATIC_PAGES = [
-  { path: '/', changefreq: 'daily', priority: '1.0' },
-  { path: '/products', changefreq: 'daily', priority: '0.9' },
-  { path: '/about-us', changefreq: 'monthly', priority: '0.7' },
-  { path: '/contact-us', changefreq: 'monthly', priority: '0.8' },
-  { path: '/uses-of-ibc-tanks', changefreq: 'monthly', priority: '0.7' },
-  { path: '/warehouse-locations', changefreq: 'monthly', priority: '0.7' },
-  { path: '/faqs', changefreq: 'monthly', priority: '0.7' },
-  { path: '/order-tracking', changefreq: 'monthly', priority: '0.6' },
-  { path: '/payment-methods', changefreq: 'monthly', priority: '0.5' },
-  { path: '/shipping-and-delivery', changefreq: 'monthly', priority: '0.5' },
-  { path: '/returns-and-refunds', changefreq: 'yearly', priority: '0.4' },
-  { path: '/order-cancellation-policy', changefreq: 'yearly', priority: '0.4' },
-  { path: '/privacy-policy', changefreq: 'yearly', priority: '0.3' },
-  { path: '/terms', changefreq: 'yearly', priority: '0.3' },
+  { path: '/' },
+  { path: '/products' },
+  { path: '/about-us' },
+  { path: '/contact-us' },
+  { path: '/uses-of-ibc-tanks' },
+  { path: '/warehouse-locations' },
+  { path: '/faqs' },
+  { path: '/order-tracking' },
+  { path: '/payment-methods' },
+  { path: '/shipping-and-delivery' },
+  { path: '/returns-and-refunds' },
+  { path: '/order-cancellation-policy' },
+  { path: '/privacy-policy' },
+  { path: '/terms' },
 ];
 
 module.exports = {
@@ -115,7 +108,6 @@ module.exports = {
   stripHtml,
   truncate,
   absoluteUrl,
-  formatSitemapDate,
   escapeXml,
   buildProductSchema,
 };

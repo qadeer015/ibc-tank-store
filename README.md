@@ -96,6 +96,10 @@ To test the migration against temporary tables in the configured database:
 TEST_PRODUCT_SLUG_MIGRATION=1 node --test tests/productSlugs.test.js
 ```
 
+The sitemap omits `lastmod` until reliable page-level modification dates are
+available. Product entries are retained regardless of stock or category status;
+review availability and content before changing which products are listed.
+
 **Reset everything(Tables and data)**
 
 ```bash

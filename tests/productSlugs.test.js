@@ -71,7 +71,10 @@ test('legacy product URLs redirect directly to canonical slugs and sitemap uses 
     Product.getRelated = async () => [];
     Product.getSitemapEntries = async () => products;
     Review.getProductReviews = async () => [];
-    Category.getAll = async () => [];
+    Category.getAll = async options => {
+        assert.deepEqual(options, { activeOnly: true });
+        return [{ slug: 'category&test', updated_at: '2020-01-01' }];
+    };
     t.after(() => {
         Product.getById = originals.getById;
         Product.getBySlug = originals.getBySlug;
@@ -114,6 +117,9 @@ test('legacy product URLs redirect directly to canonical slugs and sitemap uses 
     assert.equal(uppercase.headers.get('location'), '/products/water-storage-tank');
 
     const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
+    assert.ok(sitemap.includes(`<loc>${SITE_URL}/</loc>`));
+    assert.ok(sitemap.includes(`<loc>${SITE_URL}/categories/category&amp;test</loc>`));
+    assert.doesNotMatch(sitemap, /<(lastmod|changefreq|priority)>/);
     for (const [id, slug] of Object.entries(mappings)) {
         assert.ok(sitemap.includes(`<loc>${SITE_URL}/products/${slug}</loc>`));
         assert.ok(!sitemap.includes(`<loc>${SITE_URL}/products/${id}</loc>`));
