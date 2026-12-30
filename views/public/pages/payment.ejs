@@ -9,7 +9,7 @@
 
           <div class="alert alert-primary">
             <h4 class="alert-heading"><i class="bi bi-shield-lock me-2"></i>Secure Transactions</h4>
-            <p class="mb-0">All payments are processed through PCI-DSS compliant systems with SSL encryption for your security.</p>
+            <p class="mb-0">Confirm payment details with our team before making a payment.</p>
           </div>
 
           <!-- Payment Methods Cards -->
@@ -47,7 +47,6 @@
                   <ul>
                     <li>Direct transfer to our corporate account</li>
                     <li>Send payment receipt via WhatsApp/SMS</li>
-                    <li>Processing time: 1-2 business hours</li>
                     <li>No transaction fees</li>
                   </ul>
                   <div class="mt-3">
@@ -110,32 +109,6 @@
               </div>
             </div>
 
-            <!-- Credit/Debit Cards -->
-            <div class="col-md-6">
-              <div class="card h-100 border-danger">
-                <div class="card-header bg-danger text-white">
-                  <h4 class="mb-0"><i class="bi bi-credit-card me-2"></i>Credit/Debit Cards</h4>
-                </div>
-                <div class="card-body">
-                  <h5 class="card-title text-danger">Secure Online Payments</h5>
-                  <div class="d-flex flex-wrap gap-2 mb-3">
-                    <img src="/images/visa-logo.png" alt="Visa" style="height: 25px;">
-                    <img src="/images/mastercard-logo.png" alt="Mastercard" style="height: 25px;">
-                    <img src="/images/unionpay-logo.png" alt="UnionPay" style="height: 25px;">
-                  </div>
-                  <ul>
-                    <li>3D Secure authentication</li>
-                    <li>2% processing fee applies</li>
-                    <li>Instant order confirmation</li>
-                    <li>Chargeback protection</li>
-                  </ul>
-                  <div class="mt-3 p-3 bg-light rounded">
-                    <h6><i class="bi bi-shield-check text-primary me-2"></i>Security Guarantee</h6>
-                    <p class="mb-0">We never store your card details. All transactions processed through HBL Payment Gateway.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           <!-- Payment FAQs -->
@@ -171,25 +144,6 @@
                   </div>
                 </div>
               </div>
-              <div class="accordion-item">
-                <h3 class="accordion-header" id="paymentHeadingThree">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#paymentCollapseThree">
-                    Why was my card payment declined?
-                  </button>
-                </h3>
-                <div id="paymentCollapseThree" class="accordion-collapse collapse" aria-labelledby="paymentHeadingThree" data-bs-parent="#paymentAccordion">
-                  <div class="accordion-body">
-                    Common reasons include:
-                    <ul>
-                      <li>Daily transaction limit exceeded (contact your bank)</li>
-                      <li>International cards not accepted (Pakistani cards only)</li>
-                      <li>3D Secure authentication not completed</li>
-                      <li>Insufficient funds</li>
-                    </ul>
-                    Try mobile payment or bank transfer as alternatives.
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -197,24 +151,6 @@
           <div class="mb-4">
             <h2 class="mb-3 border-bottom pb-2">Payment Security</h2>
             <div class="row">
-              <div class="col-md-4 mb-3">
-                <div class="card h-100 border-0 shadow-sm">
-                  <div class="card-body text-center">
-                    <i class="bi bi-encryption display-4 text-primary mb-3"></i>
-                    <h5>SSL Encryption</h5>
-                    <p class="mb-0">All online payments protected with 256-bit encryption</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4 mb-3">
-                <div class="card h-100 border-0 shadow-sm">
-                  <div class="card-body text-center">
-                    <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
-                    <h5>PCI DSS Compliant</h5>
-                    <p class="mb-0">Certified secure payment processing</p>
-                  </div>
-                </div>
-              </div>
               <div class="col-md-4 mb-3">
                 <div class="card h-100 border-0 shadow-sm">
                   <div class="card-body text-center">
@@ -235,7 +171,6 @@
               <li><i class="bi bi-telephone"></i> <a href="tel:<%= settings.contact_number %>"><%= settings.contact_number %></a> (Press 3 for Payments)</li>
               <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/<%= settings.contact_number %>?text=Payment%20Help%20for%20Order%20">WhatsApp Payments Support</a></li>
               <li><i class="bi bi-envelope"></i> <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a></li>
-              <li><i class="bi bi-clock"></i> Payment Support Hours: 9AM-6PM (Mon-Sat)</li>
             </ul>
           </div>
         </div>

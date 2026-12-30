@@ -1,0 +1,3 @@
+ALTER TABLE contacts
+    ADD COLUMN city VARCHAR(100) NULL,
+    ADD COLUMN subject VARCHAR(200) NULL;

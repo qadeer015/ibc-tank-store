@@ -4,6 +4,8 @@ const { sendEmail } = require("../api/emailService");
 const renderTemplate = require("../utils/templateRenderer");
 const sendDiscordMessage = require('../utils/discordNotifier');
 const Setting = require('../models/Setting');
+const { readContactInput } = require('../utils/contactInput');
+const validator = require('validator');
 
 const contactController = {
     async showForm(req, res) {
@@ -11,16 +13,14 @@ const contactController = {
     },
 
     async submit(req, res) {
-        const { name, email, message, contact_no } = req.body;
-        // Accept Pakistani numbers: +92XXXXXXXXX (with country code) or 03XXXXXXXXX (local format)
-        const phoneRegex = /^(\+92\d{10}|03\d{9}|0\d{9})$/;
-
-        if (!phoneRegex.test(contact_no)) {
-            req.flash('error', 'Invalid phone number format.');
-            return res.redirect(req.get("Referer") || "/");
+        const { value, errors } = readContactInput(req.body);
+        if (errors.length) {
+            req.flash('error', errors.join(' '));
+            return res.redirect('/contact');
         }
+        const { name, email, message, contact_no, city, subject } = value;
 
-        const messageData = await Contact.create(name, email, message, contact_no);
+        const messageData = await Contact.create(name, email, message, contact_no, city, subject);
 
         const settingsArr = await Setting.all();
 
@@ -40,6 +40,8 @@ const contactController = {
                     name,
                     email,
                     contact_no,
+                    city: validator.escape(city),
+                    subject: validator.escape(subject),
                     message,
                     year: new Date().getFullYear()
                 });

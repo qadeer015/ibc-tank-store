@@ -30,6 +30,13 @@
     </a>
   </p>
 
+  <% if (contact.city) { %>
+  <p class="mb-2"><strong>City:</strong> <%= contact.city %></p>
+  <% } %>
+  <% if (contact.subject) { %>
+  <p class="mb-4"><strong>Subject:</strong> <%= contact.subject %></p>
+  <% } %>
+
   <!-- Message -->
   <div class="mb-4">
     <i class="bi bi-chat-dots me-2 text-secondary"></i>

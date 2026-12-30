@@ -16,12 +16,8 @@
             <div class="ibc-contact-card ibc-animate">
                 <h3><i class="bi bi-telephone-fill"></i> Call Us</h3>
                 <p style="font-size:20px;font-weight:700;color:var(--ibc-primary);margin-bottom:16px">
-                    <%= settings.contact_number %>
+                    <a href="tel:<%= settings.contact_number %>" style="color:inherit"><%= settings.contact_number %></a>
                 </p>
-                <p style="font-size:14px;color:var(--ibc-gray-700);margin-bottom:8px">Mon-Sat: 9AM - 6PM</p>
-                <p style="font-size:14px;color:var(--ibc-gray-700)">We answer calls during business hours. For
-                    after-hours inquiries, use WhatsApp.</p>
-
                 <h3 style="margin-top:24px"><i class="bi bi-whatsapp"></i> WhatsApp</h3>
                 <p style="font-size:14px;color:var(--ibc-gray-700);margin-bottom:12px">Chat with us anytime on WhatsApp
                     for instant quotes and product inquiries.</p>
@@ -45,20 +41,21 @@
                 <form action="/contact/submit" method="POST">
                     <div class="ibc-quote-form-grid">
                         <div class="ibc-form-group">
-                            <label>Your Name *</label>
-                            <input type="text" name="name" placeholder="Enter your full name" required>
+                            <label for="contact-name">Your Name *</label>
+                            <input type="text" id="contact-name" name="name" placeholder="Enter your full name" minlength="2" maxlength="255" required>
                         </div>
                         <div class="ibc-form-group">
-                            <label>Phone Number *</label>
-                            <input type="tel" name="contact_no" placeholder="03XX XXXXXXX" required>
+                            <label for="contact-phone">Phone Number *</label>
+                            <input type="tel" id="contact-phone" name="contact_no" placeholder="03XXXXXXXXX" minlength="11" maxlength="13" pattern="(\+92[0-9]{10}|03[0-9]{9}|0[0-9]{9})" title="Enter a valid Pakistani phone number." aria-describedby="contact-phone-status" required>
+                            <small id="contact-phone-status" aria-live="polite"></small>
                         </div>
                         <div class="ibc-form-group">
-                            <label>Email</label>
-                            <input type="email" name="email" placeholder="you@example.com">
+                            <label for="contact-email">Email *</label>
+                            <input type="email" id="contact-email" name="email" placeholder="you@example.com" maxlength="255" required>
                         </div>
                         <div class="ibc-form-group">
-                            <label>City</label>
-                            <select name="city">
+                            <label for="contact-city">City *</label>
+                            <select id="contact-city" name="city" required>
                                 <option value="">Select your city</option>
                                 <option value="Lahore">Lahore</option>
                                 <option value="Karachi">Karachi</option>
@@ -73,12 +70,14 @@
                         </div>
                     </div>
                     <div class="ibc-form-group">
-                        <label>Subject</label>
-                        <input type="text" name="subject" placeholder="e.g., IBC Tank Inquiry">
+                        <label for="contact-subject">Subject *</label>
+                        <input type="text" id="contact-subject" name="subject" placeholder="e.g., IBC Tank Inquiry" maxlength="120" aria-describedby="contact-subject-count" required>
+                        <small id="contact-subject-count" hidden></small>
                     </div>
                     <div class="ibc-form-group">
-                        <label>Message *</label>
-                        <textarea name="message" placeholder="Tell us about your requirements..." required></textarea>
+                        <label for="contact-message">Message *</label>
+                        <textarea id="contact-message" name="message" placeholder="Tell us about your requirements..." maxlength="500" aria-describedby="contact-message-count" required></textarea>
+                        <small id="contact-message-count" hidden></small>
                     </div>
                     <button type="submit" class="ibc-btn ibc-btn-primary ibc-btn-lg"
                         style="width:100%;justify-content:center">
@@ -90,13 +89,41 @@
     </div>
 </section>
 
-<!-- Our Locations with Map -->
+<script>
+    const contactPhone = document.getElementById('contact-phone');
+    const contactPhoneStatus = document.getElementById('contact-phone-status');
+    function updateContactPhoneStatus() {
+        const hasValue = contactPhone.value.length > 0;
+        const valid = contactPhone.validity.valid;
+        contactPhoneStatus.textContent = hasValue ? (valid ? 'Valid phone number' : 'Invalid phone number') : '';
+        contactPhoneStatus.className = hasValue ? (valid ? 'text-success' : 'text-danger') : '';
+        if (hasValue) {
+            contactPhone.setAttribute('aria-invalid', String(!valid));
+        } else {
+            contactPhone.removeAttribute('aria-invalid');
+        }
+    }
+    contactPhone.addEventListener('input', updateContactPhoneStatus);
+    updateContactPhoneStatus();
+
+    ['subject', 'message'].forEach(function(field) {
+        const input = document.getElementById('contact-' + field);
+        const count = document.getElementById('contact-' + field + '-count');
+        function updateCount() {
+            count.textContent = input.value.length + ' / ' + input.maxLength;
+        }
+        input.addEventListener('input', updateCount);
+        updateCount();
+        count.hidden = false;
+    });
+</script>
+
+<!-- Our Location -->
 <section class="ibc-section" style="background:var(--ibc-gray-100)">
     <div class="ibc-container">
-        <h2 class="ibc-section-title ibc-animate">Our Locations</h2>
+        <h2 class="ibc-section-title ibc-animate">Our Location</h2>
         <div class="ibc-accent-line"></div>
-        <p class="ibc-section-subtitle ibc-animate">Visit any of our three warehouse locations across Pakistan. Click an
-            address to open in Google Maps.</p>
+        <p class="ibc-section-subtitle ibc-animate">Visit our head office and warehouse in Lahore.</p>
 
         <!-- Location Cards -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:30px"
@@ -111,53 +138,7 @@
                 <p style="color:var(--ibc-gray-600);font-size:13px;line-height:1.6;margin-bottom:10px">
                     New Bilal Gunj Scheme, Near KTD Herbense Pura, Lahore, Punjab
                 </p>
-                <a href="https://www.google.com/maps/search/New+Bilal+Gunj+Scheme+Near+KTD+Herbense+Pura+Lahore/"
-                    target="_blank" rel="noopener noreferrer"
-                    style="font-size:13px;color:var(--ibc-primary);font-weight:600;text-decoration:none">
-                    <i class="bi bi-box-arrow-up-right"></i> View on Google Maps
-                </a>
             </div>
-
-            <!-- Rawalpindi -->
-            <div
-                style="background:var(--ibc-white);border-radius:var(--ibc-radius);padding:20px;box-shadow:var(--ibc-shadow);border:1px solid var(--ibc-gray-200);border-left:4px solid #2d5a27">
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-                    <i class="bi bi-shop" style="color:#2d5a27;font-size:22px"></i>
-                    <h3 style="margin:0;font-size:16px;color:var(--ibc-dark)">Rawalpindi</h3>
-                </div>
-                <p style="color:var(--ibc-gray-600);font-size:13px;line-height:1.6;margin-bottom:10px">
-                    Irfan Saleem Traders, Near Novelty Plaza, Raja Bazar, Rawalpindi, Punjab
-                </p>
-                <a href="https://www.google.com/maps/search/Irfan+Saleem+Traders+Near+Novelty+Plaza+Raja+Bazar+Rawalpindi/"
-                    target="_blank" rel="noopener noreferrer"
-                    style="font-size:13px;color:#2d5a27;font-weight:600;text-decoration:none">
-                    <i class="bi bi-box-arrow-up-right"></i> View on Google Maps
-                </a>
-            </div>
-
-            <!-- Karachi -->
-            <div
-                style="background:var(--ibc-white);border-radius:var(--ibc-radius);padding:20px;box-shadow:var(--ibc-shadow);border:1px solid var(--ibc-gray-200);border-left:4px solid #8b4513">
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-                    <i class="bi bi-warehouse" style="color:#8b4513;font-size:22px"></i>
-                    <h3 style="margin:0;font-size:16px;color:var(--ibc-dark)">Karachi</h3>
-                </div>
-                <p style="color:var(--ibc-gray-600);font-size:13px;line-height:1.6;margin-bottom:10px">
-                    Mehran Town, Near TCS Warehouse, Korangi Industrial Estate, Karachi, Sindh
-                </p>
-                <a href="https://www.google.com/maps/search/Mehran+Town+Near+TCS+Warehouse+Korangi+Industrial+Estate+Karachi/"
-                    target="_blank" rel="noopener noreferrer"
-                    style="font-size:13px;color:#8b4513;font-weight:600;text-decoration:none">
-                    <i class="bi bi-box-arrow-up-right"></i> View on Google Maps
-                </a>
-            </div>
-        </div>
-
-        <div class="ibc-map-embed ibc-animate">
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27225.284762616!2d74.3!3d31.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919046af4b1f22b%3A0xe7e7c2a5e8e0e5c0!2sLahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
-                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                title="IBC Tank Store Location - Lahore, Pakistan"></iframe>
         </div>
     </div>
 </section>

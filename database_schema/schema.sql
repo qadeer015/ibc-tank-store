@@ -128,6 +128,8 @@ CREATE TABLE IF NOT EXISTS contacts (
     name VARCHAR(255),
     email VARCHAR(255),
     contact_no VARCHAR(20),
+    city VARCHAR(100),
+    subject VARCHAR(200),
     message TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status ENUM('new','read','replied') NOT NULL DEFAULT 'new'
