@@ -93,8 +93,8 @@ function buildProductSchema(product, { siteUrl, currency = 'PKR', images = [] } 
 const STATIC_PAGES = [
   { path: '/', changefreq: 'daily', priority: '1.0' },
   { path: '/products', changefreq: 'daily', priority: '0.9' },
-  { path: '/about', changefreq: 'monthly', priority: '0.7' },
-  { path: '/contact', changefreq: 'monthly', priority: '0.8' },
+  { path: '/about-us', changefreq: 'monthly', priority: '0.7' },
+  { path: '/contact-us', changefreq: 'monthly', priority: '0.8' },
   { path: '/uses-of-ibc-tanks', changefreq: 'monthly', priority: '0.7' },
   { path: '/warehouse-locations', changefreq: 'monthly', priority: '0.7' },
   { path: '/faqs', changefreq: 'monthly', priority: '0.7' },

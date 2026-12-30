@@ -21,10 +21,12 @@
           Nationwide Delivery
         </span>
 
+        <% if (typeof path === 'undefined' || !['/', '/contact-us', '/faqs', '/terms', '/payment-methods'].includes(path)) { %>
         <span class="d-none d-sm-inline">
           <i class="bi bi-clock"></i>
           Mon-Sat: 9AM - 6PM
         </span>
+        <% } %>
       </div>
 
     </div>
@@ -70,13 +72,13 @@
         </li>
 
         <li>
-          <a href="/about" class="<%= isActive('/about') ? 'ibc-active' : '' %>" <%- isActive('/about') ? ' aria-current="page"' : '' %>>
+          <a href="/about-us" class="<%= isActive('/about-us') ? 'ibc-active' : '' %>" <%- isActive('/about-us') ? ' aria-current="page"' : '' %>>
             About
           </a>
         </li>
 
         <li>
-          <a href="/contact" class="<%= isActive('/contact') ? 'ibc-active' : '' %>" <%- isActive('/contact') ? ' aria-current="page"' : '' %>>
+          <a href="/contact-us" class="<%= isActive('/contact-us') ? 'ibc-active' : '' %>" <%- isActive('/contact-us') ? ' aria-current="page"' : '' %>>
             Contact
           </a>
         </li>
@@ -227,7 +229,7 @@
       <a href="/cart" class="ibc-icon-btn ibc-cart-link" aria-label="Cart, <%= typeof cartCount !== 'undefined' ? cartCount : 0 %> items">
         <i class="bi bi-cart3"></i>
         <% if (typeof cartCount !== 'undefined' && cartCount > 0) { %>
-          <span class="ibc-cart-count"><%= cartCount > 99 ? '99+' : cartCount %></span>
+        <span class="ibc-cart-count"><%= cartCount > 99 ? '99+' : cartCount %></span>
         <% } %>
       </a>
 

@@ -19,76 +19,58 @@
       <!-- Quick Links -->
       <% var footerPath=(typeof path !=='undefined' && path) ? path : '/' ; function isFooterActive(href) { if
         (href==='/' ) return footerPath==='/' || footerPath==='' ; return footerPath.indexOf(href)===0; } %>
-        <div>
-          <h4>Quick Links</h4>
-          <ul class="ibc-footer-links">
-            <li><a href="/" class="<%= isFooterActive('/') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i>
-                Home</a></li>
-            <li><a href="/categories/water-ibc-tanks" class="<%= isFooterActive('/water-ibc-tanks') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Water IBC Tanks</a></li>
-            <li><a href="/categories/chemical-ibc-tanks"
-                class="<%= isFooterActive('/chemical-ibc-tanks') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Chemical IBC Tanks</a></li>
-            <li><a href="/categories/fertilizer-ibc-tanks"
-                class="<%= isFooterActive('/fertilizer-ibc-tanks') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Fertilizer IBC Tanks</a></li>
-            <li><a href="/categories/food-grade-ibc-tanks"
-                class="<%= isFooterActive('/food-grade-ibc-tanks') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Food Grade Tanks</a></li>
-            <li><a href="/categories/used-ibc-tanks" class="<%= isFooterActive('/used-ibc-tanks') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Used IBC Tanks</a></li>
-            <li><a href="/categories/diesel-storage-tanks"
-                class="<%= isFooterActive('/diesel-storage-tanks') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Diesel Storage Tanks</a></li>
-          </ul>
-        </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="ibc-footer-links">
+          <li><a href="/" class="<%= isFooterActive('/') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i>
+              Home</a></li>
+          <li><a href="/categories/water-ibc-tanks" class="<%= isFooterActive('/water-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Water IBC Tanks</a></li>
+          <li><a href="/categories/chemical-ibc-tanks" class="<%= isFooterActive('/chemical-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Chemical IBC Tanks</a></li>
+          <li><a href="/categories/fertilizer-ibc-tanks" class="<%= isFooterActive('/fertilizer-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Fertilizer IBC Tanks</a></li>
+          <li><a href="/categories/food-grade-ibc-tanks" class="<%= isFooterActive('/food-grade-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Food Grade Tanks</a></li>
+          <li><a href="/categories/used-ibc-tanks" class="<%= isFooterActive('/used-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Used IBC Tanks</a></li>
+          <li><a href="/categories/diesel-storage-tanks" class="<%= isFooterActive('/diesel-storage-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Diesel Storage Tanks</a></li>
+        </ul>
+      </div>
 
-        <!-- Resources -->
-        <div>
-          <h4>Resources</h4>
-          <ul class="ibc-footer-links">
-            <li><a href="/about" class="<%= isFooterActive('/about') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> About Us</a></li>
-            <li><a href="/warehouse-locations" class="<%= isFooterActive('/warehouse-locations') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Warehouse Locations</a></li>
-            <li><a href="/contact" class="<%= isFooterActive('/contact') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Contact</a></li>
-            <li><a href="/faqs" class="<%= isFooterActive('/faqs') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> FAQs</a></li>
-            <li><a href="/shipping-and-delivery"
-                class="<%= isFooterActive('/shipping-and-delivery') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Shipping & Delivery</a></li>
-            <li><a href="/privacy-policy" class="<%= isFooterActive('/privacy-policy') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Privacy Policy</a></li>
-            <li><a href="/terms" class="<%= isFooterActive('/terms') ? 'ibc-active' : '' %>"><i
-                  class="bi bi-chevron-right"></i> Terms & Conditions</a></li>
-          </ul>
-        </div>
+      <!-- Resources -->
+      <div>
+        <h4>Resources</h4>
+        <ul class="ibc-footer-links">
+          <li><a href="/faqs" class="<%= isFooterActive('/faqs') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> FAQs</a></li>
+          <li><a href="/about-us" class="<%= isFooterActive('/about-us') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> About Us</a></li>
+          <li><a href="/contact-us" class="<%= isFooterActive('/contact-us') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+          <li><a href="/privacy-policy" class="<%= isFooterActive('/privacy-policy') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="/terms" class="<%= isFooterActive('/terms') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Terms & Conditions</a></li>
+          <li><a href="/shipping-and-delivery" class="<%= isFooterActive('/shipping-and-delivery') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Shipping & Delivery</a></li>
+          <li><a href="/warehouse-locations" class="<%= isFooterActive('/warehouse-locations') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Warehouse Locations</a></li>
+          <li><a href="/sitemap.xml"><i class="bi bi-chevron-right"></i> Sitemap</a></li>
 
-        <!-- Contact Info -->
-        <div>
-          <h4>Contact Us</h4>
-          <div class="ibc-footer-contact-item">
-            <i class="bi bi-geo-alt-fill"></i>
-            <span>Lahore, Punjab, Pakistan</span>
-          </div>
-          <div class="ibc-footer-contact-item">
-            <i class="bi bi-telephone-fill"></i>
-            <span><a href="tel:+<%= settings.contact_number %>" style="color:rgba(255,255,255,.6)">
-                <%= settings.contact_number %>
-              </a></span>
-          </div>
-          <div class="ibc-footer-contact-item">
-            <i class="bi bi-envelope-fill"></i>
-            <span><a href="mailto:<%= settings.contact_email %>"
-                style="color:rgba(255,255,255,.6)"><%= settings.contact_email %></a></span>
-          </div>
-          <div class="ibc-footer-contact-item">
-            <i class="bi bi-whatsapp"></i>
-            <span><a href="https://wa.me/<%= settings.contact_number %>" style="color:rgba(255,255,255,.6)"
-                target="_blank" rel="noopener noreferrer">WhatsApp Us</a></span>
-          </div>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h4>Contact Us</h4>
+        <div class="ibc-footer-contact-item">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>New Bilal Gunj Scheme, Near KTD Herbense Pura, Lahore, Punjab</span>
         </div>
+        <div class="ibc-footer-contact-item">
+          <i class="bi bi-telephone-fill"></i>
+          <span><a href="tel:+<%= settings.contact_number %>" style="color:rgba(255,255,255,.6)">
+              <%= settings.contact_number %>
+            </a></span>
+        </div>
+        <div class="ibc-footer-contact-item">
+          <i class="bi bi-envelope-fill"></i>
+          <span><a href="mailto:<%= settings.contact_email %>" style="color:rgba(255,255,255,.6)"><%= settings.contact_email %></a></span>
+        </div>
+        <div class="ibc-footer-contact-item">
+          <i class="bi bi-whatsapp"></i>
+          <span><a href="https://wa.me/<%= settings.contact_number %>" style="color:rgba(255,255,255,.6)" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></span>
+        </div>
+      </div>
     </div>
   </div>
 

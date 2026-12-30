@@ -2,10 +2,10 @@
 const db = require("../config/db");
 
 class Contact {
-    static async create(name, email, message, contact_no) {
+    static async create(name, email, message, contact_no, city, subject) {
         const [insertResult] = await db.execute(
-            'INSERT INTO contacts (name, email, message, contact_no) VALUES (?, ?, ?, ?)',
-            [name, email, message, contact_no]
+            'INSERT INTO contacts (name, email, message, contact_no, city, subject) VALUES (?, ?, ?, ?, ?, ?)',
+            [name, email, message, contact_no, city, subject]
         );
 
         const [rows] = await db.execute(

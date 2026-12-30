@@ -8,3 +8,4 @@ uploads
 !/database_schema/migrations/
 /database_schema/migrations/*
 !/database_schema/migrations/add_product_slugs.sql
+!/database_schema/migrations/add_contact_city_and_subject.sql

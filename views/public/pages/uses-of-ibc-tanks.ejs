@@ -292,12 +292,12 @@ const ideas = [
   <div class="ibc-container">
     <h2>Looking for the right IBC tank?</h2>
     <p>Contact our team for help finding a tank for your storage needs.</p>
-    <a href="/contact" class="ibc-btn ibc-btn-dark ibc-btn-lg"><i class="bi bi-chat-dots me-2" aria-hidden="true"></i>Contact Us</a>
+    <a href="/contact-us" class="ibc-btn ibc-btn-dark ibc-btn-lg"><i class="bi bi-chat-dots me-2" aria-hidden="true"></i>Contact Us</a>
   </div>
 </section>
 
 <script>
-  (function () {
+  (function() {
     const search = document.getElementById('usesSearch');
     const ideas = Array.from(document.querySelectorAll('.ibc-use-idea'));
     const filters = Array.from(document.querySelectorAll('[data-use-filter]'));
@@ -309,7 +309,7 @@ const ideas = [
       const term = search.value.trim().toLowerCase();
       let visibleCount = 0;
 
-      ideas.forEach(function (idea) {
+      ideas.forEach(function(idea) {
         const categoryMatches = activeFilter === 'all' || idea.dataset.category === activeFilter;
         const searchMatches = !term || idea.textContent.toLowerCase().includes(term);
         const isVisible = categoryMatches && searchMatches;
@@ -322,10 +322,10 @@ const ideas = [
     }
 
     search.addEventListener('input', updateIdeas);
-    filters.forEach(function (button) {
-      button.addEventListener('click', function () {
+    filters.forEach(function(button) {
+      button.addEventListener('click', function() {
         activeFilter = button.dataset.useFilter;
-        filters.forEach(function (filter) {
+        filters.forEach(function(filter) {
           const isActive = filter === button;
           filter.classList.toggle('btn-primary', isActive);
           filter.classList.toggle('active', isActive);

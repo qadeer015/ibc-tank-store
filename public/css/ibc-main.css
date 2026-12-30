@@ -187,6 +187,7 @@ img{max-width:100%;height:auto}
 .ibc-form-group input,.ibc-form-group select,.ibc-form-group textarea{width:100%;padding:12px 16px;border:2px solid var(--ibc-gray-300);border-radius:var(--ibc-radius-sm);font-size:14px;font-family:var(--ibc-font);color:var(--ibc-dark);transition:var(--ibc-transition);background:var(--ibc-white)}
 .ibc-form-group input:focus,.ibc-form-group select:focus,.ibc-form-group textarea:focus{outline:none;border-color:var(--ibc-primary);box-shadow:0 0 0 3px rgba(27,67,50,.1)}
 .ibc-form-group textarea{resize:vertical;min-height:100px}
+.ibc-form-group small{float:right;margin-top: 5px;}
 .ibc-quote-form-grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:576px){.ibc-quote-form-grid{grid-template-columns:repeat(2,1fr)}}
 

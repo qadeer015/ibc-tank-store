@@ -106,15 +106,14 @@
     </div>
     <ul>
       <li><a href="/" class="<%= (typeof path !== 'undefined' && (path === '/' || path === '')) ? 'ibc-active' : '' %>" onclick="ibcCloseMobileMenu()"><i class="bi bi-house-door"></i> Home</a></li>
-      <li><a href="/about" class="<%= (typeof path !== 'undefined' && path.indexOf('/about') === 0) ? 'ibc-active' : '' %>" onclick="ibcCloseMobileMenu()"><i class="bi bi-info-circle"></i> About Us</a></li>
+      <li><a href="/about-us" class="<%= (typeof path !== 'undefined' && path.indexOf('/about-us') === 0) ? 'ibc-active' : '' %>" onclick="ibcCloseMobileMenu()"><i class="bi bi-info-circle"></i> About Us</a></li>
       <li><a href="/contact" class="<%= (typeof path !== 'undefined' && path.indexOf('/contact') === 0) ? 'ibc-active' : '' %>" onclick="ibcCloseMobileMenu()"><i class="bi bi-envelope"></i> Contact</a></li>
       <li><a href="/cart" onclick="ibcCloseMobileMenu()"><i class="bi bi-cart3"></i> Cart<% if (typeof cartCount !== 'undefined' && cartCount > 0) { %> (<%= cartCount %>)<% } %></a></li>
     </ul>
     <!-- Mobile Search -->
     <form action="/search" method="GET" class="ibc-mobile-menu-search">
       <label class="ibc-sr-only" for="ibcMenuSearchInput">Search tanks</label>
-      <input id="ibcMenuSearchInput" type="search" name="q" autocomplete="off" placeholder="Search tanks..."
-        value="<%= typeof searchQuery !== 'undefined' && searchQuery ? searchQuery : '' %>">
+      <input id="ibcMenuSearchInput" type="search" name="q" autocomplete="off" placeholder="Search tanks..." value="<%= typeof searchQuery !== 'undefined' && searchQuery ? searchQuery : '' %>">
       <button type="submit" class="ibc-header-search-btn" aria-label="Search"><i class="bi bi-search"></i></button>
     </form>
     <div class="ibc-mobile-menu-account">
@@ -207,8 +206,8 @@
     // Scroll Animations
     var observer = null;
     if (typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
+      observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('ibc-visible');
             if (observer) observer.unobserve(entry.target);
