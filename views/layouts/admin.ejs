@@ -28,7 +28,7 @@
     <link href="/admin/assets/css/style.css" rel="stylesheet">
     <link href="/admin/assets/css/upload.css" rel="stylesheet">
     <!-- Main CSS -->
-    <link rel="stylesheet" href="/css/ibc-main.css">
+    <link rel="stylesheet" href="/css/ibc-main.css<%= typeof assetVersion !== 'undefined' ? '?v=' + assetVersion : '' %>">
 
     <%- include('../shared/_styles') %>
     <!-- Google AdSense -->

@@ -53,6 +53,7 @@ app.set('views', path.join(__dirname, '../views'));
 app.use(expressLayouts);
 
 app.set("layout", "layouts/public");
+app.locals.assetVersion = require('../utils/assetVersion')(path.join(__dirname, '../public'));
 
 // Dynamic sitemap before static files (replaces stale public/sitemap.xml)
 app.use(sitemapRoutes);
