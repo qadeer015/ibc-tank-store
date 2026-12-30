@@ -46,7 +46,7 @@ exports.addToCart = async (req, res, next) => {
         if (!result.ok) {
             if (wantsJson(req)) return res.status(400).json({ success: false, message: result.error });
             req.flash('error', result.error);
-            return res.redirect(`/products/${product.id}`);
+            return res.redirect(`/products/${product.slug}`);
         }
 
         await CartItem.saveQuantity(identity, product.id, result.quantity);

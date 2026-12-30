@@ -2,9 +2,17 @@
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <div>
-          <h2 class="modal-title fs-4" id="productQuoteModalTitle">Request a Product Quote</h2>
-          <p class="mb-0 text-muted small"><%= product.name %></p>
+        <div class="d-flex align-items-center gap-3">
+          <% if (productImages && productImages.length > 0) { %>
+          <img src="<%= productImages[0] %>" alt="" width="56" height="56" style="object-fit:cover;border-radius:8px">
+          <% } else { %>
+          <span class="d-flex align-items-center justify-content-center bg-light rounded" aria-hidden="true"
+            style="width:56px;height:56px"><i class="bi bi-box-seam"></i></span>
+          <% } %>
+          <div>
+            <h2 class="modal-title fs-4" id="productQuoteModalTitle">Request Quote</h2>
+            <p class="mb-0 text-muted small"><%= product.name %></p>
+          </div>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -26,7 +34,13 @@
           </div>
           <div class="ibc-form-group">
             <label for="product-quote-quantity">Quantity *</label>
-            <input type="number" id="product-quote-quantity" name="quantity" min="1" value="1" required>
+            <div class="ibc-quantity-control" data-quantity-control>
+              <div class="ibc-quantity-stepper" role="group" aria-label="Adjust quantity">
+                <button type="button" data-qty-step="-1" aria-label="Decrease quantity">-</button>
+                <input type="number" id="product-quote-quantity" name="quantity" min="1" value="1" step="1" required>
+                <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
           </div>
         </div>
         <div class="ibc-form-group mt-3">
@@ -34,7 +48,7 @@
           <input type="text" id="product-quote-usage" name="intended_usage" placeholder="Example: farm water storage">
         </div>
         <button type="submit" class="ibc-btn ibc-btn-primary ibc-btn-lg w-100 justify-content-center">
-          <i class="bi bi-send"></i> Request Quote
+          <i class="bi bi-send"></i> Submit
         </button>
       </form>
     </div>

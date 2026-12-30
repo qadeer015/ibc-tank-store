@@ -54,7 +54,7 @@ class Review {
 
     static async findById(reviewId) {
         const [rows] = await db.execute(
-            'SELECT id, product_id FROM reviews WHERE id = ? LIMIT 1',
+            'SELECT r.id, r.product_id, p.slug AS product_slug FROM reviews r JOIN products p ON p.id = r.product_id WHERE r.id = ? LIMIT 1',
             [reviewId]
         );
         return rows[0] || null;

@@ -31,61 +31,57 @@
       <!-- Product Images -->
       <div>
         <% if (productImages && productImages.length > 0) { %>
-          <div class="ibc-product-gallery">
-            <div class="ibc-product-gallery-main">
-              <img id="mainProductImage" src="<%= productImages[0] %>" alt="<%= product.name %>" 
-                   class="ibc-product-gallery-img" data-index="0" />
-              <button class="ibc-gallery-nav ibc-gallery-prev" type="button"><i class="bi bi-chevron-left"></i></button>
-              <button class="ibc-gallery-nav ibc-gallery-next" type="button"><i class="bi bi-chevron-right"></i></button>
-              <% if (productImages.length > 1) { %>
-                <div class="ibc-badge-count"><%= productImages.length %> Photos</div>
-              <% } %>
-            </div>
-            <!-- Thumbnails -->
-            <div class="ibc-product-thumbnails">
-              <% productImages.forEach((image, index) => { %>
-                <div class="ibc-thumb-item <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
-                  <img src="<%= image %>" alt="<%= product.name %> - Image <%= index + 1 %>" />
-                </div>
-              <% }) %>
-            </div>
+        <div class="ibc-product-gallery">
+          <div class="ibc-product-gallery-main">
+            <img id="mainProductImage" src="<%= productImages[0] %>" alt="<%= product.name %>" class="ibc-product-gallery-img" data-index="0" />
+            <button class="ibc-gallery-nav ibc-gallery-prev" type="button"><i class="bi bi-chevron-left"></i></button>
+            <button class="ibc-gallery-nav ibc-gallery-next" type="button"><i class="bi bi-chevron-right"></i></button>
+            <% if (productImages.length > 1) { %>
+            <div class="ibc-badge-count"><%= productImages.length %> Photos</div>
+            <% } %>
           </div>
+          <!-- Thumbnails -->
+          <div class="ibc-product-thumbnails">
+            <% productImages.forEach((image, index) => { %>
+            <div class="ibc-thumb-item <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+              <img src="<%= image %>" alt="<%= product.name %> - Image <%= index + 1 %>" />
+            </div>
+            <% }) %>
+          </div>
+        </div>
         <% } else { %>
-          <div class="ibc-product-gallery-main" style="display:flex;align-items:center;justify-content:center;background:var(--ibc-gray-100);min-height:300px;">
-            <div style="text-align:center;color:var(--ibc-gray-500);">
-              <i class="bi bi-image" style="font-size:48px;margin-bottom:12px;display:block"></i>
-              <p>No image available</p>
-            </div>
+        <div class="ibc-product-gallery-main" style="display:flex;align-items:center;justify-content:center;background:var(--ibc-gray-100);min-height:300px;">
+          <div style="text-align:center;color:var(--ibc-gray-500);">
+            <i class="bi bi-image" style="font-size:48px;margin-bottom:12px;display:block"></i>
+            <p>No image available</p>
           </div>
+        </div>
         <% } %>
       </div>
 
       <!-- Product Info -->
       <div>
-        <% if (Number(product.rating_count) > 0) { %>
-          <div class="ibc-rating-display">
-            <div class="ibc-rating-stars" aria-label="<%= product.rating %> out of 5 stars">
-              <% for(let i = 1; i <= 5; i++) { %>
-                <i class="bi <%= i <= Math.round(product.rating) ? 'bi-star-fill' : 'bi-star' %>"></i>
-              <% } %>
-            </div>
-            <span><%= product.rating %> (<%= product.rating_count %> review<%= Number(product.rating_count) === 1 ? '' : 's' %>)</span>
+        <h3 class="ibc-name"><%= product.name %></h3>
+        <div class="ibc-rating-display">
+          <div class="ibc-rating-stars" aria-label="<%= product.rating %> out of 5 stars">
+            <% for(let i = 1; i <= 5; i++) { %>
+            <i class="bi <%= i <= Math.round(product.rating) ? 'bi-star-fill' : 'bi-star' %>"></i>
+            <% } %>
           </div>
-        <% } else { %>
-          <p class="text-muted small mb-2">No customer reviews yet.</p>
-        <% } %>
-        <button type="button" class="bg-transparent outline-none border-0 text-primary p-0" data-review-open>Write a review</button>
+          <span><%= product.rating %> (<%= product.rating_count %> review<%= Number(product.rating_count) === 1 ? '' : 's' %>)</span>
+          <button type="button" class="bg-transparent outline-none border-0 p-0" data-review-open>Write a review</button>
+        </div>
         <!-- Price -->
         <div class="ibc-product-show-price">
           <% const pricing = product.pricing || { onSale: false, current: product.price, list: product.price, discountPercent: 0 }; %>
           <% if (pricing.onSale) { %>
-            <span class="ibc-price-label">Sale price</span>
-            <span class="ibc-price-value"><%= settings.price_currency %><%= Number(pricing.current).toLocaleString('en-PK') %></span>
-            <span style="text-decoration:line-through;color:var(--ibc-gray-500);margin-left:8px"><%= settings.price_currency %><%= Number(pricing.list).toLocaleString('en-PK') %></span>
-            <span class="ibc-info-badge" style="margin-left:8px"><%= pricing.discountPercent %>% off</span>
+          <span class="visually-hidden">Sale price</span>
+          <span class="ibc-price-value"><%= settings.price_currency %><%= Number(pricing.current).toLocaleString('en-PK') %></span>
+          <span style="text-decoration:line-through;color:var(--ibc-gray-500);margin-left:8px"><%= settings.price_currency %><%= Number(pricing.list).toLocaleString('en-PK') %></span>
+          <span class="ibc-info-badge" style="margin-left:8px"><%= pricing.discountPercent %>% off</span>
           <% } else { %>
-            <span class="ibc-price-label">Price</span>
-            <span class="ibc-price-value"><%= settings.price_currency %><%= product.price %></span>
+          <span class="visually-hidden">Price</span>
+          <span class="ibc-price-value"><%= settings.price_currency %><%= product.price %></span>
           <% } %>
         </div>
 
@@ -93,278 +89,267 @@
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin:16px 0">
           <div class="ibc-info-badge">
             <i class="bi bi-box-seam"></i>
-            <span><%= product.stock > 0 ? 'In stock: ' + product.stock : 'Out of stock' %></span>
+            <span><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></span>
           </div>
           <div class="ibc-info-badge">
             <i class="bi bi-shield-check"></i>
             <span><%= product.product_condition || 'New' %></span>
           </div>
           <div class="ibc-info-badge">
-            <i class="bi bi-star-fill" style="color:var(--ibc-accent)"></i>
+            <i class="bi bi-star" style="color:var(--ibc-accent)"></i>
             <span><%= Number(product.rating_count) > 0 ? product.rating + ' / 5' : 'No ratings yet' %></span>
           </div>
         </div>
 
         <!-- CTA Buttons -->
         <div class="ibc-product-cta-buttons">
-          <form action="/cart/add" method="POST" class="ibc-add-cart">
-            <input type="hidden" name="productId" value="<%= product.id %>">
-            <label for="cart-quantity">Quantity</label>
-            <input id="cart-quantity" type="number" name="quantity" value="1" min="1" max="<%= Math.max(product.stock || 0, 1) %>" <%= product.stock > 0 ? '' : 'disabled' %>>
-            <button type="submit" class="ibc-btn ibc-btn-primary ibc-btn-lg" <%= product.stock > 0 ? '' : 'disabled' %>>
-              <i class="bi bi-cart-plus"></i> Add to cart
-            </button>
-            <button type="submit" class="ibc-btn ibc-btn-dark ibc-btn-lg" formaction="/buy-now" <%= product.stock > 0 ? '' : 'disabled' %>>
-              <i class="bi bi-lightning-charge"></i> Buy now
-            </button>
-          </form>
-          <button type="button" class="ibc-btn ibc-btn-outline ibc-btn-lg" data-product-quote-open>
-            <i class="bi bi-chat-quote"></i> Request bulk quote
-          </button>
-        </div>
-
-        <!-- Specifications -->
-        <% if (product.specs && Object.keys(product.specs).length > 0) { %>
-          <div class="ibc-specs-section">
-            <h3><i class="bi bi-list-check"></i> Specifications</h3>
-            <table class="ibc-spec-table">
-              <% Object.entries(product.specs).forEach(([key, value]) => { %>
-                <tr>
-                  <td><%= key %></td>
-                  <td><%= value != null && typeof value === 'object' ? JSON.stringify(value) : value %></td>
-                </tr>
-              <% }) %>
-            </table>
+          <div class="ibc-product-primary-actions">
+            <form action="/cart/add" method="POST" class="ibc-add-cart">
+              <input type="hidden" name="productId" value="<%= product.id %>">
+              <label for="cart-quantity" class="visually-hidden">Quantity</label>
+              <div class="ibc-quantity-control" data-quantity-control>
+                <div class="ibc-quantity-stepper" role="group" aria-label="Adjust quantity">
+                  <button type="button" data-qty-step="-1" aria-label="Decrease quantity" <%= product.stock > 0 ? '' : 'disabled' %>>-</button>
+                  <input id="cart-quantity" type="number" name="quantity" value="1" min="1" max="<%= Math.max(product.stock || 0, 1) %>" step="1" <%= product.stock > 0 ? '' : 'disabled' %>>
+                  <button type="button" data-qty-step="1" aria-label="Increase quantity" <%= product.stock > 0 ? '' : 'disabled' %>>+</button>
+                </div>
+              </div>
+              <button type="submit" class="ibc-btn ibc-btn-primary" <%= product.stock > 0 ? '' : 'disabled' %>>
+                <i class="bi bi-cart-plus"></i> Add to cart
+              </button>
+            </form>
+            <% const productWhatsAppUrl = 'https://wa.me/' + settings.contact_number + '?text=' + encodeURIComponent('Hello, I am interested in ' + product.name + '.\nProduct link: ' + siteUrl + '/products/' + product.slug + '\n Please share details with me.'); %>
+            <a href="<%= productWhatsAppUrl %>" class="ibc-btn ibc-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-whatsapp"></i> WhatsApp
+            </a>
           </div>
-        <% } %>
+        </div>
 
         <!-- Trust Signals -->
         <div class="ibc-trust-signals">
           <div class="ibc-trust-signal">
             <i class="bi bi-truck"></i>
-            <span>Delivery Confirmed by Quote</span>
+            <span>Nationwide Delivery</span>
           </div>
           <div class="ibc-trust-signal">
             <i class="bi bi-box-seam"></i>
-            <span>Bulk Enquiries Welcome</span>
+            <span>Bulk Orders Available</span>
           </div>
           <div class="ibc-trust-signal">
             <i class="bi bi-lightning-charge"></i>
-            <span>Support by Phone or WhatsApp</span>
+            <span>Fast Response</span>
           </div>
           <div class="ibc-trust-signal">
-            <i class="bi bi-info-circle"></i>
-            <span>Specifications Confirmed Before Order</span>
+            <i class="bi bi-patch-check"></i>
+            <span>High Quality Product</span>
           </div>
         </div>
+        <button type="button" class="ibc-product-quote-link" data-product-quote-open>
+          <i class="bi bi-chat-quote"></i> Request a quote
+        </button>
       </div>
     </div>
 
-    <section aria-labelledby="bulk-pricing-heading" style="margin-top:32px">
-      <h2 id="bulk-pricing-heading" class="h4 mb-2">Bulk Order Options</h2>
-      <p class="text-muted mb-3">Suggested quantity bands; these do not imply an automatic discount. Final pricing depends on stock and delivery.</p>
-      <div class="table-responsive">
-        <table class="table table-bordered align-middle mb-0">
-          <thead><tr><th>Quantity</th><th>Pricing</th></tr></thead>
-          <tbody>
-            <tr><td>1 tank</td><td>Standard listed price</td></tr>
-            <tr><td>2–5 tanks</td><td>Request bulk pricing</td></tr>
-            <tr><td>6–10 tanks</td><td>Request bulk pricing</td></tr>
-            <tr><td>10+ tanks</td><td>Custom quotation</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Tabs -->
+    <!-- Product sections -->
     <div class="ibc-product-tabs" style="margin-top:40px">
-      <div class="ibc-tab-nav">
-        <button class="ibc-tab-btn active" data-tab="overview"><i class="bi bi-file-text"></i> Overview</button>
-        <button class="ibc-tab-btn" data-tab="specifications"><i class="bi bi-list-check"></i> Specifications</button>
-        <button class="ibc-tab-btn" data-tab="applications"><i class="bi bi-grid"></i> Applications</button>
-        <button class="ibc-tab-btn" data-tab="faqs"><i class="bi bi-question-circle"></i> FAQs</button>
-        <button class="ibc-tab-btn" data-tab="reviews"><i class="bi bi-chat-dots"></i> Reviews</button>
-      </div>
+      <nav class="ibc-tab-nav" aria-label="Product information">
+        <a class="ibc-tab-btn" href="#overview">Overview</a>
+        <a class="ibc-tab-btn" href="#specifications">Specifications</a>
+        <a class="ibc-tab-btn" href="#applications">Applications</a>
+        <a class="ibc-tab-btn" href="#faqs">FAQs</a>
+        <a class="ibc-tab-btn" href="#reviews">Reviews</a>
+      </nav>
 
-      <div class="ibc-tab-content" id="overview" style="display:block">
+      <div class="ibc-tab-content" id="overview">
         <div class="ibc-tab-panel">
           <h2>Overview</h2>
-          <p><%= product.name %><%= product.category_name ? ' is listed in the ' + product.category_name + ' category.' : '.' %></p>
-        </div>
-      </div>
-
-      <div class="ibc-tab-content" id="specifications" style="display:none">
-        <div class="ibc-tab-panel">
-          <h2>Specifications</h2>
-          <% if (product.specs && Object.keys(product.specs).length > 0) { %>
-            <table class="ibc-spec-table">
-              <% Object.entries(product.specs).forEach(([key, value]) => { %>
-                <tr>
-                  <td><%= key %></td>
-                  <td><%= value != null && typeof value === 'object' ? JSON.stringify(value) : value %></td>
-                </tr>
-              <% }) %>
-            </table>
+          <% if (product.description && product.description.trim()) { %>
+          <%- product.description %>
           <% } else { %>
-            <p style="color:var(--ibc-gray-500)">Specifications have not been provided. Confirm dimensions and construction before ordering.</p>
+          <p><%= product.name %><%= product.category_name ? ' is listed in the ' + product.category_name + ' category.' : '.' %></p>
           <% } %>
         </div>
       </div>
 
-      <div class="ibc-tab-content" id="applications" style="display:none">
+      <div class="ibc-tab-content" id="specifications">
+        <div class="ibc-tab-panel">
+          <h2>Specifications</h2>
+          <% if (product.specs && Object.keys(product.specs).length > 0) { %>
+          <table class="ibc-spec-table">
+            <% Object.entries(product.specs).forEach(([key, value]) => { %>
+            <tr>
+              <td><%= key %></td>
+              <td><%= value != null && typeof value === 'object' ? JSON.stringify(value) : value %></td>
+            </tr>
+            <% }) %>
+          </table>
+          <% } else { %>
+          <p style="color:var(--ibc-gray-500)">Specifications have not been provided. Confirm dimensions and construction before ordering.</p>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="ibc-tab-content" id="applications">
         <div class="ibc-tab-panel">
           <h2>Applications</h2>
           <p>Potential uses should be confirmed against the tank's actual construction and compatibility. Discuss agricultural, industrial, or commercial use with our team before purchase.</p>
         </div>
       </div>
 
-      <div class="ibc-tab-content" id="faqs" style="display:none">
+      <div class="ibc-tab-content" id="faqs">
         <div class="ibc-tab-panel">
           <h2>Frequently Asked Questions</h2>
           <div class="ibc-faq-list">
             <div class="ibc-faq-item ibc-open">
               <button class="ibc-faq-question" type="button">What condition is this tank?<i class="bi bi-chevron-down"></i></button>
-              <div class="ibc-faq-answer"><p><%= product.product_condition || 'The condition has not been specified. Confirm it before purchase.' %></p></div>
+              <div class="ibc-faq-answer">
+                <p><%= product.product_condition || 'The condition has not been specified. Confirm it before purchase.' %></p>
+              </div>
             </div>
             <div class="ibc-faq-item">
-              <button class="ibc-faq-question" type="button">Can this tank hold diesel or petrol?<i class="bi bi-chevron-down"></i></button>
-              <div class="ibc-faq-answer"><p>Suitability depends on the tank's construction and prior use. Confirm compatibility before ordering.</p></div>
+              <button class="ibc-faq-question" type="button">What liquids are suitable for this tank?<i class="bi bi-chevron-down"></i></button>
+              <div class="ibc-faq-answer">
+                <p>Suitability depends on the tank's construction and prior use. Confirm compatibility before ordering.</p>
+              </div>
             </div>
             <div class="ibc-faq-item">
               <button class="ibc-faq-question" type="button">Can I order multiple tanks?<i class="bi bi-chevron-down"></i></button>
-              <div class="ibc-faq-answer"><p>Yes. Use the bulk quotation option to provide quantity and delivery city for an exact quote.</p></div>
+              <div class="ibc-faq-answer">
+                <p>Yes. Use the bulk quotation option to provide quantity and delivery city for an exact quote.</p>
+              </div>
             </div>
             <div class="ibc-faq-item">
               <button class="ibc-faq-question" type="button">What are the delivery cost and warranty terms?<i class="bi bi-chevron-down"></i></button>
-              <div class="ibc-faq-answer"><p>Delivery cost varies by location and quantity. Warranty or return coverage, if applicable, should be confirmed before purchase.</p></div>
+              <div class="ibc-faq-answer">
+                <p>Delivery cost varies by location and quantity. Warranty or return coverage, if applicable, should be confirmed before purchase.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="ibc-tab-content" id="reviews" style="display:none">
+      <div class="ibc-tab-content" id="reviews">
         <div class="ibc-tab-panel">
-          <h3>Customer Reviews</h3>
-          <% if (reviews.length > 0) { %>
-            <% const ratingCounts = [0, 0, 0, 0, 0]; reviews.forEach(function(item) { const index = Math.round(Number(item.rating)) - 1; if (index >= 0 && index < 5) ratingCounts[index] += 1; }); %>
-            <div style="display:grid;gap:8px;max-width:360px;margin-bottom:24px">
-              <% for (let stars = 5; stars >= 1; stars--) { %>
-                <div style="display:flex;align-items:center;gap:8px;font-size:14px">
-                  <span style="width:52px"><%= stars %> star</span>
-                  <span style="flex:1;height:8px;background:var(--ibc-gray-100);border-radius:99px;overflow:hidden">
-                    <span style="display:block;height:100%;width:<%= Math.round((ratingCounts[stars - 1] / reviews.length) * 100) %>%;background:var(--ibc-accent)"></span>
-                  </span>
-                  <span style="width:24px;text-align:right"><%= ratingCounts[stars - 1] %></span>
-                </div>
-              <% } %>
-            </div>
-          <% } %>
+          <h2>Reviews</h2>
           <% if (reviews.length === 0) { %>
-            <p style="color:var(--ibc-gray-500);text-align:center;padding:32px 0">No reviews yet. Be the first to review this product!</p>
+          <p style="color:var(--ibc-gray-500);text-align:center;padding:32px 0">No reviews yet. Be the first to review this product!</p>
           <% } else { %>
-            <div class="ibc-reviews-list">
-              <% for (let rating of reviews) { %>
-                <div class="ibc-review-card">
-                  <div class="ibc-review-header">
-                    <div class="ibc-testimonial-avatar" style="width:36px;height:36px;font-size:13px">
-                      <%= rating.nickname ? rating.nickname.charAt(0).toUpperCase() : 'U' %>
-                    </div>
-                    <div>
-                      <div class="ibc-review-name"><%= rating.nickname || 'Customer' %></div>
-                      <div class="ibc-review-date"><%= new Date(rating.created_at).toLocaleDateString('en-PK', {year:'numeric',month:'short',day:'numeric'}) %></div>
-                    </div>
-                  </div>
-                  <% if (rating.review_title) { %>
-                    <h4 class="h6 mt-2"><%= rating.review_title %></h4>
-                  <% } %>
-                  <div class="ibc-review-stars">
-                    <% for(let i = 1; i <= 5; i++) { %>
-                      <% if(i <= Math.floor(rating.rating)) { %>
-                        <i class="bi bi-star-fill"></i>
-                      <% } else if(i === Math.ceil(rating.rating) && rating.rating % 1 > 0) { %>
-                        <i class="bi bi-star-half"></i>
-                      <% } else { %>
-                        <i class="bi bi-star"></i>
-                      <% } %>
-                    <% } %>
-                  </div>
-                  <% if (rating.review) { %>
-                    <p class="ibc-review-text"><%= rating.review %></p>
-                  <% } %>
-                  <% if (rating.comments && rating.comments.length) { %>
-                    <div style="margin-top:12px;display:grid;gap:8px">
-                      <% rating.comments.forEach(function(comment) { %>
-                        <div style="padding:10px 12px;background:var(--ibc-gray-100);border-radius:var(--ibc-radius-sm)">
-                          <strong><%= comment.author_name %></strong>
-                          <span style="color:var(--ibc-gray-500);font-size:12px;margin-left:8px"><%= new Date(comment.created_at).toLocaleDateString('en-PK', {year:'numeric',month:'short',day:'numeric'}) %></span>
-                          <p style="margin:6px 0 0"><%= comment.body %></p>
-                        </div>
-                      <% }) %>
-                    </div>
-                  <% } %>
-                  <form action="/reviews/<%= rating.id %>/comments" method="POST" style="margin-top:12px;display:grid;gap:8px">
-                    <div style="display:flex;gap:8px;flex-wrap:wrap">
-                      <input type="text" name="author_name" required minlength="2" maxlength="100" placeholder="Your name" aria-label="Your name" style="flex:1;min-width:140px;padding:8px 10px;border:1px solid var(--ibc-gray-300);border-radius:var(--ibc-radius-sm)">
-                      <input type="email" name="email" maxlength="255" placeholder="Email, optional" aria-label="Email, optional" style="flex:1;min-width:160px;padding:8px 10px;border:1px solid var(--ibc-gray-300);border-radius:var(--ibc-radius-sm)">
-                    </div>
-                    <textarea name="body" required minlength="2" maxlength="1000" rows="2" placeholder="Add a comment" aria-label="Comment" style="padding:8px 10px;border:1px solid var(--ibc-gray-300);border-radius:var(--ibc-radius-sm)"></textarea>
-                    <button type="submit" class="ibc-btn ibc-btn-dark ibc-btn-sm" style="justify-self:start">Post comment</button>
-                  </form>
+          <div class="ibc-reviews-list">
+            <% for (let rating of reviews) { %>
+            <div class="ibc-review-card">
+              <div class="ibc-review-header">
+                <div class="ibc-testimonial-avatar" style="width:36px;height:36px;font-size:13px">
+                  <%= rating.nickname ? rating.nickname.charAt(0).toUpperCase() : 'U' %>
                 </div>
+                <div>
+                  <div class="ibc-review-name"><%= rating.nickname || 'Customer' %></div>
+                  <div class="ibc-review-date"><%= new Date(rating.created_at).toLocaleDateString('en-PK', {year:'numeric',month:'short',day:'numeric'}) %></div>
+                </div>
+              </div>
+              <% if (rating.review_title) { %>
+              <h4 class="h6 mt-2"><%= rating.review_title %></h4>
+              <% } %>
+              <div class="ibc-review-stars">
+                <% for(let i = 1; i <= 5; i++) { %>
+                <% if(i <= Math.floor(rating.rating)) { %>
+                <i class="bi bi-star-fill"></i>
+                <% } else if(i === Math.ceil(rating.rating) && rating.rating % 1 > 0) { %>
+                <i class="bi bi-star-half"></i>
+                <% } else { %>
+                <i class="bi bi-star"></i>
+                <% } %>
+                <% } %>
+              </div>
+              <% if (rating.review) { %>
+              <p class="ibc-review-text"><%= rating.review %></p>
+              <% } %>
+              <% if (rating.comments && rating.comments.length) { %>
+              <div style="margin-top:12px;display:grid;gap:8px">
+                <% rating.comments.forEach(function(comment) { %>
+                <div style="padding:10px 12px;background:var(--ibc-gray-100);border-radius:var(--ibc-radius-sm)">
+                  <strong><%= comment.author_name %></strong>
+                  <span style="color:var(--ibc-gray-500);font-size:12px;margin-left:8px"><%= new Date(comment.created_at).toLocaleDateString('en-PK', {year:'numeric',month:'short',day:'numeric'}) %></span>
+                  <p style="margin:6px 0 0"><%= comment.body %></p>
+                </div>
+                <% }) %>
+              </div>
+              <% } %>
+              <% if (typeof user !== 'undefined' && user && (user.role === 'admin' || user.role === 'developer')) { %>
+              <form action="/reviews/<%= rating.id %>/comments" method="POST" style="margin-top:12px;display:grid;gap:8px">
+                <textarea name="body" required minlength="2" maxlength="1000" rows="2" placeholder="Add a comment" aria-label="Comment" style="padding:8px 10px;border:1px solid var(--ibc-gray-300);border-radius:var(--ibc-radius-sm)"></textarea>
+                <button type="submit" class="ibc-btn ibc-btn-dark ibc-btn-sm" style="justify-self:start">Post comment</button>
+              </form>
               <% } %>
             </div>
+            <% } %>
+          </div>
           <% } %>
-
+          <% if (reviews.length > 0) { %>
+          <% const ratingCounts = [0, 0, 0, 0, 0]; reviews.forEach(function(item) { const index = Math.round(Number(item.rating)) - 1; if (index >= 0 && index < 5) ratingCounts[index] += 1; }); %>
+          <h3>Rating breakdown</h3>
+          <div style="display:grid;gap:8px;max-width:360px;margin-bottom:24px">
+            <% for (let stars = 5; stars >= 1; stars--) { %>
+            <div style="display:flex;align-items:center;gap:8px;font-size:14px">
+              <span style="width:52px"><%= stars %> star</span>
+              <span style="flex:1;height:8px;background:var(--ibc-gray-100);border-radius:99px;overflow:hidden">
+                <span style="display:block;height:100%;width:<%= Math.round((ratingCounts[stars - 1] / reviews.length) * 100) %>%;background:var(--ibc-accent)"></span>
+              </span>
+              <span style="width:24px;text-align:right"><%= ratingCounts[stars - 1] %></span>
+            </div>
+            <% } %>
+          </div>
+          <% } %>
+          <h3>Write a review</h3>
+          <div class="ibc-review-rating-picker" role="group" aria-label="Select your rating">
+            <% for (let stars = 1; stars <= 5; stars++) { %>
+            <button type="button" class="ibc-review-star-button" data-review-rating="<%= stars %>" aria-label="Rate <%= stars %> out of 5 stars">
+              <i class="bi bi-star" aria-hidden="true"></i>
+            </button>
+            <% } %>
+          </div>
         </div>
       </div>
     </div>
 
-    <% if (product.description && product.description.trim()) { %>
-      <section style="margin-top:32px" aria-labelledby="long-description-heading">
-        <h2 id="long-description-heading" class="h4">Product Description</h2>
-        <%- product.description %>
-      </section>
-    <% } %>
-
     <% if (typeof relatedProducts !== 'undefined' && relatedProducts.length > 0) { %>
-      <section style="margin-top:48px" aria-labelledby="related-products-heading">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px">
-          <div>
-            <h2 id="related-products-heading" style="font-size:28px;font-weight:800;color:var(--ibc-dark);margin:0">Related products</h2>
-            <p style="color:var(--ibc-gray-500);margin:6px 0 0">More <%= product.category_name || 'products' %> in this category.</p>
+    <section style="margin-top:48px" aria-labelledby="related-products-heading">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+        <div>
+          <h2 id="related-products-heading" style="font-size:28px;font-weight:800;color:var(--ibc-dark);margin:0">Related products</h2>
+          <p style="color:var(--ibc-gray-500);margin:6px 0 0">More <%= product.category_name || 'products' %> in this category.</p>
+        </div>
+        <% if (product.category_id) { %>
+        <a href="/products?category=<%= product.category_id %>" class="ibc-btn ibc-btn-dark ibc-btn-sm">View category</a>
+        <% } %>
+      </div>
+      <div class="ibc-products-grid">
+        <% relatedProducts.forEach(function(item) { %>
+        <a href="/products/<%= item.slug %>" class="ibc-product-card ibc-animate" style="text-decoration:none;color:inherit;display:block">
+          <div class="ibc-product-img-wrapper">
+            <% if (item.image) { %>
+            <img src="<%= item.image %>" alt="<%= item.name %>" class="ibc-product-img" loading="lazy" width="400" height="220">
+            <% } else { %>
+            <div style="height:220px;display:flex;align-items:center;justify-content:center;background:var(--ibc-gray-100);color:var(--ibc-gray-500)">
+              <i class="bi bi-image" style="font-size:32px"></i>
+            </div>
+            <% } %>
           </div>
-          <% if (product.category_id) { %>
-            <a href="/products?category=<%= product.category_id %>" class="ibc-btn ibc-btn-dark ibc-btn-sm">View category</a>
-          <% } %>
-        </div>
-        <div class="ibc-products-grid">
-          <% relatedProducts.forEach(function(item) { %>
-            <a href="/products/<%= item.id %>" class="ibc-product-card ibc-animate" style="text-decoration:none;color:inherit;display:block">
-              <div class="ibc-product-img-wrapper">
-                <% if (item.image) { %>
-                  <img src="<%= item.image %>" alt="<%= item.name %>" class="ibc-product-img" loading="lazy" width="400" height="220">
-                <% } else { %>
-                  <div style="height:220px;display:flex;align-items:center;justify-content:center;background:var(--ibc-gray-100);color:var(--ibc-gray-500)">
-                    <i class="bi bi-image" style="font-size:32px"></i>
-                  </div>
-                <% } %>
-              </div>
-              <div class="ibc-product-body">
-                <div class="d-flex align-items-center justify-content-between gap-2">
-                  <h3><%= item.name %></h3>
-                  <% if (item.product_condition) { %>
-                    <span class="ibc-info-badge"><%= item.product_condition %></span>
-                  <% } %>
-                </div>
-                <p style="margin:8px 0 0;font-weight:700;color:var(--ibc-dark)">
-                  <%= typeof currency !== 'undefined' ? currency : (settings.price_currency || 'PKR') %> <%= Number(item.price || 0).toLocaleString('en-PK') %>
-                </p>
-              </div>
-              <div class="ibc-product-hover-arrow"><i class="bi bi-arrow-right"></i></div>
-            </a>
-          <% }) %>
-        </div>
-      </section>
+          <div class="ibc-product-body">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <h3><%= item.name %></h3>
+              <% if (item.product_condition) { %>
+              <span class="ibc-info-badge"><%= item.product_condition %></span>
+              <% } %>
+            </div>
+            <p style="margin:8px 0 0;font-weight:700;color:var(--ibc-dark)">
+              <%= typeof currency !== 'undefined' ? currency : (settings.price_currency || 'PKR') %> <%= Number(item.price || 0).toLocaleString('en-PK') %>
+            </p>
+          </div>
+          <div class="ibc-product-hover-arrow"><i class="bi bi-arrow-right"></i></div>
+        </a>
+        <% }) %>
+      </div>
+    </section>
     <% } %>
 
     <!-- Quote Form Anchor -->
@@ -376,10 +361,6 @@
         <h3 style="font-size:24px;font-weight:800;margin-bottom:8px">Need Help?</h3>
         <p style="font-size:16px;color:rgba(255,255,255,.8);margin-bottom:24px">Get in touch with our team for pricing, availability, and bulk orders.</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-          <a href="https://wa.me/<%= settings.contact_number %>?text=<%= encodeURIComponent('Hello, I am interested in your IBC tanks. Please share pricing and availability for: ' + product.name) %>"
-             class="ibc-btn ibc-btn-whatsapp ibc-btn-lg" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-whatsapp"></i> WhatsApp Now
-          </a>
           <a href="/contact" class="ibc-btn ibc-btn-dark ibc-btn-lg">
             <i class="bi bi-envelope"></i> Contact Us
           </a>
@@ -392,14 +373,22 @@
 <%- include('../partials/modals/_review-modal.ejs') %>
 <%- include('../partials/modals/_quote-modal.ejs') %>
 
-<div class="ibc-mobile-purchase-bar" aria-label="Purchase actions">
-  <button type="button" class="ibc-btn ibc-btn-dark" data-scroll-cart>
+<form action="/cart/add" method="POST" class="ibc-mobile-purchase-bar" aria-label="Purchase actions">
+  <input type="hidden" name="productId" value="<%= product.id %>">
+  <div class="ibc-quantity-control" data-quantity-control>
+    <div class="ibc-quantity-stepper" role="group" aria-label="Adjust quantity">
+      <button type="button" data-qty-step="-1" aria-label="Decrease quantity" <%= product.stock > 0 ? '' : 'disabled' %>>-</button>
+      <input id="mobile-cart-quantity" type="number" name="quantity" value="1" min="1" max="<%= Math.max(product.stock || 0, 1) %>" step="1" aria-label="Quantity" <%= product.stock > 0 ? '' : 'disabled' %>>
+      <button type="button" data-qty-step="1" aria-label="Increase quantity" <%= product.stock > 0 ? '' : 'disabled' %>>+</button>
+    </div>
+  </div>
+  <button type="submit" class="ibc-btn ibc-btn-primary" <%= product.stock > 0 ? '' : 'disabled' %>>
     <i class="bi bi-cart-plus"></i> Add to cart
   </button>
-  <button type="button" class="ibc-btn ibc-btn-primary" data-product-quote-open>
-    <i class="bi bi-chat-quote"></i> Bulk quote
-  </button>
-</div>
+  <a href="<%= productWhatsAppUrl %>" class="ibc-btn ibc-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-whatsapp"></i> WhatsApp
+  </a>
+</form>
 
 <script>
   document.body.classList.add('ibc-product-page');
@@ -412,17 +401,16 @@
     });
   });
 
-  document.querySelectorAll('[data-scroll-cart]').forEach(function(button) {
-    button.addEventListener('click', function() {
-      document.querySelector('.ibc-product-cta-buttons')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const productQuantity = document.getElementById('cart-quantity');
+  const mobileQuantity = document.getElementById('mobile-cart-quantity');
+  [productQuantity, mobileQuantity].forEach(function(input) {
+    input.addEventListener('input', function() {
+      (input === productQuantity ? mobileQuantity : productQuantity).value = input.value;
     });
   });
 </script>
 
-<!-- Quote Form -->
-<%- include('../partials/_quote_form.ejs') %>
-
 <!-- Product Images Data for Fancybox -->
 <script type="application/json" id="product-images-data">
-<% if(typeof productImages === 'undefined') { %><% }else{ %><%- JSON.stringify(productImages) %><% } %>
+  <% if(typeof productImages === 'undefined') { %><% }else{ %><%- JSON.stringify(productImages) %><% } %>
 </script>

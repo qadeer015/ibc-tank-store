@@ -3,6 +3,7 @@ const db = require("../config/db");
 const { parseJsonField } = require("../utils/jsonField");
 const { escapeLike } = require("../utils/search");
 const { catalogQuery } = require("../utils/catalogFilters");
+const { productSlug } = require("../utils/productSlug");
 
 class Product {
     static normalize(product) {
@@ -50,10 +51,21 @@ class Product {
             specsJson = typeof specs === 'string' ? JSON.parse(specs) : specs;
         }
 
-        const [insertResult] = await db.execute(
-            'INSERT INTO products (name, description, price, image, category_id, product_condition, stock, additional_info, specs, sale_price, margin_percent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-            [name, description, price, primaryImage, category_id, product_condition, stock, JSON.stringify(additionalInfoJson), JSON.stringify(specsJson), sale_price, margin_percent]
-        );
+        const baseSlug = productSlug(name);
+        let insertResult;
+        for (let suffix = 1; suffix <= 1000; suffix++) {
+            const slug = suffix === 1 ? baseSlug : `${baseSlug}-${suffix}`;
+            try {
+                [insertResult] = await db.execute(
+                    'INSERT INTO products (name, slug, description, price, image, category_id, product_condition, stock, additional_info, specs, sale_price, margin_percent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                    [name, slug, description, price, primaryImage, category_id, product_condition, stock, JSON.stringify(additionalInfoJson), JSON.stringify(specsJson), sale_price, margin_percent]
+                );
+                break;
+            } catch (error) {
+                if (error.code !== 'ER_DUP_ENTRY' || !/for key ['`](?:[^'`]*\.)?(?:products_slug_unique|slug)['`]/i.test(error.sqlMessage || '')) throw error;
+                if (suffix === 1000) throw error;
+            }
+        }
 
         const productId = insertResult.insertId;
 
@@ -93,7 +105,7 @@ class Product {
 
     static async getSitemapEntries() {
         const [rows] = await db.execute(
-            'SELECT id, created_at FROM products ORDER BY created_at DESC'
+            'SELECT slug, created_at FROM products ORDER BY created_at DESC'
         );
         return rows;
     }
@@ -144,6 +156,11 @@ class Product {
         }
 
         return this.normalize(product);
+    }
+
+    static async getBySlug(slug) {
+        const [rows] = await db.execute('SELECT id FROM products WHERE slug = ? LIMIT 1', [slug]);
+        return rows.length ? this.getById(rows[0].id) : null;
     }
 
     // Helper: Attach images array to products from product_images table

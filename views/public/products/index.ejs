@@ -96,7 +96,7 @@
           <div class="ibc-products-grid">
             <% products.forEach(function(product) { %>
             <% const capacity = product.specs && typeof product.specs === 'object' ? (product.specs.capacity || product.specs.Capacity || '') : ''; %>
-            <a href="/products/<%= product.id %>" class="ibc-product-card ibc-catalog-card ibc-animate">
+            <a href="/products/<%= product.slug %>" class="ibc-product-card ibc-catalog-card ibc-animate">
               <div class="ibc-product-img-wrapper">
                 <% if (product.image) { %>
                   <img src="<%= product.image %>" alt="<%= product.name %>" class="ibc-product-img" loading="lazy" width="400" height="220">

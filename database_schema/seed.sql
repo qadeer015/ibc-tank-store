@@ -80,9 +80,10 @@ BEGIN
     SET cat_id = FLOOR(1 + RAND() * 20);
 
     INSERT INTO products
-    (name, description, price, image, category_id, product_condition, stock, additional_info, specs)
+    (name, slug, description, price, image, category_id, product_condition, stock, additional_info, specs)
     VALUES (
       CONCAT('Product ', i),
+      CONCAT('product-', i),
       CONCAT('Description for product ', i),
       ROUND(1000 + RAND() * 90000, 2),
       ELT(

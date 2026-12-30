@@ -74,7 +74,7 @@
           <p style="font-size:14px;color:var(--ibc-gray-500);margin-bottom:16px"><%= products.length %> product<%= products.length > 1 ? 's' : '' %> found</p>
           <div class="ibc-products-grid">
             <% products.forEach(product => { %>
-              <a href="/products/<%= product.id %>" class="ibc-product-card ibc-animate" style="text-decoration:none;color:inherit;display:block">
+              <a href="/products/<%= product.slug %>" class="ibc-product-card ibc-animate" style="text-decoration:none;color:inherit;display:block">
                 <div class="ibc-product-img-wrapper">
                   <img src="<%= product.image %>" alt="<%= product.name %>" class="ibc-product-img" loading="lazy" width="400" height="220">
                 </div>

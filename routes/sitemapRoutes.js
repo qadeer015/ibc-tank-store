@@ -32,7 +32,7 @@ router.get('/sitemap.xml', async (req, res) => {
         priority: '0.8',
       })),
       ...products.map((product) => ({
-        loc: `${SITE_URL}/products/${product.id}`,
+        loc: `${SITE_URL}/products/${product.slug}`,
         lastmod: formatSitemapDate(product.updated_at || product.created_at),
         changefreq: 'weekly',
         priority: '0.8',

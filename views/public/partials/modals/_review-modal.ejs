@@ -1,29 +1,71 @@
 <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <form id="ratingForm" novalidate>
+      <form id="ratingForm" data-product-id="<%= product.id %>" novalidate>
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="reviewModalTitle">Write a Review</h2>
+          <div class="d-flex align-items-center gap-3">
+            <% if (productImages && productImages.length > 0) { %>
+              <img src="<%= productImages[0] %>" alt="<%= product.name %>" width="56" height="56"
+                style="object-fit:cover;border-radius:8px">
+            <% } else { %>
+              <span class="d-flex align-items-center justify-content-center bg-light rounded" aria-hidden="true"
+                style="width:56px;height:56px"><i class="bi bi-box-seam"></i></span>
+            <% } %>
+            <h2 class="modal-title fs-5" id="reviewModalTitle">Review <%= product.name %></h2>
+          </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <p class="small text-muted">A purchase is not required to submit a review.</p>
           <div class="mb-3">
-            <label class="form-label">Rating *</label>
-            <div class="ibc-rating-input" role="radiogroup" aria-label="Your rating">
+            <label id="reviewRatingLabel" class="form-label">Rating <span aria-hidden="true">*</span></label>
+            <div class="ibc-rating-input" id="reviewRating" role="radiogroup" aria-labelledby="reviewRatingLabel" aria-required="true">
               <% for(let i = 5; i >= 1; i--) { %>
                 <input type="radio" name="rating" value="<%= i %>" id="reviewStar<%= i %>" required>
                 <label for="reviewStar<%= i %>" aria-label="<%= i %> stars"><i class="bi bi-star"></i></label>
               <% } %>
             </div>
+            <span id="reviewRatingMsg" class="small text-muted" aria-live="polite"></span>
           </div>
           <div class="mb-3">
-            <label for="reviewText" class="form-label">Feedback (optional)</label>
-            <textarea id="reviewText" class="form-control" name="review" rows="4" maxlength="5000" placeholder="Share details that may help another buyer"></textarea>
+            <label for="reviewTitle" class="form-label">Review title</label>
+            <input id="reviewTitle" class="form-control" type="text" name="review_title" maxlength="120"
+              autocomplete="off" placeholder="Summarize your experience"
+              aria-describedby="reviewTitleCount reviewTitleError">
+            <div class="d-flex justify-content-between mt-1">
+              <span id="reviewTitleError" class="small text-danger" aria-live="polite"></span>
+              <span class="small text-muted"><span id="reviewTitleCount">0</span>/120</span>
+            </div>
           </div>
-          <input type="hidden" id="reviewNickname" name="nickname" value="Customer">
-          <input type="hidden" id="reviewEmail" name="email" value="">
-          <input type="hidden" id="reviewTitle" name="review_title" value="">
+          <div class="mb-3">
+            <label for="reviewText" class="form-label">Your review</label>
+            <textarea id="reviewText" class="form-control" name="review" rows="4" maxlength="1000"
+              placeholder="What should other shoppers know about this product?"
+              aria-describedby="reviewTextCount reviewTextError"></textarea>
+            <div class="d-flex justify-content-between mt-1">
+              <span id="reviewTextError" class="small text-danger" aria-live="polite"></span>
+              <span class="small text-muted"><span id="reviewTextCount">0</span>/1000</span>
+            </div>
+          </div>
+          <div class="mb-3" data-review-identity-field="nickname">
+            <label for="reviewNickname" class="form-label">Nickname <span aria-hidden="true">*</span></label>
+            <input id="reviewNickname" class="form-control" type="text" name="nickname" maxlength="12"
+              autocomplete="nickname" placeholder="How your name will appear" required
+              aria-describedby="reviewNicknameCount reviewNicknameError">
+            <div class="d-flex justify-content-between mt-1">
+              <span id="reviewNicknameError" class="small text-danger" aria-live="polite"></span>
+              <span class="small text-muted"><span id="reviewNicknameCount">0</span>/12</span>
+            </div>
+          </div>
+          <div class="mb-3" data-review-identity-field="email">
+            <label for="reviewEmail" class="form-label">Email <span aria-hidden="true">*</span></label>
+            <input id="reviewEmail" class="form-control" type="email" name="email" maxlength="255"
+              autocomplete="email" placeholder="you@example.com" required
+              aria-describedby="reviewEmailHelp reviewEmailError">
+            <div id="reviewEmailHelp" class="form-text">Your email stays private and helps identify this review if you submit an update.</div>
+            <span id="reviewEmailError" class="small text-danger" aria-live="polite"></span>
+          </div>
+          <p class="small text-muted">Your nickname and email are saved in this browser to prefill future reviews. Your nickname is shown publicly; your email is not.</p>
           <input type="hidden" id="reviewCheckbox" checked value="accepted">
           <div id="reviewFormError" class="alert alert-danger" role="alert" hidden></div>
           <button type="submit" id="submitReviewBtn" class="ibc-btn ibc-btn-primary w-100 justify-content-center">

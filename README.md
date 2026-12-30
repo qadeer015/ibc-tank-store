@@ -32,6 +32,29 @@ npm run db:create
 npm run db:seed
 ```
 
+**Upgrade an existing database for product slugs**
+
+Back up the database, then apply `database_schema/migrations/add_product_slugs.sql`
+once before deploying the slug-enabled application. The migration requires MySQL 8+
+or MariaDB with `REGEXP_REPLACE` and generates slugs from product names. Duplicate
+names and names ending in a reserved suffix get an ID suffix to ensure uniqueness.
+Existing products retain their generated slugs when their names change; new products
+receive unique slugs automatically.
+
+```bash
+mysql -u <database-user> -p <database-name> < database_schema/migrations/add_product_slugs.sql
+```
+
+Verify product specifications and certifications in the product records before
+publishing food-grade, HDPE, UN-rating, or fuel-compatibility claims. The slug
+migration does not establish those claims.
+
+To test the migration against temporary tables in the configured database:
+
+```bash
+TEST_PRODUCT_SLUG_MIGRATION=1 node --test tests/productSlugs.test.js
+```
+
 **Reset everything(Tables and data)**
 
 ```bash

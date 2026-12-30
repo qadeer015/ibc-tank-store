@@ -112,7 +112,7 @@
                         </button>
                     </form>
                     <button type="button" class="btn btn-sm btn-outline-primary" id="copyReviewLinkButton"
-                        data-product-id="<%= product.id %>">
+                        data-product-slug="<%= product.slug %>">
                         <i class="bi bi-clipboard"></i>
                         Copy review link
                     </button>
@@ -366,7 +366,7 @@
 
     copyReviewLinkButton.addEventListener('click', async () => {
         const reviewLink = new URL(
-            `/products/${encodeURIComponent(copyReviewLinkButton.dataset.productId)}?action=write_a_review`,
+            `/products/${encodeURIComponent(copyReviewLinkButton.dataset.productSlug)}?action=write_a_review`,
             window.location.origin
         ).toString();
 

@@ -47,7 +47,7 @@ class CartItem {
 
     static async list(identity) {
         const [rows] = await db.execute(
-            `SELECT ci.id, ci.quantity, p.id AS product_id, p.name, p.price, p.sale_price, p.image, p.stock, p.product_condition
+            `SELECT ci.id, ci.quantity, p.id AS product_id, p.slug, p.name, p.price, p.sale_price, p.image, p.stock, p.product_condition
              FROM cart_items ci
              JOIN products p ON p.id = ci.product_id
              WHERE ci.cart_key = ?
