@@ -99,9 +99,13 @@
     <%- include('../shared/_scripts') %>
     <%- include('../shared/_fancybox') %>
     <!-- Place the first <script> tag in your HTML's <head> -->
-    <script src="https://cdn.tiny.cloud/1/<%=settings.tinymce_api_key%>/tinymce/8/tinymce.min.js"
+    <% if (typeof tinyMceApiKey !== 'undefined' && tinyMceApiKey) { %>
+    <script src="https://cdn.tiny.cloud/1/<%= encodeURIComponent(tinyMceApiKey) %>/tinymce/8/tinymce.min.js"
         referrerpolicy="origin" crossorigin="anonymous"></script>
     <script src="/admin/assets/js/tinymce.js"></script>
+    <% } else { %>
+    <div class="alert alert-warning">The rich text editor is unavailable. Configure TINYMCE_API_KEY on the server.</div>
+    <% } %>
     <script type="application/json" id="product-images-data">
         <%- JSON.stringify(productImages || []) %>
     </script>

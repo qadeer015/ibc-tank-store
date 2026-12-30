@@ -2,7 +2,6 @@
 const Contact = require('../models/Contact');
 const { sendEmail } = require("../api/emailService");
 const renderTemplate = require("../utils/templateRenderer");
-const sendDiscordMessage = require('../utils/discordNotifier');
 const Setting = require('../models/Setting');
 const { readContactInput } = require('../utils/contactInput');
 const validator = require('validator');
@@ -20,7 +19,7 @@ const contactController = {
         }
         const { name, email, message, contact_no, city, subject } = value;
 
-        const messageData = await Contact.create(name, email, message, contact_no, city, subject);
+        await Contact.create(name, email, message, contact_no, city, subject);
 
         const settingsArr = await Setting.all();
 
@@ -35,26 +34,22 @@ const contactController = {
         });
 
         if (settings.notify_contact_submission) {
-            if (settings.notification_method === 'email') {
-                const html = renderTemplate("contact_message.html", {
-                    name,
-                    email,
-                    contact_no,
-                    city: validator.escape(city),
-                    subject: validator.escape(subject),
-                    message,
-                    year: new Date().getFullYear()
-                });
+            const html = renderTemplate("contact_message.html", {
+                name,
+                email,
+                contact_no,
+                city: validator.escape(city),
+                subject: validator.escape(subject),
+                message,
+                year: new Date().getFullYear()
+            });
 
-                sendEmail({
-                    to: settings.contact_email,
-                    subject: "New Contact Form Message",
-                    text: `Message from ${name}`,
-                    html
-                });
-            } else if (settings.notification_method === 'discord') {
-                sendDiscordMessage('notification_endpoint', messageData);
-            }
+            sendEmail({
+                to: settings.contact_email,
+                subject: "New Contact Form Message",
+                text: `Message from ${name}`,
+                html
+            });
         }
         req.flash('success', 'Your query submitted successfully.');
         res.redirect(req.get("Referer") || "/");

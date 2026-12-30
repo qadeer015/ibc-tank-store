@@ -230,9 +230,6 @@ DROP PROCEDURE seed_contacts;
 -- =========================
 INSERT INTO settings (`key`, `value`) VALUES
 ('notify_contact_submission', '1'),
-('notification_method', 'email'),
-('notification_endpoint', ''),
 ('contact_number', '03001234567'),
-('price_currency', 'Rs. '),
-('tinymce_api_key', '')
+('price_currency', 'Rs. ')
 ON DUPLICATE KEY UPDATE value = VALUES(value);
