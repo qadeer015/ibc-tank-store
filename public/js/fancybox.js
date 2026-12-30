@@ -63,27 +63,6 @@ function ibcInitProductPage() {
     });
 }
 
-function ibcInitTabs() {
-    document.querySelectorAll('.ibc-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const tabId = btn.getAttribute('data-tab');
-            
-            document.querySelectorAll('.ibc-tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            document.querySelectorAll('.ibc-tab-content').forEach(c => c.style.display = 'none');
-            
-            const target = document.getElementById(tabId);
-            if (target) target.style.display = 'block';
-        });
-    });
-
-    if (window.location.hash === '#reviews') {
-        var reviewsTab = document.querySelector('.ibc-tab-btn[data-tab="reviews"]');
-        if (reviewsTab) reviewsTab.click();
-    }
-}
-
 function ibcInitRatingForm() {
     const ratingForm = document.getElementById('ratingForm');
     const modalElement = document.getElementById('reviewModal');
@@ -96,12 +75,13 @@ function ibcInitRatingForm() {
     const nicknameInput = document.getElementById('reviewNickname');
     const emailInput = document.getElementById('reviewEmail');
     const reviewStatusBadge = document.getElementById('reviewStatusBadge');
-    const productId = window.location.pathname.split('/').filter(Boolean).pop();
+    const productId = ratingForm.dataset.productId;
     const reviewDraftKey = `ibc-review-draft:${productId}`;
     const nicknameStorageKey = 'ibc-review-nickname';
     const emailStorageKey = 'ibc-review-email';
     const ratingInputs = Array.from(ratingForm.querySelectorAll('input[name="rating"]'));
     const ratingMessage = document.getElementById('reviewRatingMsg');
+    let requestedRating = null;
     const ratingDescriptions = {
         1: 'Poor',
         2: 'Fair',
@@ -131,7 +111,7 @@ function ibcInitRatingForm() {
             count: document.getElementById('reviewNicknameCount'),
             error: document.getElementById('reviewNicknameError'),
             validate: input => {
-                if (!input.value.trim()) return 'Required: Nickname.';
+                if (!input.value.trim()) return '';
                 const remaining = input.minLength - input.value.length;
                 return remaining > 0 ? `${remaining} ${remaining === 1 ? 'character' : 'characters'} too short` : '';
             }
@@ -140,7 +120,7 @@ function ibcInitRatingForm() {
             input: document.getElementById('reviewEmail'),
             error: document.getElementById('reviewEmailError'),
             validate: input => {
-                if (!input.value.trim()) return 'Required: Email.';
+                if (!input.value.trim()) return '';
                 return input.validity.typeMismatch ? 'invalid email' : '';
             }
         }
@@ -196,10 +176,6 @@ function ibcInitRatingForm() {
 
         nicknameInput.value = savedNickname;
         emailInput.value = savedEmail;
-        const nicknameField = nicknameInput.closest('[data-review-identity-field]');
-        const emailField = emailInput.closest('[data-review-identity-field]');
-        nicknameField.classList.toggle('d-none', Boolean(savedNickname && nicknameInput.checkValidity()));
-        emailField.classList.toggle('d-none', Boolean(savedEmail && emailInput.checkValidity()));
 
         if (savedDraft) {
             const draft = JSON.parse(savedDraft);
@@ -254,6 +230,8 @@ function ibcInitRatingForm() {
             } catch (error) {
                 showReviewError(error.message || 'Unable to load your saved review data.');
             } finally {
+                if (requestedRating) selectRating(requestedRating);
+                requestedRating = null;
                 setReviewLoading(false);
             }
         });
@@ -261,7 +239,7 @@ function ibcInitRatingForm() {
 
     document.querySelectorAll('[data-review-rating]').forEach(button => {
         button.addEventListener('click', () => {
-            selectRating(button.dataset.reviewRating);
+            requestedRating = button.dataset.reviewRating;
             clearReviewError();
             modal.show();
         });
@@ -269,6 +247,7 @@ function ibcInitRatingForm() {
 
     document.querySelectorAll('[data-review-open]').forEach(button => {
         button.addEventListener('click', () => {
+            requestedRating = null;
             clearReviewError();
             modal.show();
         });
@@ -411,5 +390,4 @@ function ibcInitRatingForm() {
 
 // Initialize immediately (script is at bottom of page, DOM is ready)
 ibcInitProductPage();
-ibcInitTabs();
 ibcInitRatingForm();

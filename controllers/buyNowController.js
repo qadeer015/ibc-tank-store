@@ -38,7 +38,7 @@ exports.start = async (req, res, next) => {
         const result = addQuantity(0, req.body.quantity || 1, product.stock);
         if (!result.ok) {
             req.flash('error', result.error);
-            return res.redirect(`/products/${product.id}`);
+            return res.redirect(`/products/${product.slug}`);
         }
 
         if (req.session.buyNowKey) {

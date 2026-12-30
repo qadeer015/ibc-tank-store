@@ -3,8 +3,9 @@ const router = express.Router();
 const Review = require("../models/Review");
 const validator = require("validator");
 const { cleanComment } = require("../utils/reviewComment");
+const { isAuthenticated, isAdmin } = require("../middlewares/authenticate");
 
-router.post("/:reviewId/comments", async (req, res, next) => {
+router.post("/:reviewId/comments", isAuthenticated, isAdmin, async (req, res, next) => {
     try {
         if (!/^\d+$/.test(req.params.reviewId)) {
             return res.status(400).json({ success: false, message: "Review not found." });
@@ -17,18 +18,17 @@ router.post("/:reviewId/comments", async (req, res, next) => {
         }
 
         const comment = cleanComment({
-            authorName: req.body.author_name,
-            email: req.body.email,
+            authorName: "Store team",
             body: req.body.body,
         });
         if (comment.errors.length) {
             req.flash("error", comment.errors[0]);
-            return res.redirect(`/products/${review.product_id}#reviews`);
+            return res.redirect(`/products/${review.product_slug}#reviews`);
         }
 
         await Review.addComment(review.id, comment);
         req.flash("success", "Comment posted.");
-        res.redirect(`/products/${review.product_id}#reviews`);
+        res.redirect(`/products/${review.product_slug}#reviews`);
     } catch (error) {
         next(error);
     }
@@ -51,8 +51,8 @@ router.post("/:productId/create", async (req, res, next) => {
             email.length > 255 ||
             reviewTitle.length > 255 ||
             !nickname ||
-            nickname.length > 100 ||
-            review.length > 5000
+            nickname.length > 12 ||
+            review.length > 1000
         ) {
             return res.status(400).json({ success: false, message: "Please provide a valid rating and complete all review fields." });
         }

@@ -4,4 +4,7 @@ node_modules
 notes.txt
 resourceInfo.txt
 uploads
-database_schema
+/database_schema/*
+!/database_schema/migrations/
+/database_schema/migrations/*
+!/database_schema/migrations/add_product_slugs.sql

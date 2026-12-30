@@ -176,15 +176,25 @@ const productController = {
         }
     },
 
-    async show(req, res) {
+    async show(req, res, next) {
         try {
-            let product = await Product.getById(req.params.id);
+            const isAdminView = req.baseUrl === '/admin';
+            const identifier = req.params.id;
+            let product = isAdminView || /^\d+$/.test(identifier)
+                ? await Product.getById(identifier)
+                : await Product.getBySlug(identifier);
             if (!product) {
                 req.flash('error', 'Product not found');
                 return res.redirect('/products');
             }
 
-            const reviews = await Review.getProductReviews(req.params.id);
+            if (!isAdminView && identifier !== product.slug) {
+                const queryIndex = req.originalUrl.indexOf('?');
+                const query = queryIndex === -1 ? '' : req.originalUrl.slice(queryIndex);
+                return res.redirect(301, `/products/${product.slug}${query}`);
+            }
+
+            const reviews = await Review.getProductReviews(product.id);
             const productImages = product.images || [];
 
             product = {
@@ -197,7 +207,7 @@ const productController = {
                     : product.description,
             };
 
-            const view = (req.user && (req.user.role === 'admin' || req.user.role === 'developer') && req.baseUrl === '/admin')
+            const view = (req.user && (req.user.role === 'admin' || req.user.role === 'developer') && isAdminView)
                 ? 'admin/products/show'
                 : 'public/products/show';
 
@@ -248,7 +258,7 @@ const productController = {
                         '@type': 'ListItem',
                         position: 3,
                         name: product.name,
-                        item: `${SITE_URL}/products/${product.id}`,
+                        item: `${SITE_URL}/products/${product.slug}`,
                     },
                 ],
             };
@@ -267,16 +277,16 @@ const productController = {
                         `${product.name} available at IBC Tank Store. Condition: ${product.product_condition || 'N/A'}.`,
                     160
                 ),
-                canonicalPath: `/products/${product.id}`,
-                path: `/products/${product.id}`,
+                canonicalPath: `/products/${product.slug}`,
+                path: `/products/${product.slug}`,
+                siteUrl: SITE_URL,
                 ogType: 'product',
                 ogImage: primaryImage ? absoluteUrl(primaryImage) : absoluteUrl('/img/brand/favicon.ico'),
                 schemaMarkup: [productSchema, breadcrumbSchema],
             });
         } catch (error) {
             console.error('Show error:', error);
-            req.flash('error', 'Failed to fetch product details');
-            res.redirect('/products');
+            next(error);
         }
     },
 

@@ -109,7 +109,7 @@
         <% if (products.length) { %>
             <div class="ibc-products-grid">
               <% products.slice(0, 8).forEach(function(product) { %>
-              <a href="/products/<%= product.id %>" class="ibc-product-card ibc-animate" style="text-decoration:none;color:inherit;display:block">
+              <a href="/products/<%= product.slug %>" class="ibc-product-card ibc-animate" style="text-decoration:none;color:inherit;display:block">
                 <div class="ibc-product-img-wrapper">
                   <img src="<%= product.image %>" alt="<%= product.name %>" class="ibc-product-img" loading="lazy" width="400" height="220">
                 </div>
