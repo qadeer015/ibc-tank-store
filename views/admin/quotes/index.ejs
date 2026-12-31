@@ -1,0 +1,64 @@
+<div class="card">
+  <div class="card-body pt-3">
+    <% if (!quotes.length) { %>
+      <p class="mb-0">No quote requests yet.</p>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table datatable align-middle" id="quotesTable">
+          <thead>
+            <tr>
+              <th>Received</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>City</th>
+              <th>Intended use</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% quotes.forEach(function(quote) { %>
+              <tr>
+                <td data-order="<%= new Date(quote.created_at).getTime() %>">
+                  <%= new Date(quote.created_at).toLocaleString('en-PK') %>
+                </td>
+                <td><%= quote.name %><br><small><%= quote.contact_no %></small></td>
+                <td><%= quote.product %></td>
+                <td><%= quote.quantity || '—' %></td>
+                <td><%= quote.city || '—' %></td>
+                <td><%= quote.intended_usage || '—' %></td>
+                <td>
+                  <% if (quote.status === 'replied') { %>
+                    <span class="badge bg-success">Contacted</span>
+                  <% } else { %>
+                    <span class="badge bg-warning text-dark">Pending</span>
+                  <% } %>
+                </td>
+                <td class="text-nowrap">
+                  <% if (quote.contact_no) { %>
+                    <a class="btn btn-sm btn-outline-primary" href="tel:<%= quote.contact_no %>"
+                      aria-label="Call <%= quote.name %>" title="Call"><i class="bi bi-telephone"></i></a>
+                  <% } %>
+                  <% if (quote.whatsapp) { %>
+                    <a class="btn btn-sm btn-outline-success" href="https://wa.me/<%= quote.whatsapp %>" target="_blank"
+                      rel="noopener noreferrer" aria-label="WhatsApp <%= quote.name %>" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                  <% } %>
+                  <% if (quote.status !== 'replied') { %>
+                    <form class="d-inline" action="/admin/quotes/<%= quote.id %>/contacted" method="POST">
+                      <button type="submit" class="btn btn-sm btn-outline-secondary">Mark contacted</button>
+                    </form>
+                  <% } %>
+                  <form class="d-inline" action="/admin/quotes/<%= quote.id %>/delete" method="POST"
+                    onsubmit="return confirm('Are you sure you want to delete this quote request?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Delete request from <%= quote.name %>"
+                      title="Delete"><i class="bi bi-trash"></i></button>
+                  </form>
+                </td>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>

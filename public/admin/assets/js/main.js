@@ -274,6 +274,13 @@
                     infoEmpty: "No contacts available"
                 }
             },
+            'quotesTable': {
+                pageLength: 10,
+                order: [[0, 'desc']], // Newest first
+                columnDefs: [
+                    { orderable: false, targets: [7] } // Actions column
+                ]
+            },
             'ordersTable': {
                 pageLength: 10,
                 lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],

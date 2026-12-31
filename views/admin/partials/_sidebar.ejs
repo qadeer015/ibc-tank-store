@@ -50,6 +50,14 @@
         <!-- End Orders Page Nav -->
 
         <li class="nav-item">
+            <a class="nav-link <% if (viewPage != 'quotes') { %>collapsed<% } %>" href="/admin/quotes">
+                <i class="bi bi-chat-quote"></i>
+                <span>Quote Requests</span>
+            </a>
+        </li>
+        <!-- End Quote Requests Page Nav -->
+
+        <li class="nav-item">
             <a class="nav-link <% if (viewPage == 'invoices') { %>active<% } else { %>collapsed<% } %>" href="/admin/invoices">
                 <i class="bi bi-file-earmark-text"></i>
                 <span>Invoices &amp; Quotations</span>

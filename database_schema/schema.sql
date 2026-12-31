@@ -131,6 +131,10 @@ CREATE TABLE IF NOT EXISTS contacts (
     city VARCHAR(100),
     subject VARCHAR(200),
     message TEXT,
+    product_type VARCHAR(255),
+    quantity INT,
+    intended_usage VARCHAR(255),
+    is_quote TINYINT(1) DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status ENUM('new','read','replied') NOT NULL DEFAULT 'new'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

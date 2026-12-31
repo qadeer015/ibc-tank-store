@@ -64,13 +64,13 @@ npm run db:create
 npm run db:seed
 ```
 
-**Upgrade an existing database for contact submissions**
+**Upgrade an existing database for contact and quote submissions**
 
-Back up the database, then apply this migration once before deploying the
-contact form changes. New installations using the schema already include it.
+Back up the database, then apply this migration before deploying. It adds only
+the missing columns. New installations using the schema already include them.
 
 ```bash
-mysql -u <database-user> -p <database-name> < database_schema/migrations/add_contact_city_and_subject.sql
+mysql -u <database-user> -p <database-name> < database_schema/migrations/add_quote_request_columns.sql
 ```
 
 **Upgrade an existing database for product slugs**

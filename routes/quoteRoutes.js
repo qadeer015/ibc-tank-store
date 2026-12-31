@@ -1,5 +1,6 @@
 // routes/quoteRoutes.js
 const express = require('express');
+const validator = require('validator');
 const router = express.Router();
 const Contact = require('../models/Contact');
 const { sendEmail } = require('../api/emailService');
@@ -9,22 +10,24 @@ const Setting = require('../models/Setting');
 // Submit a quote request (from homepage form and product pages)
 router.post('/submit', async (req, res) => {
     try {
-        const { name, phone, city, product_type, quantity, intended_usage } = req.body;
+        const text = (value, maxLength) =>
+            (typeof value === 'string' ? value.trim().slice(0, maxLength) : '') || null;
+        const name = text(req.body.name, 255);
+        const phone = text(req.body.phone, 20);
+        const city = text(req.body.city, 100);
+        const product_type = text(req.body.product_type, 255);
+        const intended_usage = text(req.body.intended_usage, 255);
+        const parsedQuantity = Number(req.body.quantity);
+        // Upper bound is the largest value the INT column can hold
+        const quantity = Number.isInteger(parsedQuantity) && parsedQuantity > 0 && parsedQuantity <= 2147483647
+            ? parsedQuantity : null;
 
         if (!name || !phone) {
             req.flash('error', 'Name and phone number are required.');
             return res.redirect(req.get('Referer') || '/');
         }
 
-        const message = `Quote Request - ${product_type || 'Not specified'}`;
-
-        await Contact.create(name, null, message, phone, {
-            city: city || null,
-            product_type: product_type || null,
-            quantity: quantity ? parseInt(quantity) : null,
-            intended_usage: intended_usage || null,
-            is_quote: true
-        });
+        await Contact.createQuote({ name, contact_no: phone, city, product_type, quantity, intended_usage });
 
         // Notify admin
         const settingsArr = await Setting.all();
@@ -36,9 +39,12 @@ router.post('/submit', async (req, res) => {
 
         if (settings.notify_contact_submission) {
             const html = renderTemplate('contact_message.html', {
-                name,
-                contact_no: phone,
-                message: `Quote Request\nProduct: ${product_type || 'N/A'}\nQuantity: ${quantity || 'N/A'}\nCity: ${city || 'N/A'}\nUsage: ${intended_usage || 'N/A'}`,
+                name: validator.escape(name),
+                email: 'N/A',
+                contact_no: validator.escape(phone),
+                city: validator.escape(city || 'N/A'),
+                subject: 'Quote Request',
+                message: validator.escape(`Product: ${product_type || 'N/A'}\nQuantity: ${quantity || 'N/A'}\nUsage: ${intended_usage || 'N/A'}`),
                 year: new Date().getFullYear()
             });
 
@@ -69,10 +75,7 @@ router.post('/contact', async (req, res) => {
             return res.redirect(req.get('Referer') || '/');
         }
 
-        await Contact.create(name, email || null, message, phone, {
-            city: city || null,
-            is_quote: false
-        });
+        await Contact.create(name, email || null, message, phone || null, city || null, subject || null);
 
         const settingsArr = await Setting.all();
         const settings = {};

@@ -10,6 +10,7 @@ const settingsController = require('../controllers/settingsController');
 const analyticsController = require('../controllers/analyticsController');
 const orderController = require('../controllers/orderController');
 const paymentController = require('../controllers/paymentController');
+const quoteController = require('../controllers/quoteController');
 const Order = require('../models/Order');
 const router = express.Router();
 router.use(isAuthenticated);
@@ -45,6 +46,11 @@ router.post('/contacts/:id/send-reply', contactController.sendReply);
 router.post('/contacts/:id/delete', contactController.delete);
 router.post('/contacts/:id/mark-read', contactController.markAsRead);
 router.post('/contacts/:id/mark-replied', contactController.markAsReplied);
+
+// Quote requests
+router.get('/quotes', quoteController.adminList);
+router.post('/quotes/:id/contacted', quoteController.markContacted);
+router.post('/quotes/:id/delete', quoteController.remove);
 
 // Categories
 router.get('/categories', categoryController.list);
