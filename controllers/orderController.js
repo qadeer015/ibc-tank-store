@@ -20,6 +20,7 @@ exports.showCheckout = async (req, res, next) => {
         }
         res.render('public/checkout/index', {
             title: 'Checkout',
+            canonicalPath: '/checkout',
             cartItems: cart.items,
             totals: cart.totals,
             currency: (res.locals.settings && res.locals.settings.price_currency) || 'PKR',

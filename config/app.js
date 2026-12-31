@@ -260,6 +260,7 @@ app.get('/search', async (req, res) => {
         const categories = await Category.getAll();
         res.render('public/search', {
             title: searchQuery ? `Search: ${searchQuery}` : 'Search Results',
+            canonicalPath: '/search',
             products,
             categories,
             searchQuery,

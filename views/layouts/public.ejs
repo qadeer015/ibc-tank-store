@@ -23,14 +23,18 @@
   <meta property="og:image" content="<%= typeof ogImage !== 'undefined' ? ogImage : 'https://ibctankstore.com/img/brand/logo.png' %>">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="<%= typeof ogImage !== 'undefined' ? ogImage : 'https://ibctankstore.com/img/brand/logo.png' %>">
-  <meta property="og:url" content="<%= typeof siteUrl !== 'undefined' ? siteUrl : 'https://ibctankstore.com' %><%= typeof path !== 'undefined' ? path : '/' %>">
+  <% if (typeof canonicalPath !== 'undefined') { %>
+  <meta property="og:url" content="<%= typeof siteUrl !== 'undefined' ? siteUrl : 'https://ibctankstore.com' %><%= canonicalPath %>">
+  <% } %>
   <meta property="og:site_name" content="IBC Tank Store">
   <meta property="og:locale" content="en_PK">
   <meta name="twitter:title" content="<%= typeof metaTitle !== 'undefined' ? metaTitle : 'IBC Tank Store - Pakistan\'s Leading IBC Tank Supplier' %>">
   <meta name="twitter:description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'Pakistan\'s trusted supplier of 1000 Liter IBC Tanks. Water, chemical, fertilizer & industrial storage tanks with nationwide delivery.' %>">
 
-  <!-- Canonical -->
-  <link rel="canonical" href="<%= typeof siteUrl !== 'undefined' ? siteUrl : 'https://ibctankstore.com' %><%= typeof canonicalPath !== 'undefined' ? canonicalPath : '/' %>">
+  <!-- Canonical: no homepage fallback, or other pages would be treated as duplicates of it -->
+  <% if (typeof canonicalPath !== 'undefined') { %>
+  <link rel="canonical" href="<%= typeof siteUrl !== 'undefined' ? siteUrl : 'https://ibctankstore.com' %><%= canonicalPath %>">
+  <% } %>
 
   <!-- Favicon -->
   <link href="/img/brand/favicon.ico" rel="icon">

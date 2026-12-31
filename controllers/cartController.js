@@ -19,6 +19,7 @@ exports.showCart = async (req, res, next) => {
         const cart = await loadCart(req);
         res.render('public/cart/index', {
             title: 'Cart',
+            canonicalPath: '/cart',
             cartItems: cart.items,
             subtotal: cart.subtotal,
             count: cart.count,

@@ -101,6 +101,7 @@ const productController = {
                 searchQuery: '',
                 selectedCategory,
                 viewPage: 'products',
+                canonicalPath: '/products',
                 metaDescription:
                     'Browse new and used IBC tanks, drums, and storage solutions available at IBC Tank Store in Pakistan.',
                 minPrice,

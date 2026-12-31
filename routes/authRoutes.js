@@ -5,7 +5,7 @@ const authController = require('../controllers/authController');
 const router = express.Router();
 
 router.get('/signin', (req, res) => {
-  res.render('public/auth/signin', { user: req.user, title:'Signin'});
+  res.render('public/auth/signin', { user: req.user, title:'Signin', canonicalPath: '/auth/signin'});
 });
 
 router.post('/logout', authController.logoutUser);
