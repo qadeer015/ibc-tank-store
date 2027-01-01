@@ -6,14 +6,15 @@
   const featuredCategories = headerCategories.filter(function(category) { return category.featured; });
   const moreCategories = headerCategories.filter(function(category) { return !category.featured; });
   const currentSearch = typeof searchQuery !== 'undefined' && searchQuery ? searchQuery : '';
+  const whatsappNumber = String(settings.contact_number || '').replace(/\D/g, '').replace(/^0/, '92');
+  const whatsappUrl = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello, I am interested in your IBC tanks. Please share pricing and availability.');
 %>
 <div class="ibc-topbar">
   <div class="ibc-container ibc-topbar-inner">
     <span class="ibc-delivery-note"><i class="bi bi-truck"></i> Nationwide delivery</span>
     <div class="ibc-topbar-contact">
       <a href="tel:<%= settings.contact_number %>"><i class="bi bi-telephone-fill"></i> <%= settings.contact_number %></a>
-      <a class="ibc-topbar-email" href="mailto:<%= settings.contact_email %>"><i class="bi bi-envelope-fill"></i> <%= settings.contact_email %></a>
-      <a class="ibc-topbar-whatsapp" href="https://wa.me/<%= settings.contact_number %>" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+      <a href="mailto:<%= settings.contact_email %>"><i class="bi bi-envelope-fill"></i> <%= settings.contact_email %></a>
     </div>
   </div>
 </div>
@@ -45,31 +46,10 @@
               </details>
             </li>
             <% } %>
-            <li><a href="/contact-us" class="ibc-mobile-quote">Get a Quote</a></li>
+            <li><a href="<%= whatsappUrl %>" class="ibc-mobile-whatsapp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> WhatsApp</a></li>
           </ul>
-          <div class="ibc-mobile-menu-account">
-            <% if (typeof user !== 'undefined' && user) { %>
-            <div class="ibc-mobile-menu-user">
-              <% if (user.profile_photo) { %>
-              <img src="<%= user.profile_photo %>" alt="" class="ibc-mobile-menu-avatar">
-              <% } else { %>
-              <span class="ibc-mobile-menu-avatar-placeholder"><%= user.name.charAt(0).toUpperCase() %></span>
-              <% } %>
-              <div class="ibc-mobile-menu-user-meta">
-                <div class="ibc-mobile-menu-user-name"><%= user.name %></div>
-                <div class="ibc-mobile-menu-user-email"><%= user.email || '' %></div>
-              </div>
-            </div>
-            <% if (user.role === 'admin' || user.role === 'developer') { %>
-            <a href="/admin/dashboard" class="ibc-btn ibc-btn-outline ibc-btn-sm ibc-menu-full"><i class="bi bi-speedometer2"></i> Dashboard</a>
-            <% } %>
-            <form action="/auth/logout" method="POST">
-              <input type="hidden" name="_method" value="DELETE">
-              <button type="submit" class="ibc-btn ibc-btn-outline ibc-btn-sm ibc-menu-full"><i class="bi bi-box-arrow-right"></i> Sign Out</button>
-            </form>
-            <% } else { %>
-            <button type="button" onclick="showAuthModal(); document.getElementById('ibcMobileMenu').open = false;" class="ibc-btn ibc-btn-primary ibc-menu-full"><i class="bi bi-person-fill"></i> Login</button>
-            <% } %>
+          <div class="ibc-mobile-menu-account ibc-header-actions">
+            <%- include('_account-cart', { mobile: true }) %>
           </div>
         </nav>
       </details>
@@ -81,43 +61,18 @@
 
       <form action="/search" method="GET" class="ibc-header-search" role="search">
         <label class="ibc-sr-only" for="ibcHeaderSearchInput">Search products</label>
-        <input id="ibcHeaderSearchInput" type="search" name="q" placeholder="Search tanks and products..." value="<%= currentSearch %>">
+        <input id="ibcHeaderSearchInput" type="search" name="q" placeholder="Search" value="<%= currentSearch %>">
         <button type="submit" class="ibc-header-search-btn" aria-label="Search"><i class="bi bi-search"></i></button>
       </form>
 
-      <div class="ibc-header-actions">
-        <% if (typeof user !== 'undefined' && user) { %>
-        <details class="ibc-account-menu">
-          <summary class="ibc-user-btn"><i class="bi bi-person-circle"></i> Account <i class="bi bi-chevron-down"></i></summary>
-          <div class="ibc-account-dropdown">
-            <div class="ibc-user-dropdown-head"><strong><%= user.name %></strong><span><%= user.email || '' %></span></div>
-            <% if (user.role === 'admin' || user.role === 'developer') { %>
-            <a href="/admin/dashboard" class="ibc-user-dropdown-item"><i class="bi bi-speedometer2"></i> Dashboard</a>
-            <% } %>
-            <form action="/auth/logout" method="POST">
-              <input type="hidden" name="_method" value="DELETE">
-              <button type="submit" class="ibc-user-dropdown-item ibc-danger"><i class="bi bi-box-arrow-right"></i> Sign Out</button>
-            </form>
-          </div>
-        </details>
-        <% } else { %>
-        <button type="button" class="ibc-user-btn ibc-desktop-account" onclick="showAuthModal()"><i class="bi bi-person-circle"></i> Account</button>
-        <% } %>
-        <button type="button" class="ibc-icon-btn ibc-mobile-search-toggle" id="ibcMobileSearchToggle" aria-label="Open search" aria-expanded="false" aria-controls="ibcMobileSearchForm" hidden>
-          <i class="bi bi-search"></i>
-        </button>
-        <a href="/cart" class="ibc-icon-btn ibc-cart-link" aria-label="Cart, <%= typeof cartCount !== 'undefined' ? cartCount : 0 %> items">
-          <i class="bi bi-cart3"></i>
-          <% if (typeof cartCount !== 'undefined' && cartCount > 0) { %>
-          <span class="ibc-cart-count"><%= cartCount > 99 ? '99+' : cartCount %></span>
-          <% } %>
-        </a>
+      <div class="ibc-header-actions ibc-desktop-actions">
+        <%- include('_account-cart', { mobile: false }) %>
       </div>
     </div>
 
     <form action="/search" method="GET" class="ibc-mobile-search-form" id="ibcMobileSearchForm" role="search">
       <label class="ibc-sr-only" for="ibcMobileSearchInput">Search products</label>
-      <input id="ibcMobileSearchInput" type="search" name="q" placeholder="Search tanks and products..." value="<%= currentSearch %>">
+      <input id="ibcMobileSearchInput" type="search" name="q" placeholder="Search" value="<%= currentSearch %>">
       <button type="submit" class="ibc-header-search-btn" aria-label="Search"><i class="bi bi-search"></i></button>
     </form>
   </div>
@@ -140,7 +95,7 @@
         </div>
       </details>
       <% } %>
-      <a href="/contact-us" class="ibc-btn ibc-btn-primary ibc-btn-sm ibc-header-quote">Get a Quote</a>
+      <a href="<%= whatsappUrl %>" class="ibc-btn ibc-btn-whatsapp ibc-btn-sm ibc-header-whatsapp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> WhatsApp</a>
     </div>
   </nav>
 </header>

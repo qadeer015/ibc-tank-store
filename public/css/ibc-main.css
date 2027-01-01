@@ -53,7 +53,6 @@ img{max-width:100%;height:auto}
 .ibc-navbar{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
 .ibc-logo{display:flex;align-items:center;gap:10px;color:var(--ibc-white);font-weight:800;font-size:20px}
 .ibc-logo img{height:40px;width:auto}
-.ibc-logo span{display:none}
 @media(min-width:576px){.ibc-logo span{display:inline}}
 .ibc-nav-links{display:none;list-style:none;margin:0;padding:0;gap:4px;align-items:center}
 .ibc-nav-links li a{color:rgba(255,255,255,.85);padding:8px 16px;border-radius:var(--ibc-radius-sm);font-weight:500;font-size:15px;display:block}
@@ -89,6 +88,7 @@ img{max-width:100%;height:auto}
 .ibc-hero p{font-size:16px;color:rgba(255,255,255,.8);max-width:560px;margin-bottom:28px;line-height:1.7}
 @media(min-width:768px){.ibc-hero p{font-size:18px}}
 .ibc-hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.ibc-home-section{scroll-margin-top:160px}
 .ibc-hero-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 @media(min-width:576px){.ibc-hero-trust{grid-template-columns:repeat(4,1fr)}}
 .ibc-trust-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:var(--ibc-radius-sm);padding:12px 14px}
@@ -566,10 +566,14 @@ mark{background:#ffe08a;color:inherit;padding:0 2px;border-radius:3px}
 .ibc-topbar-inner{min-height:25px;flex-wrap:nowrap}
 .ibc-topbar-contact{display:flex;align-items:center;gap:20px}
 .ibc-topbar-contact i,.ibc-delivery-note i{color:var(--ibc-accent)}
-.ibc-topbar-whatsapp{display:none}
 .ibc-navbar{gap:24px;padding:14px 0}
 .ibc-header .ibc-logo{flex-shrink:0}
 .ibc-header-actions{display:flex;align-items:center;gap:12px}
+.ibc-header-actions .ibc-user-btn,.ibc-header-actions .ibc-cart-link{display:inline-flex;align-items:center;gap:6px;min-height:42px;width:auto;flex:0 0 auto;padding:6px;border:0;background:transparent;color:var(--ibc-white);font-size:14px;font-weight:600}
+.ibc-header-actions .ibc-user-btn:hover,.ibc-header-actions .ibc-cart-link:hover{background:transparent;color:var(--ibc-accent)}
+.ibc-header-actions .ibc-user-btn:focus-visible,.ibc-header-actions .ibc-cart-link:focus-visible{outline:2px solid var(--ibc-accent);outline-offset:2px}
+.ibc-header-actions .ibc-user-btn i,.ibc-cart-icon{font-size:22px;line-height:1}
+.ibc-cart-icon{position:relative;display:inline-flex}
 .ibc-header-search{flex:1;max-width:560px;min-width:0}
 .ibc-header-search input,.ibc-mobile-search-form input{width:100%;max-width:none;padding:11px 48px 11px 16px;border:2px solid transparent;border-radius:var(--ibc-radius-sm);background:var(--ibc-white);color:var(--ibc-dark);font:inherit;opacity:1;pointer-events:auto}
 .ibc-header-search input::placeholder,.ibc-mobile-search-form input::placeholder{color:var(--ibc-gray-500)}
@@ -581,28 +585,32 @@ mark{background:#ffe08a;color:inherit;padding:0 2px;border-radius:3px}
 .ibc-account-menu summary,.ibc-category-dropdown summary,.ibc-mobile-drawer summary,.ibc-mobile-categories summary{list-style:none;cursor:pointer}
 .ibc-account-menu summary::-webkit-details-marker,.ibc-category-dropdown summary::-webkit-details-marker,.ibc-mobile-drawer summary::-webkit-details-marker,.ibc-mobile-categories summary::-webkit-details-marker{display:none}
 .ibc-account-dropdown,.ibc-category-dropdown-list{position:absolute;top:calc(100% + 8px);right:0;min-width:210px;padding:8px 0;background:var(--ibc-white);border-radius:var(--ibc-radius-sm);box-shadow:var(--ibc-shadow-lg);z-index:1100}
+.ibc-mobile-menu-account .ibc-account-dropdown{left:0;right:auto}
 .ibc-category-nav{border-top:1px solid rgba(255,255,255,.12);background:var(--ibc-primary)}
 .ibc-category-nav-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.ibc-category-nav-inner>a:not(.ibc-header-quote),.ibc-category-dropdown summary{display:block;max-width:100%;padding:15px 4px;color:var(--ibc-white);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.ibc-category-nav-inner>a:not(.ibc-header-whatsapp),.ibc-category-dropdown summary{display:block;max-width:100%;padding:15px 4px;color:var(--ibc-white);font-size:13px;font-weight:600;overflow-wrap:anywhere}
 .ibc-category-nav-inner>a:hover,.ibc-category-nav-inner>a[aria-current="page"],.ibc-category-dropdown summary:hover{color:var(--ibc-accent)}
 .ibc-category-dropdown summary i,.ibc-mobile-categories summary i{font-size:11px;margin-left:4px}
 .ibc-category-dropdown-list{top:100%;left:0;right:auto}
 .ibc-category-dropdown-list a{display:block;padding:10px 16px;color:var(--ibc-dark);font-size:14px}
 .ibc-category-dropdown-list a:hover,.ibc-category-dropdown-list a[aria-current="page"]{background:var(--ibc-gray-100);color:var(--ibc-primary)}
-.ibc-header-quote{margin-left:4px}
+.ibc-header-whatsapp{margin-left:4px;color:var(--ibc-white)}
+.ibc-category-nav-inner>.ibc-header-whatsapp:hover{color:var(--ibc-primary-dark)}
 .ibc-mobile-drawer{display:none}
-.ibc-mobile-search-toggle{display:none}
+.ibc-mobile-search-toggle{display:none;border:0;background:transparent;font-size:22px}
+.ibc-mobile-search-toggle:hover{background:transparent;color:var(--ibc-accent)}
+.ibc-mobile-search-toggle:focus-visible{outline:2px solid var(--ibc-accent);outline-offset:2px}
+.ibc-mobile-search-toggle i::before{-webkit-text-stroke:.6px}
 .ibc-header-main-hidden .ibc-header-main{display:none}
 .ibc-mobile-search-form[hidden],.ibc-mobile-search-toggle[hidden]{display:none}
 @media(max-width:991px){
   .ibc-delivery-note,.ibc-topbar-email{display:none}
   .ibc-topbar-contact{width:100%;justify-content:space-between}
-  .ibc-topbar-whatsapp{display:inline}
   .ibc-navbar{gap:12px;padding:10px 0}
   .ibc-header .ibc-logo{margin:auto}
   .ibc-header .ibc-logo span{display:inline;font-size:16px}
   .ibc-header .ibc-logo img{height:36px}
-  .ibc-header-search,.ibc-account-menu,.ibc-desktop-account,.ibc-category-nav{display:none}
+  .ibc-header-search,.ibc-category-nav,.ibc-desktop-actions>.ibc-account-menu,.ibc-desktop-actions>.ibc-user-btn,.ibc-desktop-actions>.ibc-cart-link{display:none}
   .ibc-mobile-search-toggle:not([hidden]){display:inline-flex}
   .ibc-mobile-search-form{display:flex;position:relative;padding-bottom:12px}
   .ibc-mobile-search-form .ibc-header-search-btn{top:calc(50% - 6px)}
@@ -618,6 +626,6 @@ mark{background:#ffe08a;color:inherit;padding:0 2px;border-radius:3px}
   .ibc-mobile-categories summary{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;color:rgba(255,255,255,.85);font-weight:500}
   .ibc-mobile-categories ul{padding-left:14px}
   .ibc-mobile-menu ul li a[aria-current="page"]{background:rgba(212,160,23,.14);color:var(--ibc-accent)}
-  .ibc-mobile-menu ul li a.ibc-mobile-quote{margin:12px 0 20px;justify-content:center;background:var(--ibc-accent);color:var(--ibc-dark);font-weight:700}
+  .ibc-mobile-menu ul li a.ibc-mobile-whatsapp{margin:12px 0 20px;justify-content:center;background:var(--ibc-whatsapp);color:var(--ibc-white);font-weight:700}
 }
-@media(max-width:360px){.ibc-header .ibc-logo span{font-size:14px}.ibc-navbar,.ibc-header-actions{gap:6px}}
+@media(max-width:360px){.ibc-navbar,.ibc-header-actions{gap:6px}}

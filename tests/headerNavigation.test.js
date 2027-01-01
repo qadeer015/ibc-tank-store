@@ -20,7 +20,7 @@ test('header renders product navigation and usable search forms without JavaScri
     const html = await ejs.renderFile(header, { settings, navigationCategories, path: '/categories/water-ibc-tanks', searchQuery: 'water & tanks', cartCount: 2 });
     for (const href of ['/products', '/categories/water-ibc-tanks', '/categories/chemical-ibc-tanks',
         '/categories/food-grade-ibc-tanks', '/categories/used-ibc-tanks',
-        '/categories/fertilizer-ibc-tanks', '/categories/diesel-storage-tanks', '/contact-us', '/cart']) {
+        '/categories/fertilizer-ibc-tanks', '/categories/diesel-storage-tanks', '/cart']) {
         assert.ok(html.includes(`href="${href}"`), `missing ${href}`);
     }
     assert.match(html, /<details class="ibc-mobile-drawer"/);
@@ -31,9 +31,42 @@ test('header renders product navigation and usable search forms without JavaScri
     assert.doesNotMatch(html, /type="submit"[^>]*disabled/);
     assert.match(html, /href="\/categories\/water-ibc-tanks" aria-current="page"/);
     assert.match(html, /aria-label="Cart, 2 items"/);
+    assert.equal((html.match(/aria-label="Cart, 2 items"/g) || []).length, 2);
+    assert.match(html, /class="ibc-cart-icon">[\s\S]*?bi-cart-fill[\s\S]*?<span>Cart<\/span>/);
     assert.doesNotMatch(html, /href="\/(?:about-us|uses-of-ibc-tanks)"/);
     assert.match(html, /id="ibcMobileSearchToggle"[^>]*aria-expanded="false"[^>]*hidden/);
     assert.match(html, /id="ibcMobileSearchForm" role="search"/);
+});
+
+test('header WhatsApp actions use the configured number on desktop and mobile', async () => {
+    for (const number of ['0300 1234567', '+92 300 1234567']) {
+        const html = await ejs.renderFile(header, { settings: { ...settings, contact_number: number } });
+        const links = html.match(/<a href="https:\/\/wa\.me\/923001234567\?text=[^"]+" class="ibc-(?:mobile|btn)[^"]*" target="_blank" rel="noopener noreferrer">/g);
+        assert.equal(links.length, 2);
+        assert.doesNotMatch(html, /Get a Quote/);
+    }
+});
+
+test('homepage hero links to the product categories and best sellers sections', async () => {
+    const html = await ejs.renderFile(path.join(__dirname, '../views/public/home.ejs'), { categories: [], settings });
+    const hero = html.match(/<section class="ibc-hero"[\s\S]*?<\/section>/)[0];
+    assert.match(hero, /href="#home-categories"[^>]*>[\s\S]*?Categories\s*<\/a>/);
+    assert.match(hero, /href="#home-products"[^>]*>[\s\S]*?Products\s*<\/a>/);
+    assert.doesNotMatch(hero, /Get Free Quote|WhatsApp Now/);
+    assert.match(html, /<section id="home-categories"[^>]*>[\s\S]*?Our Product Categories/);
+    assert.match(html, /<section id="home-products"[^>]*>[\s\S]*?Best Selling Products/);
+});
+
+test('mobile drawer contains account and cart actions while the main row retains search', async () => {
+    const html = await ejs.renderFile(header, { settings, navigationCategories, cartCount: 3 });
+    const drawer = html.match(/<nav class="ibc-mobile-menu"[\s\S]*?<\/nav>/)[0];
+    const mainActions = html.match(/<div class="ibc-header-actions ibc-desktop-actions">[\s\S]*?<\/div>/)[0];
+    assert.match(drawer, /class="ibc-mobile-menu-account ibc-header-actions"/);
+    assert.match(drawer, /showAuthModal\(\)/);
+    assert.match(drawer, /ibcMobileMenu'\)\.open = false/);
+    assert.match(drawer, /href="\/cart"[^>]*aria-label="Cart, 3 items"/);
+    assert.match(mainActions, /id="ibcMobileSearchToggle"/);
+    assert.doesNotMatch(drawer, /id="ibcMobileSearchToggle"/);
 });
 
 test('mobile search toggles and scroll direction hides and restores the main row', () => {
@@ -112,4 +145,18 @@ test('signed-in users retain dashboard and sign-out actions in both menus', asyn
     });
     assert.equal((html.match(/href="\/admin\/dashboard"/g) || []).length, 2);
     assert.equal((html.match(/action="\/auth\/logout"/g) || []).length, 2);
+    const drawer = html.match(/<nav class="ibc-mobile-menu"[\s\S]*?<\/nav>/)[0];
+    assert.match(drawer, /<summary class="ibc-user-btn">/);
+    assert.match(drawer, /href="\/admin\/dashboard"/);
+    assert.match(drawer, /action="\/auth\/logout"/);
+    assert.match(html, /<summary class="ibc-user-btn">[\s\S]*?bi-person-fill[\s\S]*?Account\s*<\/summary>/);
+    assert.doesNotMatch(html.match(/<summary class="ibc-user-btn">[\s\S]*?<\/summary>/)[0], /bi-chevron-down/);
+
+    const withPhoto = await ejs.renderFile(header, {
+        settings,
+        user: { name: 'Admin User', role: 'admin', profile_photo: '/profile.jpg' },
+    });
+    const account = withPhoto.match(/<summary class="ibc-user-btn">[\s\S]*?<\/summary>/)[0];
+    assert.match(account, /<img src="\/profile.jpg" alt="" class="ibc-avatar">/);
+    assert.doesNotMatch(account, /bi-person-fill|bi-chevron-down/);
 });

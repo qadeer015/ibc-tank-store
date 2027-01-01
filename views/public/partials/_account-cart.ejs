@@ -1,0 +1,38 @@
+<% if (typeof user !== 'undefined' && user) { %>
+<details class="ibc-account-menu">
+  <summary class="ibc-user-btn">
+    <% if (user.profile_photo) { %>
+    <img src="<%= user.profile_photo %>" alt="" class="ibc-avatar">
+    <% } else { %>
+    <i class="bi bi-person-fill" aria-hidden="true"></i>
+    <% } %>
+    Account
+  </summary>
+  <div class="ibc-account-dropdown">
+    <div class="ibc-user-dropdown-head"><strong><%= user.name %></strong><span><%= user.email || '' %></span></div>
+    <% if (user.role === 'admin' || user.role === 'developer') { %>
+    <a href="/admin/dashboard" class="ibc-user-dropdown-item"><i class="bi bi-speedometer2"></i> Dashboard</a>
+    <% } %>
+    <form action="/auth/logout" method="POST">
+      <input type="hidden" name="_method" value="DELETE">
+      <button type="submit" class="ibc-user-dropdown-item ibc-danger"><i class="bi bi-box-arrow-right"></i> Sign Out</button>
+    </form>
+  </div>
+</details>
+<% } else { %>
+<button type="button" class="ibc-user-btn" onclick="showAuthModal();<%- mobile ? " document.getElementById('ibcMobileMenu').open = false;" : '' %>"><i class="bi bi-person-fill" aria-hidden="true"></i> Account</button>
+<% } %>
+<% if (!mobile) { %>
+<button type="button" class="ibc-icon-btn ibc-mobile-search-toggle" id="ibcMobileSearchToggle" aria-label="Open search" aria-expanded="false" aria-controls="ibcMobileSearchForm" hidden>
+  <i class="bi bi-search"></i>
+</button>
+<% } %>
+<a href="/cart" class="ibc-icon-btn ibc-cart-link" aria-label="Cart, <%= typeof cartCount !== 'undefined' ? cartCount : 0 %> items">
+  <span class="ibc-cart-icon">
+    <i class="bi bi-cart-fill" aria-hidden="true"></i>
+    <% if (typeof cartCount !== 'undefined' && cartCount > 0) { %>
+    <span class="ibc-cart-count"><%= cartCount > 99 ? '99+' : cartCount %></span>
+    <% } %>
+  </span>
+  <span>Cart</span>
+</a>
