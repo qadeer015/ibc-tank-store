@@ -32,6 +32,12 @@
                                 <label class="form-check-label">Active</label>
                               </div>
                             </div>
+                            <div class="col-12">
+                              <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="categoryFeatured" name="is_featured" value="1" <%= Number(v('is_featured', 0)) ? 'checked' : '' %>>
+                                <label class="form-check-label" for="categoryFeatured">Feature in header and footer navigation</label>
+                              </div>
+                            </div>
                             <!-- Hidden: auto-filled (slugified) from Category Name -->
                             <input type="hidden" id="slugField" name="slug" value="<%= v('slug') %>">
                             <div class="col-12">

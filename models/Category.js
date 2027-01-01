@@ -20,14 +20,15 @@ class Category {
             meta_title = null,
             meta_description = null,
             icon = null,
-            is_active = 1
+            is_active = 1,
+            is_featured = 0
         } = data;
 
         let finalSlug = slugify(slug || name);
         const [insertResult] = await db.execute(
-            `INSERT INTO categories (name, slug, description, meta_title, meta_description, icon, is_active)
-             VALUES (?, ?, ?, ?, ?, ?, ?)`,
-            [name, finalSlug, description, meta_title, meta_description, icon, is_active ? 1 : 0]
+            `INSERT INTO categories (name, slug, description, meta_title, meta_description, icon, is_active, is_featured)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            [name, finalSlug, description, meta_title, meta_description, icon, is_active ? 1 : 0, is_featured ? 1 : 0]
         );
 
         const [rows] = await db.execute('SELECT * FROM categories WHERE id = ?', [insertResult.insertId]);
@@ -39,6 +40,13 @@ class Category {
             ? 'SELECT * FROM categories WHERE is_active = 1 ORDER BY name'
             : 'SELECT * FROM categories ORDER BY name';
         const [rows] = await db.execute(sql);
+        return rows;
+    }
+
+    static async getNavigation() {
+        const [rows] = await db.execute(
+            'SELECT name, slug, is_featured FROM categories WHERE is_active = 1 ORDER BY name, id'
+        );
         return rows;
     }
 
@@ -63,15 +71,16 @@ class Category {
             meta_title = null,
             meta_description = null,
             icon = null,
-            is_active = 1
+            is_active = 1,
+            is_featured = 0
         } = data;
 
         const finalSlug = slugify(slug || name);
         const [result] = await db.execute(
             `UPDATE categories
-             SET name = ?, slug = ?, description = ?, meta_title = ?, meta_description = ?, icon = ?, is_active = ?
+             SET name = ?, slug = ?, description = ?, meta_title = ?, meta_description = ?, icon = ?, is_active = ?, is_featured = ?
              WHERE id = ?`,
-            [name, finalSlug, description, meta_title, meta_description, icon, is_active ? 1 : 0, id]
+            [name, finalSlug, description, meta_title, meta_description, icon, is_active ? 1 : 0, is_featured ? 1 : 0, id]
         );
         return result;
     }

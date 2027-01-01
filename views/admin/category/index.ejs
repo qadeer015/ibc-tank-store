@@ -32,6 +32,7 @@
                                             </div>
                                             <div>
                                                 <strong><%= category.name %></strong>
+                                                <% if (category.is_featured) { %><span class="badge bg-primary">Featured</span><% } %>
                                                 <div class="text-muted small text-truncate" style="max-width:250px;">
                                                     <%= category.description || '' %>
                                                 </div>

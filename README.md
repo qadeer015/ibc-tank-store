@@ -58,6 +58,22 @@ Run the following commands to set up the database schema and seed data:
 npm run db:create
 ```
 
+**Upgrade an existing database for category navigation**
+
+Back up the database, then apply this migration once before deploying:
+
+```bash
+mysql -u <database-user> -p <database-name> < database_schema/migrations/add_category_featured.sql
+```
+
+In the admin category form, mark active categories as featured to show them in
+the main navigation and footer; other active categories appear under More
+Categories. Navigation is cached in a signed, HTTP-only cookie for 15 minutes,
+so changes may take that long to appear. If the category list exceeds the
+browser cookie size limit, navigation is loaded from the database instead.
+Other page content, such as homepage category descriptions, may still query
+the database independently of this navigation cache.
+
 **Seed data**
 
 ```bash
