@@ -17,6 +17,7 @@ const Category = require('../models/Category');
 const { highlightText, optionalNumber } = require('../utils/search');
 const settingMiddleware = require("../middlewares/settings");
 const sessionCart = require("../middlewares/sessionCart");
+const navigationCategories = require("../middlewares/navigationCategories");
 
 // Routes
 const productRoutes = require('../routes/productRoutes');
@@ -80,7 +81,7 @@ if (process.env.NODE_ENV !== 'production') {
 // Middleware
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
-app.use(cookieParser());
+app.use(cookieParser(process.env.SESSION_SECRET));
 
 // server.js
 const sessionStore = new MySQLStore({
@@ -144,6 +145,8 @@ app.use((req, res, next) => {
     }
     next();
 });
+
+app.use(navigationCategories);
 
 app.get('/', async (req, res, next) => {
     try {

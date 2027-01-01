@@ -94,64 +94,6 @@
   <noscript>
     <p>Please enable JavaScript to use all features of IBC Tank Store.</p>
   </noscript>
-  <!-- Mobile Menu Overlay -->
-  <div class="ibc-mobile-menu-overlay" id="ibcMobileOverlay" onclick="ibcCloseMobileMenu()"></div>
-
-  <!-- Mobile Menu -->
-  <div class="ibc-mobile-menu" id="ibcMobileMenu">
-    <div class="ibc-mobile-menu-header">
-      <div class="ibc-logo">
-        <img src="/img/brand/logo.png" alt="IBC Tank Store">
-        <span>IBC Tank Store</span>
-      </div>
-      <button class="ibc-mobile-menu-close" onclick="ibcCloseMobileMenu()">
-        <i class="bi bi-x-lg"></i>
-      </button>
-    </div>
-    <ul>
-      <li><a href="/" class="<%= (typeof path !== 'undefined' && (path === '/' || path === '')) ? 'ibc-active' : '' %>" onclick="ibcCloseMobileMenu()"><i class="bi bi-house-door"></i> Home</a></li>
-      <li><a href="/about-us" class="<%= (typeof path !== 'undefined' && path.indexOf('/about-us') === 0) ? 'ibc-active' : '' %>" onclick="ibcCloseMobileMenu()"><i class="bi bi-info-circle"></i> About Us</a></li>
-      <li><a href="/contact" class="<%= (typeof path !== 'undefined' && path.indexOf('/contact') === 0) ? 'ibc-active' : '' %>" onclick="ibcCloseMobileMenu()"><i class="bi bi-envelope"></i> Contact</a></li>
-      <li><a href="/cart" onclick="ibcCloseMobileMenu()"><i class="bi bi-cart3"></i> Cart<% if (typeof cartCount !== 'undefined' && cartCount > 0) { %> (<%= cartCount %>)<% } %></a></li>
-    </ul>
-    <!-- Mobile Search -->
-    <form action="/search" method="GET" class="ibc-mobile-menu-search">
-      <label class="ibc-sr-only" for="ibcMenuSearchInput">Search tanks</label>
-      <input id="ibcMenuSearchInput" type="search" name="q" autocomplete="off" placeholder="Search tanks..." value="<%= typeof searchQuery !== 'undefined' && searchQuery ? searchQuery : '' %>">
-      <button type="submit" class="ibc-header-search-btn" aria-label="Search"><i class="bi bi-search"></i></button>
-    </form>
-    <div class="ibc-mobile-menu-account">
-      <% if (typeof user !== 'undefined' && user) { %>
-      <div class="ibc-mobile-menu-user">
-        <% if (user.profile_photo) { %>
-        <img src="<%= user.profile_photo %>" alt="<%= user.name %>" class="ibc-mobile-menu-avatar">
-        <% } else { %>
-        <span class="ibc-mobile-menu-avatar-placeholder"><%= user.name.charAt(0).toUpperCase() %></span>
-        <% } %>
-        <div class="ibc-mobile-menu-user-meta">
-          <div class="ibc-mobile-menu-user-name"><%= user.name %></div>
-          <div class="ibc-mobile-menu-user-email"><%= user.email || '' %></div>
-        </div>
-      </div>
-      <% if (user.role === 'admin' || user.role === 'developer') { %>
-      <a href="/admin/dashboard" class="ibc-btn ibc-btn-outline ibc-btn-sm ibc-menu-full" onclick="ibcCloseMobileMenu()">
-        <i class="bi bi-speedometer2"></i> Dashboard
-      </a>
-      <% } %>
-      <form action="/auth/logout" method="POST">
-        <input type="hidden" name="_method" value="DELETE">
-        <button type="submit" class="ibc-btn ibc-btn-outline ibc-btn-sm ibc-menu-full">
-          <i class="bi bi-box-arrow-right"></i> Sign Out
-        </button>
-      </form>
-      <% } else { %>
-      <button onclick="showAuthModal();ibcCloseMobileMenu();" class="ibc-btn ibc-btn-primary ibc-menu-full">
-        <i class="bi bi-person-fill"></i> Login
-      </button>
-      <% } %>
-    </div>
-  </div>
-
   <%- include('../shared/_alerts') %>
   <script src="/js/bootstrap.min.js"></script>
   <%- include('../shared/_authModal') %>
@@ -174,31 +116,6 @@
 
   <!-- Scripts -->
   <script>
-    // Mobile Menu
-    function ibcOpenMobileMenu() {
-      document.getElementById('ibcMobileMenu').classList.add('ibc-open');
-      document.getElementById('ibcMobileOverlay').classList.add('ibc-open');
-      var burger = document.getElementById('ibcHamburger');
-      if (burger) {
-        burger.classList.add('ibc-open');
-        burger.setAttribute('aria-expanded', 'true');
-        burger.setAttribute('aria-label', 'Close menu');
-      }
-      document.body.style.overflow = 'hidden';
-    }
-
-    function ibcCloseMobileMenu() {
-      document.getElementById('ibcMobileMenu').classList.remove('ibc-open');
-      document.getElementById('ibcMobileOverlay').classList.remove('ibc-open');
-      var burger = document.getElementById('ibcHamburger');
-      if (burger) {
-        burger.classList.remove('ibc-open');
-        burger.setAttribute('aria-expanded', 'false');
-        burger.setAttribute('aria-label', 'Open menu');
-      }
-      document.body.style.overflow = '';
-    }
-
     // FAQ Toggle
     document.addEventListener('click', function(e) {
       if (e.target.closest('.ibc-faq-question')) {
@@ -222,16 +139,6 @@
         rootMargin: '0px 0px -50px 0px'
       });
     }
-
-    // Close user dropdown on outside click
-    document.addEventListener('click', function(e) {
-      var dropdown = document.getElementById('ibcUserDropdown');
-      var userBtn = e.target.closest('.ibc-user-btn');
-      var userMenu = e.target.closest('.ibc-user-menu');
-      if (dropdown && !userMenu) {
-        dropdown.classList.remove('ibc-open');
-      }
-    });
 
     document.addEventListener('DOMContentLoaded', function() {
       document.querySelectorAll('.ibc-animate').forEach(function(el) {

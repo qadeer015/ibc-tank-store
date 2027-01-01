@@ -30,6 +30,7 @@ const extractPayload = (body) => ({
     meta_description: body.meta_description || null,
     icon: (body.icon || '').trim() || null,
     is_active: body.is_active === '1' || body.is_active === 1 || body.is_active === true || body.is_active === 'on' ? 1 : 0,
+    is_featured: body.is_featured === '1' || body.is_featured === 1 || body.is_featured === true || body.is_featured === 'on' ? 1 : 0,
     features: normalizeRows(body.features).map((row, i) => ({
         title: row.title || null,
         description: row.description || null,

@@ -24,12 +24,10 @@
         <ul class="ibc-footer-links">
           <li><a href="/" class="<%= isFooterActive('/') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i>
               Home</a></li>
-          <li><a href="/categories/water-ibc-tanks" class="<%= isFooterActive('/water-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Water IBC Tanks</a></li>
-          <li><a href="/categories/chemical-ibc-tanks" class="<%= isFooterActive('/chemical-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Chemical IBC Tanks</a></li>
-          <li><a href="/categories/fertilizer-ibc-tanks" class="<%= isFooterActive('/fertilizer-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Fertilizer IBC Tanks</a></li>
-          <li><a href="/categories/food-grade-ibc-tanks" class="<%= isFooterActive('/food-grade-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Food Grade Tanks</a></li>
-          <li><a href="/categories/used-ibc-tanks" class="<%= isFooterActive('/used-ibc-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Used IBC Tanks</a></li>
-          <li><a href="/categories/diesel-storage-tanks" class="<%= isFooterActive('/diesel-storage-tanks') ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> Diesel Storage Tanks</a></li>
+          <% (typeof navigationCategories !== 'undefined' ? navigationCategories : []).filter(category => category.featured).forEach(function(category) {
+            const href = '/categories/' + encodeURIComponent(category.slug); %>
+          <li><a href="<%= href %>" class="<%= isFooterActive(href) ? 'ibc-active' : '' %>"><i class="bi bi-chevron-right"></i> <%= category.name %></a></li>
+          <% }); %>
         </ul>
       </div>
 
@@ -53,8 +51,8 @@
       <div>
         <h4>Contact Us</h4>
         <div class="ibc-footer-contact-item">
-          <i class="bi bi-geo-alt-fill"></i>
-          <span>New Bilal Gunj Scheme, Near KTD Herbense Pura, Lahore, Punjab</span>
+          <i class="bi bi-whatsapp"></i>
+          <span><a href="https://wa.me/<%= settings.contact_number %>" style="color:rgba(255,255,255,.6)" target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
         </div>
         <div class="ibc-footer-contact-item">
           <i class="bi bi-telephone-fill"></i>
@@ -67,8 +65,8 @@
           <span><a href="mailto:<%= settings.contact_email %>" style="color:rgba(255,255,255,.6)"><%= settings.contact_email %></a></span>
         </div>
         <div class="ibc-footer-contact-item">
-          <i class="bi bi-whatsapp"></i>
-          <span><a href="https://wa.me/<%= settings.contact_number %>" style="color:rgba(255,255,255,.6)" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></span>
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>New Bilal Gunj Scheme, Near KTD Herbense Pura, Lahore, Punjab</span>
         </div>
       </div>
     </div>
