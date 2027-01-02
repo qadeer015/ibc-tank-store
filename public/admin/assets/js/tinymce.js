@@ -61,4 +61,4 @@ window.ibcInitTinyMCE = (root) => {
 };
 
 // Page-load pass: turns every textarea present right now into an editor.
-ibcInitTinyMCE(document);
+window.ibcInitTinyMCE(document);

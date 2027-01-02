@@ -19,25 +19,22 @@
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
         rel="stylesheet">
 
-    <!-- Vendor CSS Files -->
-    <link href="/admin/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    <link href="/admin/vendors/boxicons/css/boxicons.min.css" rel="stylesheet">
-    <link href="/admin/vendors/remixicon/remixicon.css" rel="stylesheet">
-    <!-- Template Main CSS File -->
-    <link href="/admin/assets/css/style.css" rel="stylesheet">
-    <link href="/admin/assets/css/upload.css" rel="stylesheet">
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="/css/ibc-main.css<%= typeof assetVersion !== 'undefined' ? '?v=' + assetVersion : '' %>">
+    <link rel="stylesheet" href="/assets/dist/admin.bundle.css<%= typeof assetVersion !== 'undefined' ? '?v=' + assetVersion : '' %>">
 
     <%- include('../shared/_styles') %>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5595834937390441"
        crossorigin="anonymous"></script>
-    <script src="/javascript/controllers/index.mjs" type="module"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <% if (typeof tinyMceApiKey !== 'undefined' && tinyMceApiKey) { %>
+    <script defer src="https://cdn.tiny.cloud/1/<%= encodeURIComponent(tinyMceApiKey) %>/tinymce/8/tinymce.min.js"
+        referrerpolicy="origin" crossorigin="anonymous"></script>
+    <% } %>
+    <script defer src="/assets/dist/admin.bundle.js<%= typeof assetVersion !== 'undefined' ? '?v=' + assetVersion : '' %>"></script>
 </head>
 
-<body>
+<body<% if (typeof viewPage !== 'undefined' && viewPage === 'invoices') { %> class="invoice-page"<% } %>>
     <%- include('../admin/partials/_header') %>
     <%- include('../shared/_alerts') %>
     <%- include('../admin/partials/_sidebar') %>
@@ -51,17 +48,6 @@
     <a href="#" class="back-to-top d-flex align-items-center justify-content-center">
         <i class="bi bi-arrow-up-short"></i>
     </a>
-    <!-- Vendor JS Files -->
-    <script src="/admin/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="/admin/vendors/chart.js/chart.umd.js"></script>
-    <script src="/admin/vendors/echarts/echarts.min.js"></script>
-    <script src="/admin/vendors/jQuery/jquery-3.7.1.min.js"></script>
-    <script src="/admin/vendors/datatables/dataTables.js"></script>
-    <script src="/admin/vendors/php-email-form/validate.js"></script>
-    <!-- Add this to your layout.ejs head section -->
-    <link rel="stylesheet" href="/admin/vendors/datatables/dataTables.css">
-    <!-- Template Main JS File -->
-    <script src="/admin/assets/js/main.js"></script>
     <!-- Add this script in your admin layout or at the end of index.ejs -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -96,14 +82,8 @@
             });
         });
     </script>
-    <%- include('../shared/_scripts') %>
     <%- include('../shared/_fancybox') %>
-    <!-- Place the first <script> tag in your HTML's <head> -->
-    <% if (typeof tinyMceApiKey !== 'undefined' && tinyMceApiKey) { %>
-    <script src="https://cdn.tiny.cloud/1/<%= encodeURIComponent(tinyMceApiKey) %>/tinymce/8/tinymce.min.js"
-        referrerpolicy="origin" crossorigin="anonymous"></script>
-    <script src="/admin/assets/js/tinymce.js"></script>
-    <% } else { %>
+    <% if (typeof tinyMceApiKey === 'undefined' || !tinyMceApiKey) { %>
     <div class="alert alert-warning">The rich text editor is unavailable. Configure TINYMCE_API_KEY on the server.</div>
     <% } %>
     <script type="application/json" id="product-images-data">

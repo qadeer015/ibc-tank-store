@@ -6,9 +6,13 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
+    "prestart": "npm run build",
+    "predev": "npm run build",
     "db:create": "node scripts/db-create.js",
     "db:migrate": "node scripts/db-migrate.js",
-    "db:seed": "node scripts/db-seed.js"
+    "db:seed": "node scripts/db-seed.js",
+    "build": "node scripts/build-assets.js",
+    "vercel-build": "npm run build"
   },
   "repository": {
     "type": "git",
@@ -34,6 +38,7 @@
     "cookie-parser": "^1.4.7",
     "dotenv": "^17.2.1",
     "ejs": "^3.1.10",
+    "esbuild": "^0.28.2",
     "express": "^5.1.0",
     "express-ejs-layouts": "^2.5.1",
     "express-mysql-session": "^3.0.3",

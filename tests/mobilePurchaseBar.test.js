@@ -46,9 +46,7 @@ test('product and mobile quantities stay synchronized when typed or stepped', as
     });
     const script = html.match(/<script>\s*document\.body\.classList\.add\('ibc-product-page'\);([\s\S]*?)<\/script>/)[0]
         .replace(/^<script>|<\/script>$/g, '');
-    const quantityScript = html.match(/<script src="(\/js\/quantity-controls\.js)"><\/script>/);
-    assert.ok(quantityScript, 'public layout must load the quantity controls script');
-    assert.ok(html.indexOf(quantityScript[0]) > html.indexOf('id="mobile-cart-quantity"'));
+    assert.match(html, /<script defer src="\/assets\/dist\/public\.bundle\.js/);
     function quantityControl() {
         const listeners = {};
         const input = {
@@ -76,7 +74,7 @@ test('product and mobile quantities stay synchronized when typed or stepped', as
     };
     const context = { document, Event: class { constructor(type) { this.type = type; } } };
     vm.runInNewContext(script, context);
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public', quantityScript[1]), 'utf8'), context);
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/js/quantity-controls.js'), 'utf8'), context);
 
     mobile.buttons[1].click();
     assert.equal(product.input.value, '2');
@@ -102,5 +100,5 @@ test('cart quantity controls retain their own update handler without a duplicate
     });
     const form = cart.match(/<form[^>]*data-qty-form[^>]*>/)[0];
     assert.doesNotMatch(form, /data-quantity-control/);
-    assert.match(cart, /<script src="\/js\/cart\.js"><\/script>/);
+    assert.doesNotMatch(cart, /<script src="\/js\/cart\.js"><\/script>/);
 });
