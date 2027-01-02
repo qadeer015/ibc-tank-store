@@ -1,6 +1,7 @@
 .env
 .env.test
 node_modules
+/public/assets/dist/
 config/db/schema.sql
 config/db/seed.sql
 config/db/migrations/*.sql

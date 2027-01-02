@@ -1,6 +1,6 @@
 // server.js
 const express = require('express');
-const app = express();
+module.exports = function configureApp(app) {
 const cookieParser = require('cookie-parser');
 const bodyParser = require('body-parser');
 const methodOverride = require("method-override");
@@ -56,7 +56,7 @@ app.set('views', path.join(__dirname, '../views'));
 app.use(expressLayouts);
 
 app.set("layout", "layouts/public");
-app.locals.assetVersion = require('../utils/assetVersion')(path.join(__dirname, '../public'));
+app.locals.assetVersion = require('../public/assets/dist/manifest.json').version;
 app.locals.tinyMceApiKey = process.env.TINYMCE_API_KEY;
 
 // Dynamic sitemap before static files (replaces stale public/sitemap.xml)
@@ -329,4 +329,5 @@ app.use((err, req, res, next) => {
     });
 });
 
-module.exports = app;
+return app;
+};

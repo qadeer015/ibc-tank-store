@@ -1,5 +1,4 @@
 <!-- admin/analytics.ejs -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <div class="d-flex gap-2 mb-4">
     <select id="dateRange" class="form-select w-auto">
@@ -146,6 +145,12 @@
 
 
 <script>
+    function applyFilter() {
+        const range = document.getElementById("dateRange").value;
+        window.location.href = `/admin/analytics?start=${range}&end=today`;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
     const devices = <%- JSON.stringify(devices || []) %>;
     const countries = <%- JSON.stringify(countries || []) %>;
     const traffic = <%- JSON.stringify(traffic || []) %>;
@@ -211,11 +216,6 @@
         }
     }, 10000);
 
-    function applyFilter() {
-        const range = document.getElementById("dateRange").value;
-        window.location.href = `/admin/analytics?start=${range}&end=today`;
-    }
-
     function animateCount(id, target) {
         const element = document.getElementById(id);
         let start = 0;
@@ -237,4 +237,5 @@
     animateCount("sessionsValue", <%-summary.sessions %>);
     animateCount("pageViewsValue", <%-summary.pageViews %>);
     animateCount("realtimeUsers", <%-summary.realtimeUsers %>);
+    });
 </script>

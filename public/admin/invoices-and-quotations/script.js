@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
+    if (!document.getElementById('invoiceForm')) return;
     // Load data from localStorage if available
     loadFromStorage();
     

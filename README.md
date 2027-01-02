@@ -8,6 +8,11 @@ cd ibc-tank-store
 npm install
 ```
 
+`npm start` and `npm run dev` build the public and admin CSS/JS bundles first.
+Run `npm run build` again after changing frontend assets. Generated files in
+`public/assets/dist/` are ignored by Git; Vercel runs `npm run vercel-build`
+on deployment.
+
 ## Setup
 
 1. Add a `.env` file in the project root with your database credentials and the other settings the app needs.
