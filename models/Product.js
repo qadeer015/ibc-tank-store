@@ -132,7 +132,7 @@ class Product {
                 COALESCE(r.rating, 0) AS rating,
                 COALESCE(r.rating_count, 0) AS rating_count
             FROM products p
-            JOIN categories c ON p.category_id = c.id
+            LEFT JOIN categories c ON p.category_id = c.id
             LEFT JOIN (
                 SELECT 
                     product_id,

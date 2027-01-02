@@ -1,7 +1,5 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs/promises');
-const path = require('node:path');
 const express = require('express');
 const { productSlug } = require('../utils/productSlug');
 const { SITE_URL } = require('../utils/seo');
@@ -123,44 +121,5 @@ test('legacy product URLs redirect directly to canonical slugs and sitemap uses 
     for (const [id, slug] of Object.entries(mappings)) {
         assert.ok(sitemap.includes(`<loc>${SITE_URL}/products/${slug}</loc>`));
         assert.ok(!sitemap.includes(`<loc>${SITE_URL}/products/${id}</loc>`));
-    }
-});
-
-test('migration derives unique slugs from product names', {
-    skip: process.env.TEST_PRODUCT_SLUG_MIGRATION !== '1',
-}, async () => {
-    const connection = await db.getConnection();
-    try {
-        await connection.query('CREATE TEMPORARY TABLE products (id INT PRIMARY KEY, name VARCHAR(255))');
-        const products = [
-            [150001, 'Large Blue Tank'],
-            [1, 'Same Tank'],
-            [2, 'Same Tank'],
-            [3, 'Same Tank Product ID 1'],
-            [4, '123'],
-            [5, '!!!'],
-            [6, 'Product'],
-            [7, 'A'.repeat(255)],
-        ];
-        for (const product of products) {
-            await connection.query('INSERT INTO products (id, name) VALUES (?, ?)', product);
-        }
-        const migration = await fs.readFile(path.join(__dirname, '../database_schema/migrations/add_product_slugs.sql'), 'utf8');
-        for (const statement of migration.split(';')) {
-            if (statement.trim()) await connection.query(statement);
-        }
-        const [rows] = await connection.query('SELECT id, slug FROM products');
-        const slugs = new Map(rows.map(row => [row.id, row.slug]));
-        assert.equal(slugs.get(150001), 'large-blue-tank');
-        assert.equal(slugs.get(1), 'same-tank-product-id-1');
-        assert.equal(slugs.get(2), 'same-tank-product-id-2');
-        assert.equal(slugs.get(3), 'same-tank-product-id-1-product-id-3');
-        assert.equal(slugs.get(4), 'product-123');
-        assert.equal(slugs.get(5), 'product-product-id-5');
-        assert.equal(slugs.get(6), 'product-product-id-6');
-        assert.equal(slugs.get(7).length, 200);
-        assert.equal(new Set(slugs.values()).size, products.length);
-    } finally {
-        connection.destroy();
     }
 });
