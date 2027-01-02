@@ -1,13 +1,6 @@
 .env
 .env.test
 node_modules
-notes.txt
-resourceInfo.txt
-uploads
-/database_schema/*
-!/database_schema/migrations/
-/database_schema/migrations/*
-!/database_schema/migrations/add_product_slugs.sql
-!/database_schema/migrations/add_contact_city_and_subject.sql
-!/database_schema/migrations/add_category_featured.sql
-!/database_schema/migrations/remove_legacy_integration_credentials.sql
+config/db/schema.sql
+config/db/seed.sql
+config/db/migrations/*.sql

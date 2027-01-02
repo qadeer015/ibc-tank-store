@@ -63,7 +63,9 @@ const productController = {
         try {
             const categories = await Category.getAll();
             const filters = readCatalogFilters(req.query);
-            let products = await Product.filter(filters);
+            const isAdminList = (req.user?.role === 'admin' || req.user?.role === 'developer') && req.baseUrl === '/admin';
+            // Admins must still see products whose category was deleted, to reassign them
+            let products = await Product.filter({ ...filters, includeUncategorised: isAdminList });
 
             products = products.map(product => ({
                 ...product,
@@ -83,7 +85,7 @@ const productController = {
 
             // Guarded + parenthesised: the old expression crashed with a
             // TypeError for logged-out visitors (req.user.role on undefined).
-            if (req.user && (req.user.role === 'admin' || req.user.role === 'developer') && req.baseUrl === '/admin') {
+            if (isAdminList) {
                 return res.render('admin/products/index', {
                     title: 'Products',
                     products,

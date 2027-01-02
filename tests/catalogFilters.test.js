@@ -29,6 +29,11 @@ test('builds a parameterized query and never interpolates the sort from raw inpu
     assert.deepEqual(params, [2]);
 });
 
+test('only the admin listing includes products without a category', () => {
+    assert.match(catalogQuery({ includeUncategorised: true }).sql, /LEFT JOIN categories/);
+    assert.doesNotMatch(catalogQuery(readCatalogFilters({ includeUncategorised: '1' })).sql, /LEFT JOIN categories/);
+});
+
 test('chip links remove only the selected filter', () => {
     const filters = readCatalogFilters({ category: '3', condition: 'new', sort: 'name' });
     const chips = filterChips(filters, 'Water tanks');

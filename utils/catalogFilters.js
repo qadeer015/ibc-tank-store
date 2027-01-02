@@ -29,7 +29,7 @@ function readCatalogFilters(query = {}) {
 function catalogQuery(filters) {
     let sql = `SELECT p.*, c.name AS category_name
                FROM products p
-               JOIN categories c ON p.category_id = c.id
+               ${filters.includeUncategorised ? 'LEFT ' : ''}JOIN categories c ON p.category_id = c.id
                WHERE 1=1`;
     const params = [];
 
